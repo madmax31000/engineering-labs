@@ -1,6 +1,7 @@
 import * as d from '../core/dsp.js';
 import {xy} from '../core/plot.js';
 import {extraModules} from './extra.js';
+import {referenceModules} from './reference.js';
 export function makeModules(tr){
 const C='#60e5d0',B='#8daaff',A='#f7b76c';
 const line=(data,color=C,mode='line',extra={})=>({data,color,mode,...extra});
@@ -15,5 +16,5 @@ const base=[
  {id:'qam',icon:'⠿',name:['Constellation QAM','QAM constellation'],desc:['Observe les symboles QPSK/4-QAM, 16-QAM et 64-QAM dans le plan I/Q et mesure les erreurs dues au bruit blanc gaussien.','Explore QPSK/4-QAM, 16-QAM and 64-QAM symbols in the I/Q plane and measure errors caused by Gaussian noise.'],fields:[choice('order','Ordre M','Order M',[4,16,64],16),range('snr','Rapport Eₛ/N₀','Eₛ/N₀',0,30,1,15,'dB')],formula:'E[|s|²] = 1\nσ² = 1 / (2 × 10^(Eₛ/N₀ / 10))\nSER = erreurs symboles / N',theory:['Constellation carrée normalisée à énergie moyenne unité. Bruit I et Q indépendant, gaussien et déterministe par graine fixe. Décision au plus proche point. SER empirique sur 1024 symboles, pas un BER ni un modèle de canal radio complet.','Square constellation normalized to unit mean energy. Independent Gaussian I/Q noise with a fixed seed. Nearest-neighbor decision. Empirical SER over 1024 symbols, not BER or a complete radio-channel model.'],run(s){const r=d.noisyConstellation(+s.order,s.snr,1024);return {metrics:[[tr('Bits / symbole','Bits / symbol'),Math.log2(+s.order)],['Eₛ/N₀',s.snr+' dB'],['SER',(100*r.ser).toFixed(2)+' %']],plots:[{title:tr('Plan complexe I/Q','Complex I/Q plane'),legend:tr('Bleu : reçus · Vert : référence','Blue: received · Green: reference'),series:[line(r.points,B,'dots',{alpha:.42,radius:2}),line(r.reference,C,'dots',{radius:5})],opts:{xlim:[-3.5,3.5],ylim:[-3.5,3.5],xlabel:'I',ylabel:'Q',scatter:true}}]}}}
 ];
 const category={fourier:'frequency',sampling:'digital',filters:'filters',convolution:'systems',modulation:'analog-mod',qam:'digital-mod'};
-return [...base.map(m=>({...m,chapter:category[m.id]})),...extraModules(tr)];
+return [...base.map(m=>({...m,chapter:category[m.id]})),...extraModules(tr),...referenceModules(tr)];
 }

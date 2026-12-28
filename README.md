@@ -44,3 +44,6 @@ The experimental landing page and Signal Lab use a light editorial shell and dar
 
 ## Interface v0.3.0
 18 interactive experiments are organized into 11 curriculum chapters. Chapters with no completed module are listed as planned in the curriculum page. The scientific equations are rendered using native semantic MathML, with a serif mathematical font stack (no third-party requests). Dedicated model tests cover sine power, Fourier series, window gain, quantization bounds, FIR properties, cross-correlation, pole-zero cancellation, noise, OFDM orthogonality and Doppler. The 70-experiment curriculum remains an ongoing target, not a completed release.
+
+## Interface v1.0.0 — full interactive catalogue
+70 experiments across 11 chapters. 52 additional modules use native MathML with the compact in-project renderer; the initial 18 retain explicit semantic MathML. New simulations cover signal primitives, FFT/CTFT/STFT, digitization, filters, systems, transforms, modulation, estimation, audio DSP (visual synthetic signals only), radar and antenna array factors. Dark mission-control theme is original, with accessible parameter controls and bilingual catalog.

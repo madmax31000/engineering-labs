@@ -174,3 +174,79 @@ select{width:100%;margin-top:8px;font-weight:600;background:#eff1ea;border-color
 .catalog-planned small{font-size:10px;white-space:nowrap}
 @media(max-width:850px){.math-panel{grid-template-columns:minmax(0,1fr);gap:18px}}
 @media(max-width:620px){#nav{display:block;max-height:none;overflow:visible;padding:10px 12px}.catalog-button{margin:0 0 8px}.find{margin-bottom:5px}#chapter-nav{flex-direction:row;overflow-x:auto;max-height:none;padding:0;gap:8px;align-items:flex-start}.chapter-nav{flex:0 0 auto;min-width:110px;max-width:210px}.chapter-nav summary{background:#e8ebe3;border-radius:6px;padding:8px}.chapter-nav .nav{width:100%;max-width:210px}.chapter-nav .nav-copy b{white-space:normal}.math-panel{padding:15px}.equation-sheet math{font-size:19px}}
+/* Engineering Labs v1 — original mission-control visual language.
+   Teal identifies active controls, amber marks secondary traces. */
+:root{color-scheme:dark;--bg:#071018;--paper:#0e1c25;--ink:#def2f2;--muted:#89a6b0;--line:#22414b;--dark:#08131c;--dark-line:#1d3540;--cyan:#62f5d6;--accent:#85ecd8;--orange:#ffc28e}
+body{background:radial-gradient(ellipse at 68% 0%,#12303b 0,transparent 39%),linear-gradient(180deg,#071018,#09151e 75%,#081018);color:var(--ink)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(#69c9cf08 1px,transparent 1px),linear-gradient(90deg,#69c9cf08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(#000,transparent 87%)}
+.masthead{background:#071019e8;border-color:#21404a;height:72px;box-shadow:0 6px 25px #0004}
+.brand{color:#d8f6f1;letter-spacing:.1px}
+.logo{background:#0b2831;color:var(--cyan);border:1px solid #337786;border-radius:4px;box-shadow:0 0 15px #44e8e91c}
+.head-links,.header-right{color:#a7c7cf}
+.lang{border-color:#31525c;background:#0a1a22}
+.lang button{color:#82a2ad}
+.lang button.active{background:#123d41;color:#8effe3;box-shadow:0 0 0 1px #2c7776}
+button:hover,a:hover{color:#8effe3}
+.hero{padding-top:48px;gap:clamp(20px,4vw,70px)}
+.hero h1{color:#e8fafa;font-weight:720;letter-spacing:-.055em}
+.author{color:#5cecd3;letter-spacing:1.55px}
+.author-dot,.available i,.live-dot{background:#77f1cf;box-shadow:0 0 12px #63d9d4}
+.lead,.hero-meta,.section-top p,.about p,.roadmap-item p{color:#9db6bf}
+.primary{border:1px solid #70f4d2;background:#74e9cf;color:#052627;box-shadow:0 0 26px #58f6d226;border-radius:5px}
+.primary:hover{background:#aaffeb;color:#072d2b}
+.hero-instrument,.experiment{border:1px solid #367480;border-radius:9px;background:#08131c;box-shadow:0 0 26px #53dfe514,0 20px 60px #0006;position:relative}
+.hero-instrument::before,.experiment::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,#82f3db,transparent);pointer-events:none}
+.instrument-top{border-color:#254753;background:#0c202a;color:#c7e9e9;letter-spacing:.18px}
+.instrument-top .code-label{color:#74b7bd}
+.instrument-bottom{background:#0b1c25;border-color:#254753}
+.play{color:#80ffe4;background:#123d42;border-color:#3a8587}
+.lab-section,.about,.footer{border-color:#23434c}
+.section-top h2,.about h2{color:#d9f6f5}
+.featured{background:#10232d;border-color:#2b5764;border-radius:8px}
+.featured:hover{color:var(--ink);box-shadow:0 0 30px #4bd3d420}
+.featured-art{background:#07141e}
+.featured-copy p{color:#a4bec4}
+.available,.feature-link,.about-links a{color:#72ebd1}
+.roadmap-item{border-color:#22414b}
+.lab-icon{background:#102c38;border:1px solid #28535e;color:#79e6d1;border-radius:5px}
+.planned,.about-links,.section-count,.footer{color:#87a4ad}
+#nav{background:#07121ad9;border-color:#25444c}
+.header-center{color:#8ce4d9}
+.header-center span,.back,.mobile-back,.nav-footer,.nav-footer small,.side-label{color:#83a6b0}
+.catalog-button{background:#13323b;border:1px solid #2c6169;color:#9af7df;border-radius:5px}
+.find{border-color:#284c57;background:#0a1922;color:#d9f3f1;border-radius:5px}
+.chapter-nav summary{color:#87b7c1;border-bottom:1px solid #1d3740}
+.chapter-nav summary::before{color:#6be0cf}
+.chapter-nav summary small{color:#658b96}
+.nav{color:#afcbd0;border-radius:4px}
+.nav:hover{background:#102c35;color:#a8ffe9}
+.nav.active{background:linear-gradient(90deg,#164347,#0a252f);border-color:#358078;color:#a3ffe6;box-shadow:inset 2px 0 #75f3d9}
+.nav-icon{background:#142e38;color:#72c6c6;border-radius:4px}
+.nav.active .nav-icon{background:#22595a;color:#abfff0}
+.lab-intro h1{font-weight:710;color:#e3f6f4;letter-spacing:-.05em}
+.intro{color:#9bb8bf}
+.lab-progress{color:#7df2d6}.lab-progress span{color:#769aab}
+.metric{border-color:#1d3c47;background:#0a1822}
+.metric span{color:#8eafb7}
+.metric strong{color:#81ffdc}
+.scene-wrap,.chart-card+.chart-card{border-color:#21424d}
+.controls{background:#0d202a;border:1px solid #2b5360;border-radius:7px;box-shadow:0 8px 25px #0003}
+.control-head{border-color:#284954}
+.reset{color:#9bded7;background:#143641;border-color:#31636b;border-radius:4px}
+.field{border-color:#223f48}
+.field output{color:#7affdd}
+.field label{color:#c6e1e3}
+.range-ends{color:#7f9ca8}
+input[type=range]{accent-color:#69e8cb}
+select{background:#102832;color:#cbe9e8;border-color:#2e5360;border-radius:4px}
+.next{background:#16424a;border:1px solid #367a7f;color:#a5ffe9;border-radius:4px}
+.next:hover{background:#206269}
+.math-panel{background:#10212b;border:1px solid #2d5260;border-radius:7px}
+.math-panel h2{color:#b9e8e3}
+.equation-sheet{background:#081620;border-color:#264654;color:#d1f6ef;border-radius:4px}
+.math-panel .note{color:#a5c1c8}
+.catalog-chapter{background:#10232d;border-color:#2b5360;border-radius:7px}
+.catalog-chapter h2{color:#d6f5ee}
+.catalog-count,.catalog-link{color:#73e7cf}
+.catalog-link,.catalog-planned{border-color:#27454e}
+@media(max-width:620px){.masthead{height:63px}.chapter-nav summary{background:#102630;border-color:#244955}.hero{padding-top:35px}}
