@@ -20,3 +20,17 @@ New experiments: sine, phasor, energy/power, Fourier series, spectral windowing,
 All 70 modules run with defaults, individual parameter extrema and choices in French and English. Models in the new catalogue have explicit assumptions and limitations. The automated test suite proves finite numerical results and selected analytical properties, not exhaustive scientific validation of every model. Analog filter prototypes plot analytical magnitude only; audio lessons use silent synthetic input arrays; radar and array models are idealized.
 
 Automated verification: 172 passing tests, including exhaustive single-error Hamming correction, Haar energy preservation, Butterworth cutoff, beam steering, matched-filter delay and STFT ridge.
+
+## 1.1 — Numerical verification against independent calculation paths
+**70/70 experiment models; 112/112 scenarios; 50,207 scalar numerical observations.** Tested in the local environment using NumPy and SciPy (exact versions and tolerances in [validation.json](../public/signal/validation.json)). Each default model has a selected numerical benchmark, with 42 additional challenging cases. For the eye, autocorrelation and matched filter, the main benchmark explicitly removes noise; a separate reproducible test checks the noise generation and SNR. The cases include Nyquist equality, coincident tones, extreme FFT sizes, critical damping, large filter order, zero-dB QAM, maximum FMCW range and steering angles. These are not measurements of physical equipment.
+
+Reproduce: `python3 -m pip install numpy scipy`, then `npm run validate:science`. The Node exporter executes exactly the modules served to the browser. The Python reference computes selected output quantities independently (NumPy FFT, SciPy filter design and response, cross-correlation, STFT, Welch, Hilbert, chirp, numerical quadrature, Bessel function, normal PDF and analytical identities). Selected noise samples are exported **as inputs**, not as expected outputs. No reference is derived by importing the JavaScript algorithm into Python. Reference cases use absolute and relative tolerances, fixed before comparison, included with each measured error. Rounded UI metrics are checked with a tolerance appropriate to their displayed precision.
+
+This is reproducible numerical verification across the entire catalogue, with 172 additional JS regression/smoke tests. It does not establish universal correctness; parameter combinations not included in the benchmark, accessibility across all browsers, pedagogy and independent expert peer review remain open. No external certification is claimed.
+
+Scientific references:
+- [MIT OpenCourseWare — Alan Oppenheim, Signals and Systems](https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/)
+- [MIT OpenCourseWare — signals and systems reading list](https://www.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/readings/)
+- [Steven W. Smith, The Scientist and Engineer's Guide to DSP](https://www.dspguide.com/)
+- [SciPy signal processing reference](https://docs.scipy.org/doc/scipy/reference/signal.html)
+- [SciPy filter frequency responses, freqz](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.freqz.html) and [freqs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.freqs.html)
