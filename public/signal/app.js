@@ -7,14 +7,47 @@ import { equations } from './equations.js';
 import { mathSource } from './math-source.js';
 import { chapters } from './curriculum.js';
 const $ = id => document.getElementById(id);
-let lang = localStorage.getItem('signal-language') === 'en' ? 'en' : 'fr';
+// ?lang=en|fr in the URL (shareable, used by hreflang alternates) overrides the stored choice.
+const urlLang = new URLSearchParams(location.search).get('lang');
+let lang = ['fr', 'en'].includes(urlLang)
+  ? urlLang
+  : localStorage.getItem('signal-language') === 'en'
+    ? 'en'
+    : 'fr';
 const tr = (a, b) => (lang === 'fr' ? a : b);
 const modules = makeModules(tr).sort(
   (a, b) =>
     chapters.findIndex(c => c.id === a.chapter) - chapters.findIndex(c => c.id === b.chapter)
 );
+// Routing: every experiment has its own URL /signal/<id> (static page generated at build).
+// Legacy links /signal/#<id> are rewritten to that URL without reloading.
+const isModule = id => modules.some(m => m.id === id);
+function routeId() {
+  const hash = location.hash.slice(1);
+  if (isModule(hash)) return hash;
+  const segment = location.pathname.replace(/\/+$/, '').split('/').pop();
+  return isModule(segment) ? segment : null;
+}
+function canonicalize() {
+  const hash = location.hash.slice(1);
+  if (isModule(hash))
+    history.replaceState(null, '', new URL(hash + location.search, location.href));
+}
+canonicalize();
 const initial = () =>
-  modules.find(m => m.id === location.hash.slice(1)) || modules.find(m => m.id === 'fourier');
+  modules.find(m => m.id === routeId()) || modules.find(m => m.id === 'fourier');
+function go(id) {
+  history.pushState(null, '', new URL(id + location.search, location.href));
+  route();
+}
+// Plain left clicks on internal experiment links stay in the page; others behave as links.
+function linkTo(a) {
+  a.onclick = e => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    go(a.dataset.id);
+  };
+}
 let active = initial(),
   state = {},
   cursor = 0.43;
@@ -32,6 +65,7 @@ function navList(query = '') {
     label(m).toLocaleLowerCase().includes(query.toLocaleLowerCase()) ||
     m.id.includes(query.toLocaleLowerCase());
   $('chapter-nav').innerHTML = chapters
+    .filter(c => modules.some(m => m.chapter === c.id))
     .map(c => {
       const ms = modules.filter(m => m.chapter === c.id && match(m));
       if (!ms.length) return '';
@@ -46,8 +80,10 @@ function navList(query = '') {
         ms
           .map(
             m =>
-              '<button class="nav ' +
+              '<a class="nav ' +
               (m === active && !hasCatalog() ? 'active' : '') +
+              '" href="' +
+              m.id +
               '" data-id="' +
               m.id +
               '" ' +
@@ -56,15 +92,14 @@ function navList(query = '') {
               m.icon +
               '</span><span class="nav-copy"><b>' +
               label(m) +
-              '</b></span></button>'
+              '</b></span></a>'
           )
           .join('') +
         '</details>'
       );
     })
     .join('');
-  for (const b of $('chapter-nav').querySelectorAll('button'))
-    b.onclick = () => (location.hash = b.dataset.id);
+  for (const a of $('chapter-nav').querySelectorAll('a.nav')) linkTo(a);
 }
 function catalog() {
   return (
@@ -72,11 +107,16 @@ function catalog() {
     tr('Programme du Signal Lab', 'Signal Lab curriculum') +
     '</h1><p class="intro">' +
     tr(
-      'Progression du niveau fondamental au niveau ingénieur. Les 70 modèles sont accessibles par chapitre.',
-      'From fundamentals to engineering level. All 70 models are accessible by chapter.'
+      'Progression du niveau fondamental au niveau ingénieur. Les ' +
+        modules.length +
+        ' modèles sont accessibles par chapitre.',
+      'From fundamentals to engineering level. All ' +
+        modules.length +
+        ' models are accessible by chapter.'
     ) +
     '</p></div></div><div class="catalog-grid">' +
     chapters
+      .filter(c => modules.some(m => m.chapter === c.id))
       .map(c => {
         const ms = modules.filter(m => m.chapter === c.id);
         return (
@@ -90,7 +130,9 @@ function catalog() {
           ms
             .map(
               m =>
-                '<a class="catalog-link" href="#' +
+                '<a class="catalog-link" href="' +
+                m.id +
+                '" data-id="' +
                 m.id +
                 '"><span>' +
                 label(m) +
@@ -254,6 +296,14 @@ function toggleMotion() {
   };
   playFrame = requestAnimationFrame(step);
 }
+/** Keep title, description and canonical URL in step with the displayed view. */
+function setMeta(title, description, id) {
+  document.title = title + ' — Signal Lab';
+  if (description)
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical && id) canonical.href = canonical.href.replace(/\/signal\/.*$/, '/signal/' + id);
+}
 function render() {
   stopMotion();
   document.documentElement.lang = lang;
@@ -283,13 +333,17 @@ function render() {
   $('find').oninput = e => navList(e.target.value);
   if (hasCatalog()) {
     $('app').innerHTML = catalog();
+    for (const a of $('app').querySelectorAll('a.catalog-link')) linkTo(a);
+    setMeta(tr('Programme', 'Curriculum'));
     return;
   }
   if (hasMethod()) {
     $('app').innerHTML = methodology();
     loadEvidence();
+    setMeta(tr('Méthodologie', 'Methodology'));
     return;
   }
+  setMeta(label(active), active.desc[lang === 'fr' ? 0 : 1], routeId());
   $('app').innerHTML =
     '<div class="lab-intro"><div class="intro-text"><a class="mobile-back" href="../">← ' +
     tr('Accueil Signal Lab', 'Signal Lab home') +
@@ -407,7 +461,7 @@ function render() {
     cursor = 0.43;
     render();
   };
-  $('next').onclick = () => (location.hash = next().id);
+  $('next').onclick = () => go(next().id);
   if ($('play-model')) $('play-model').onclick = toggleMotion;
   if ($('cursor'))
     $('cursor').oninput = e => {
@@ -461,13 +515,18 @@ function update() {
   });
   drawScene();
 }
-window.addEventListener('hashchange', () => {
+function route() {
   active = initial();
   state = defaults();
   cursor = 0.43;
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
+}
+window.addEventListener('hashchange', () => {
+  canonicalize();
+  route();
 });
+window.addEventListener('popstate', route);
 window.addEventListener('resize', () => requestAnimationFrame(update));
 for (const l of ['fr', 'en'])
   $(l).onclick = () => {

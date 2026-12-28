@@ -15,10 +15,11 @@ function translate() {
   document.querySelectorAll('[data-fr]').forEach(e => (e.textContent = e.dataset[lang]));
   for (const l of ['fr', 'en']) $(l).setAttribute('aria-pressed', String(l === lang));
   $('subjects').innerHTML = chapters
+    .filter(c => modules.some(m => m.chapter === c.id))
     .map(c => {
       const ms = modules.filter(m => m.chapter === c.id);
       return (
-        '<a href="./signal/#' +
+        '<a href="./signal/' +
         ms[0].id +
         '"><span>' +
         c.name[lang === 'fr' ? 0 : 1] +

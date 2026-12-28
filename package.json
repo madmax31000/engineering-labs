@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test tests/",
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs",
     "validate:science": "python3 scripts/validate-science.py",

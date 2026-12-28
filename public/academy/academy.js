@@ -157,7 +157,7 @@ function render() {
         (answers[i] === q[4] ? tr('Correct. ', 'Correct. ') : tr('À revoir. ', 'Review. ')) +
         q[5][l];
     const link = document.createElement('a');
-    link.href = q[0] === 'workbench' ? '../workbench/' : '../signal/#' + q[0];
+    link.href = q[0] === 'workbench' ? '../workbench/' : '../signal/' + q[0];
     link.textContent = tr('Vérifier dans le laboratoire ↗', 'Verify in the lab ↗');
     a.append(h, p, opts, feedback, link);
     $('lessons').append(a);

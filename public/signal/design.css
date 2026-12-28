@@ -760,3 +760,29 @@ body::before {
     white-space: nowrap;
   }
 }
+
+/* 404 page */
+.not-found {
+  max-width: 640px;
+  margin: 18vh auto;
+  padding: 0 24px;
+}
+.not-found-code {
+  font:
+    600 14px ui-monospace,
+    monospace;
+  color: #965018;
+}
+.not-found h1 {
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.not-found a {
+  color: #965018;
+}
+
+/* Pre-rendered content of generated pages (replaced by the app once scripts run). */
+.prerender {
+  max-width: 820px;
+  padding: 32px;
+}

@@ -54,14 +54,8 @@ test('scripts avoid eval and inline style attributes in generated markup', () =>
     assert.ok(!/style=["']/.test(s), f + ': style attribute in generated HTML');
   }
 });
-test('robots.txt and sitemap reference existing pages', () => {
+test('robots.txt points to the sitemap generated at build', () => {
   assert.match(readFileSync('public/robots.txt', 'utf8'), /Sitemap: https:\/\/.+\/sitemap\.xml/);
-  const urls = [
-    ...readFileSync('public/sitemap.xml', 'utf8').matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)
-  ].map(m => m[1]);
-  assert.ok(urls.length >= 4);
-  for (const u of urls)
-    assert.ok(existsSync(join('public', u, u.endsWith('/') ? 'index.html' : '')), u);
   for (const asset of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og-image.png'])
     assert.ok(existsSync(join('public', asset)), asset);
 });
