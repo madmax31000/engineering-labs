@@ -1,7 +1,7 @@
 export function plot(
   canvas,
   series,
-  { xlim, ylim, xlabel = 't (s)', ylabel = '', scatter = false, equal = false } = {}
+  { xlim, ylim, xlabel = 't (s)', ylabel = '', scatter = false, equal = false, decimal = '.' } = {}
 ) {
   const width = canvas.clientWidth,
     height = canvas.clientHeight;
@@ -37,7 +37,9 @@ export function plot(
   ctx.strokeStyle = '#334141';
   ctx.lineWidth = 1;
   const fmt = (x, span) =>
-    Math.abs(x) < Math.abs(span) * 0.0005 ? '0' : Number(x.toPrecision(3)).toString();
+    Math.abs(x) < Math.abs(span) * 0.0005
+      ? '0'
+      : Number(x.toPrecision(3)).toString().replace('.', decimal);
   for (let i = 0; i <= 5; i++) {
     let x = l + (w * i) / 5;
     ctx.beginPath();

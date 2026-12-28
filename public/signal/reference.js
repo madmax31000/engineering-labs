@@ -158,7 +158,7 @@ export function referenceModules(tr) {
         [['Aₒ', s.mix.toFixed(1)]],
         chart(
           tr('Décomposition paire/impaire', 'Even/odd decomposition'),
-          'x / pair / impair',
+          tr('x / pair / impair', 'x / even / odd'),
           [line(x), line(even, B), line(odd, A)],
           { xlabel: 't (s)', ylabel: 'A' }
         )
@@ -372,7 +372,10 @@ export function referenceModules(tr) {
       'Visualisez les projections sur un bin spectral sélectionné.',
       'Explore projection on a selected spectral bin.'
     ],
-    [r('f', 'Fréquence', 'Frequency', 1, 25, 1, 8, 'Hz'), r('bin', 'Bin', 'Bin', 0, 31, 1, 8)],
+    [
+      r('f', 'Fréquence', 'Frequency', 1, 25, 1, 8, 'Hz'),
+      r('bin', 'Indice de bin k', 'Bin k', 0, 31, 1, 8)
+    ],
     ['X[k]=sum{n=0}{N−1} x[n] e^{−j2πkn/N}'],
     [
       'Une DFT directe sur 64 échantillons, équivalente à une FFT. Le spectre affiché est une amplitude unilatérale normalisée ; le bin numérique est le coefficient DFT brut.',
@@ -514,7 +517,7 @@ export function referenceModules(tr) {
         ],
         chart(
           tr('Reconstruction', 'Reconstruction'),
-          'original / sinc / points',
+          tr('original / sinc / échantillons', 'original / sinc / samples'),
           [line(xy(orig, 1000), B), line(xy(recon, 1000)), line(xy(x, s.fs), A, 'dots')],
           { ylabel: 'A' }
         )
@@ -680,7 +683,10 @@ export function referenceModules(tr) {
           ['n', s.n],
           ['−3 dB', s.fc + ' Hz']
         ],
-        chart(tr('Magnitude', 'Magnitude'), '|H|', [line(sp, C)], { xlabel: 'f (Hz)', ylabel: 'A' })
+        chart(tr('Module de la réponse', 'Magnitude'), '|H|', [line(sp, C)], {
+          xlabel: 'f (Hz)',
+          ylabel: 'A'
+        })
       );
     }
   );
@@ -712,7 +718,7 @@ export function referenceModules(tr) {
       return result(
         [
           ['ε', eps.toFixed(3)],
-          ['Ripple', s.ripple.toFixed(1) + ' dB']
+          [tr('Ondulation', 'Ripple'), s.ripple.toFixed(1) + ' dB']
         ],
         chart(tr('Magnitude normalisée', 'Normalized magnitude'), '|H|', [line(sp, A)], {
           xlabel: 'f/fc',
@@ -804,7 +810,7 @@ export function referenceModules(tr) {
       return result(
         [
           ['N', s.N],
-          ['delay', (s.N - 1) / 2]
+          [tr('Retard (éch.)', 'Delay (samples)'), (s.N - 1) / 2]
         ],
         time(tr('Lissage', 'Smoothing'), y, 512, {}, [line(xy(x, 512), B, 'line', { alpha: 0.5 })])
       );
@@ -848,7 +854,7 @@ export function referenceModules(tr) {
       return result(
         [
           ['ζ', z],
-          ['Peak', Math.max(...y).toFixed(3)]
+          [tr('Pic', 'Peak'), Math.max(...y).toFixed(3)]
         ],
         time(tr('Réponse à l’échelon', 'Step response'), y, 512)
       );
@@ -914,10 +920,15 @@ export function referenceModules(tr) {
         a = d.convolve(del.concat(x), h),
         b = del.concat(y);
       return result(
-        [['Err max', Math.max(...a.map((v, i) => Math.abs(v - b[i]))).toFixed(8)]],
+        [
+          [
+            tr('Erreur max', 'Max error'),
+            Math.max(...a.map((v, i) => Math.abs(v - b[i]))).toFixed(8)
+          ]
+        ],
         chart(
           tr('Chemins équivalents', 'Equivalent paths'),
-          'T(x décalé) / y décalé',
+          tr('T(x décalé) / y décalé', 'T(shifted x) / shifted y'),
           [line(xy(a)), line(xy(b), A, 'dots', { radius: 3 })],
           { xlabel: 'n', ylabel: 'A' }
         )
@@ -1024,7 +1035,7 @@ export function referenceModules(tr) {
       return result(
         [
           ['X(z)', lim.toFixed(5)],
-          ['som. N', y.at(-1).toFixed(5)]
+          [tr('Somme partielle (N = 30)', 'Partial sum (N = 30)'), y.at(-1).toFixed(5)]
         ],
         chart(
           tr('Sommes partielles', 'Partial sums'),
@@ -1072,8 +1083,8 @@ export function referenceModules(tr) {
       }
       return result(
         [
-          ['E in', m.energy(x).toFixed(3)],
-          ['E coeff', (m.energy(a) + m.energy(b)).toFixed(3)]
+          [tr('E signal', 'E signal'), m.energy(x).toFixed(3)],
+          [tr('E coefficients', 'E coefficients'), (m.energy(a) + m.energy(b)).toFixed(3)]
         ],
         chart(tr('Approximations', 'Approximations'), 'a[k]', [stem(a)], {
           xlabel: 'k',
@@ -1340,7 +1351,7 @@ export function referenceModules(tr) {
           x = real(t => mod(b[Math.floor(t * s.rate) % b.length], t, s), fs, s.length);
         return result(
           [
-            ['Rate', s.rate + ' baud'],
+            [tr('Débit', 'Rate'), s.rate + ' baud'],
             ['Bits', s.rate * s.length]
           ],
           time(tr('Porteuse modulée', 'Modulated carrier'), x, fs, {}, [line(xy(bits, fs), A)])
@@ -1373,7 +1384,7 @@ export function referenceModules(tr) {
       return result(
         [
           ['M', 256],
-          ['bits/symbol', 8]
+          [tr('bits/symbole', 'bits/symbol'), 8]
         ],
         chart(
           tr('Constellation', 'Constellation'),
@@ -1415,7 +1426,7 @@ export function referenceModules(tr) {
       return result(
         [
           ['Rₛ', '8 baud'],
-          ['Filter', s.bw + ' Hz']
+          [tr('Filtre', 'Filter'), s.bw + ' Hz']
         ],
         chart(tr('Œil sur deux symboles', 'Two-symbol eye'), 'y(t)', curves, {
           xlim: [0, 2],
@@ -1458,7 +1469,7 @@ export function referenceModules(tr) {
         [
           ['Code', c.join('')],
           ['Syndrome', syndrome],
-          ['Corrected', corrected.join('')]
+          [tr('Corrigé', 'Corrected'), corrected.join('')]
         ],
         chart(
           tr('Bits reçus et corrigés', 'Received and corrected bits'),
@@ -1499,7 +1510,7 @@ export function referenceModules(tr) {
           tr('Autocorrélation normalisée', 'Normalized autocorrelation'),
           'R[k]/R[0]',
           [line(z.filter(p => Math.abs(p.x) < 128).map(p => ({ x: p.x, y: p.y / v })))],
-          { xlabel: 'lag (samples)', ylabel: 'R' }
+          { xlabel: tr('retard (échantillons)', 'lag (samples)'), ylabel: 'R' }
         )
       );
     }
@@ -1527,8 +1538,8 @@ export function referenceModules(tr) {
       return result(
         [
           ['g', gain.toFixed(3)],
-          ['MSE in', P(noise).toFixed(3)],
-          ['MSE out', P(x.map((v, i) => v - z[i])).toFixed(3)]
+          [tr('EQM entrée', 'MSE in'), P(noise).toFixed(3)],
+          [tr('EQM sortie', 'MSE out'), P(x.map((v, i) => v - z[i])).toFixed(3)]
         ],
         time(tr('Mesure et estimation', 'Measurement and estimate'), z, 512, {}, [
           line(xy(noisy, 512), B, 'line', { alpha: 0.5 }),
@@ -1673,12 +1684,12 @@ export function referenceModules(tr) {
         });
       return result(
         [
-          ['mean', m.mean(x).toFixed(3)],
-          ['variance', Math.max(0, P(x) - m.mean(x) ** 2).toFixed(3)]
+          [tr('Moyenne', 'Mean'), m.mean(x).toFixed(3)],
+          [tr('Variance', 'Variance'), Math.max(0, P(x) - m.mean(x) ** 2).toFixed(3)]
         ],
         chart(tr('Histogramme', 'Histogram'), 'p(x)', [line(hist, B, 'stems'), line(curve, A)], {
           xlabel: 'x',
-          ylabel: 'density'
+          ylabel: tr('densité', 'density')
         })
       );
     }
@@ -1804,8 +1815,8 @@ export function referenceModules(tr) {
         });
       return result(
         [
-          ['MSE in', P(noise).toFixed(3)],
-          ['MSE out', P(x.map((v, i) => v - y[i])).toFixed(3)]
+          [tr('EQM entrée', 'MSE in'), P(noise).toFixed(3)],
+          [tr('EQM sortie', 'MSE out'), P(x.map((v, i) => v - y[i])).toFixed(3)]
         ],
         time(tr('Signal restauré', 'Restored signal'), y, fs, {}, [
           line(xy(noisy, fs), B, 'line', { alpha: 0.4 }),
@@ -1840,7 +1851,7 @@ export function referenceModules(tr) {
       return result(
         [
           ['f̂', peak.x + ' Hz'],
-          ['Error', Math.abs(peak.x - s.f) + ' Hz']
+          [tr('Erreur', 'Error'), Math.abs(peak.x - s.f) + ' Hz']
         ],
         chart(
           tr('Analyse spectrale', 'Spectral analysis'),
@@ -1862,7 +1873,7 @@ export function referenceModules(tr) {
     ],
     [
       r('threshold', 'Seuil', 'Threshold', -30, -2, 1, -12, 'dB'),
-      r('ratio', 'Ratio', 'Ratio', 1, 12, 1, 4)
+      r('ratio', 'Taux de compression', 'Ratio', 1, 12, 1, 4)
     ],
     ['L_{out}=L_{in} si L_{in}≤T', 'L_{out}=T+frac{L_{in}−T}{R} sinon'],
     [
@@ -1882,7 +1893,7 @@ export function referenceModules(tr) {
         ],
         chart(
           tr('Courbe de transfert', 'Transfer curve'),
-          'input/output',
+          tr('entrée / sortie', 'input / output'),
           [
             line(
               x.map(v => ({ x: v, y: v })),
@@ -1890,7 +1901,12 @@ export function referenceModules(tr) {
             ),
             line(y, A)
           ],
-          { xlabel: 'L in (dB)', ylabel: 'L out (dB)', xlim: [-80, 0], ylim: [-80, 0] }
+          {
+            xlabel: tr('niveau d’entrée (dB)', 'input level (dB)'),
+            ylabel: tr('niveau de sortie (dB)', 'output level (dB)'),
+            xlim: [-80, 0],
+            ylim: [-80, 0]
+          }
         )
       );
     }
@@ -2083,8 +2099,8 @@ export function referenceModules(tr) {
         peak = corr.reduce((a, b) => (b.y > a.y ? b : a));
       return result(
         [
-          ['True lag', s.delay],
-          ['Peak lag', peak.x]
+          [tr('Retard réel', 'True lag'), s.delay],
+          [tr('Retard du pic', 'Peak lag'), peak.x]
         ],
         chart(tr('Signal reçu', 'Received signal'), 'r[n]', [stem(x, B)], {
           xlabel: 'n',
@@ -2094,7 +2110,7 @@ export function referenceModules(tr) {
           tr('Sortie du filtre adapté', 'Matched-filter output'),
           'y[k]',
           [line(corr, A), line([peak], C, 'dots', { radius: 6 })],
-          { xlabel: 'lag', ylabel: 'R' }
+          { xlabel: tr('retard', 'lag'), ylabel: 'R' }
         )
       );
     }

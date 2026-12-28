@@ -29,7 +29,7 @@ const questions = [
   ],
   [
     'filters',
-    ['Filtrage causal', 'Causal filtering'],
+    ['Filtre de Butterworth', 'Butterworth filter'],
     [
       'Pour un Butterworth passe-bas, quel est le gain à la fréquence de coupure ?',
       'For a Butterworth low-pass, what is the gain at cutoff?'
@@ -137,7 +137,7 @@ function render() {
     opts.className = 'ac-opts';
     q[3].forEach((v, j) => {
       const b = document.createElement('button');
-      b.textContent = v;
+      b.textContent = lang === 'fr' ? v.replace(/(\d)\.(\d)/g, '$1,$2') : v;
       b.setAttribute('aria-pressed', String(answers[i] === j));
       b.onclick = () => {
         answers[i] = j;

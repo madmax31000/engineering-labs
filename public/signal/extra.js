@@ -360,8 +360,8 @@ export function extraModules(tr) {
         'Recover a time delay by locating the correlation maximum.'
       ],
       [
-        r('delay', 'Retard', 'Delay', 0, 30, 1, 12, 'éch.'),
-        r('width', 'Largeur', 'Width', 2, 10, 1, 4, 'éch.')
+        r('delay', 'Retard', 'Delay', 0, 30, 1, 12, tr('éch.', 'samples')),
+        r('width', 'Largeur', 'Width', 2, 10, 1, 4, tr('éch.', 'samples'))
       ],
       [
         'Corrélation linéaire non normalisée, signaux prolongés par zéro. Le maximum est positif lorsque le premier signal est retardé par rapport au second.',
@@ -378,7 +378,7 @@ export function extraModules(tr) {
           metrics: [
             ['τ', s.delay],
             [tr('Retard estimé', 'Estimated delay'), peak.x],
-            ['max R', peak.y.toFixed(2)]
+            [tr('R max', 'max R'), peak.y.toFixed(2)]
           ],
           plots: [
             chart(

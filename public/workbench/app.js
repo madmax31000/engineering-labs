@@ -107,7 +107,7 @@ const fmt = (x, n = 4) =>
   x === null
     ? '—'
     : Math.abs(x) >= 1e5 || (Math.abs(x) > 0 && Math.abs(x) < 0.001)
-      ? x.toExponential(3)
+      ? x.toExponential(3).replace('.', lang === 'fr' ? ',' : '.')
       : Number(x.toPrecision(n)).toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', {
           maximumSignificantDigits: n
         });
@@ -552,7 +552,11 @@ function renderResult(r) {
     width: i === 0 ? 1 : 1.55,
     alpha: i === 0 ? 0.8 : 1
   }));
-  plot($('wave'), series, { xlabel: 't (s)', ylabel: u });
+  plot($('wave'), series, {
+    decimal: lang === 'fr' ? ',' : '.',
+    xlabel: 't (s)',
+    ylabel: u
+  });
   const curves = r.spectra.map((s, i) => ({
     data: Array.from(s.amplitude, (v, k) => ({
       x: k * s.df,
@@ -568,6 +572,7 @@ function renderResult(r) {
   for (const c of curves) for (const p of c.data) if (p.x <= fmax) peakDb = Math.max(peakDb, p.y);
   const top = Math.ceil(peakDb / 10) * 10;
   plot($('spectrum'), curves, {
+    decimal: lang === 'fr' ? ',' : '.',
     xlim: [0, fmax],
     ylim: [top - span, top],
     xlabel: 'f (Hz)',
@@ -755,6 +760,7 @@ function renderAdvanced(r) {
   for (const c of curves) for (const p of c.data) pmax = Math.max(pmax, p.y);
   const hi = Math.ceil(pmax / 10) * 10;
   plot($('psd'), curves, {
+    decimal: lang === 'fr' ? ',' : '.',
     xlim: [0, source.fs / 2],
     ylim: [hi - 120, hi],
     xlabel: 'f (Hz)',

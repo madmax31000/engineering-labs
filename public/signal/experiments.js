@@ -24,7 +24,7 @@ export function makeModules(tr) {
       icon: '∿',
       name: ['Analyse de Fourier', 'Fourier analysis'],
       desc: [
-        'Décompose un signal composite en fréquences. Modifie ses composantes et observe simultanément le signal temporel et son spectre.',
+        'Décomposez un signal composite en fréquences. Modifiez ses composantes et observez simultanément le signal temporel et son spectre.',
         'Decompose a composite signal into frequencies. Change its components and observe the time signal and spectrum together.'
       ],
       fields: [
@@ -77,7 +77,7 @@ export function makeModules(tr) {
       icon: '⋮',
       name: ['Échantillonnage', 'Sampling & aliasing'],
       desc: [
-        'Visualise la fréquence de Nyquist et le repliement spectral quand le débit d’échantillonnage est insuffisant.',
+        'Visualisez la fréquence de Nyquist et le repliement spectral quand le débit d’échantillonnage est insuffisant.',
         'Explore Nyquist frequency and aliasing when sampling is too slow.'
       ],
       fields: [
@@ -107,7 +107,7 @@ export function makeModules(tr) {
         return {
           metrics: [
             ['Nyquist', (s.fs / 2).toFixed(1) + ' Hz'],
-            ['Alias', d.alias(s.f, s.fs).toFixed(1) + ' Hz'],
+            [tr('Fréquence repliée', 'Alias frequency'), d.alias(s.f, s.fs).toFixed(1) + ' Hz'],
             [
               tr('État', 'Status'),
               s.fs > 2 * s.f ? tr('Correct', 'Safe') : tr('Sous-échant.', 'Undersampled')
@@ -136,7 +136,7 @@ export function makeModules(tr) {
       icon: '≋',
       name: ['Filtres numériques', 'Digital filters'],
       desc: [
-        'Sépare un signal lent d’une interférence haute fréquence avec un filtre récursif du premier ordre.',
+        'Séparez un signal lent d’une interférence haute fréquence avec un filtre récursif du premier ordre.',
         'Separate a low-frequency signal from high-frequency interference with a first-order recursive filter.'
       ],
       fields: [
@@ -203,7 +203,7 @@ export function makeModules(tr) {
       icon: '⊛',
       name: ['Convolution', 'Convolution'],
       desc: [
-        'Fais glisser une réponse impulsionnelle et observe la somme pondérée qui produit chaque échantillon de sortie.',
+        'Faites glisser une réponse impulsionnelle et observez la somme pondérée qui produit chaque échantillon de sortie.',
         'Slide an impulse response and observe the weighted sum producing each output sample.'
       ],
       fields: [
@@ -251,7 +251,7 @@ export function makeModules(tr) {
       icon: '≈',
       name: ['Modulation AM / FM', 'AM / FM modulation'],
       desc: [
-        'Compare modulation d’amplitude et de fréquence sur une porteuse sinusoïdale, dans les domaines temporel et fréquentiel.',
+        'Comparez la modulation d’amplitude et de fréquence sur une porteuse sinusoïdale, dans les domaines temporel et fréquentiel.',
         'Compare amplitude and frequency modulation of a sine carrier in time and frequency.'
       ],
       fields: [
@@ -313,7 +313,7 @@ export function makeModules(tr) {
       icon: '⠿',
       name: ['Constellation QAM', 'QAM constellation'],
       desc: [
-        'Observe les symboles QPSK/4-QAM, 16-QAM et 64-QAM dans le plan I/Q et mesure les erreurs dues au bruit blanc gaussien.',
+        'Observez les symboles QPSK/4-QAM, 16-QAM et 64-QAM dans le plan I/Q et mesurez les erreurs dues au bruit blanc gaussien.',
         'Explore QPSK/4-QAM, 16-QAM and 64-QAM symbols in the I/Q plane and measure errors caused by Gaussian noise.'
       ],
       fields: [

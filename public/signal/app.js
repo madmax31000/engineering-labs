@@ -23,6 +23,8 @@ const next = () => modules[(modules.indexOf(active) + 1) % modules.length];
 const label = m => m.name[lang === 'fr' ? 0 : 1];
 const hasCatalog = () => location.hash === '#programme';
 const hasMethod = () => location.hash === '#methodologie';
+/** French typography: decimal comma in displayed numbers (2.5 → 2,5); English keeps the point. */
+const loc = v => (lang === 'fr' ? String(v).replace(/(\d)\.(\d)/g, '$1,$2') : String(v));
 function navList(query = '') {
   const match = m =>
     !query ||
@@ -234,7 +236,7 @@ function toggleMotion() {
     if (active.id === 'fourier') {
       cursor = (cursor + dt / 5000) % 1;
       $('cursor').value = cursor;
-      $('cursor-out').value = (cursor * 160).toFixed(1) + ' ms';
+      $('cursor-out').value = loc((cursor * 160).toFixed(1)) + ' ms';
       drawScene();
     } else {
       playValue += dt * (active.id === 'convolution' ? 0.008 : 0.065);
@@ -243,7 +245,7 @@ function toggleMotion() {
       if (state[f.key] !== value) {
         state[f.key] = value;
         $('p-' + f.key).value = value;
-        $('v-' + f.key).textContent = value + ' ' + f.unit;
+        $('v-' + f.key).textContent = loc(value) + ' ' + f.unit;
         update();
       }
     }
@@ -315,7 +317,7 @@ function render() {
         '</label><input id="cursor" type="range" min="0" max="1" step=".001" value="' +
         cursor +
         '"><output id="cursor-out">' +
-        (cursor * 160).toFixed(1) +
+        loc((cursor * 160).toFixed(1)) +
         ' ms</output></div></div>'
       : '') +
     '<div id="charts"></div></section><div class="controls"><div class="control-head"><h2>' +
@@ -332,7 +334,7 @@ function render() {
           tr(f.fr, f.en) +
           (f.options
             ? ''
-            : '<output id="v-' + f.key + '">' + state[f.key] + ' ' + f.unit + '</output>') +
+            : '<output id="v-' + f.key + '">' + loc(state[f.key]) + ' ' + f.unit + '</output>') +
           '</label>' +
           (f.options
             ? '<select id="p-' +
@@ -395,7 +397,7 @@ function render() {
   for (const f of active.fields) {
     $('p-' + f.key).addEventListener('input', e => {
       state[f.key] = f.options ? e.target.value : +e.target.value;
-      if (!f.options) $('v-' + f.key).textContent = state[f.key] + ' ' + f.unit;
+      if (!f.options) $('v-' + f.key).textContent = loc(state[f.key]) + ' ' + f.unit;
       scheduleUpdate();
     });
   }
@@ -409,7 +411,7 @@ function render() {
   if ($('cursor'))
     $('cursor').oninput = e => {
       cursor = +e.target.value;
-      $('cursor-out').value = (cursor * 160).toFixed(1) + ' ms';
+      $('cursor-out').value = loc((cursor * 160).toFixed(1)) + ' ms';
       drawScene();
     };
   update();
@@ -430,7 +432,9 @@ function update() {
   if (hasCatalog() || hasMethod() || !$('charts')) return;
   const r = active.run(state);
   $('metrics').innerHTML = r.metrics
-    .map(([k, v]) => '<div class="metric"><span>' + k + '</span><strong>' + v + '</strong></div>')
+    .map(
+      ([k, v]) => '<div class="metric"><span>' + k + '</span><strong>' + loc(v) + '</strong></div>'
+    )
     .join('');
   if ($('charts').children.length !== r.plots.length || !$('charts').querySelector('canvas')) {
     $('charts').innerHTML = r.plots
@@ -448,7 +452,9 @@ function update() {
       )
       .join('');
   }
-  r.plots.forEach((p, i) => plot($('chart-' + i), p.series, p.opts));
+  r.plots.forEach((p, i) =>
+    plot($('chart-' + i), p.series, { ...p.opts, decimal: lang === 'fr' ? ',' : '.' })
+  );
   drawScene();
 }
 window.addEventListener('hashchange', () => {
