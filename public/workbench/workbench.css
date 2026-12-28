@@ -854,3 +854,14 @@ body.wb-computing .display-foot #status::before {
     animation: none;
   }
 }
+
+/* File-picker styled as a button (restore configuration). */
+.wb-file-button {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.wb-file-button:focus-within {
+  outline: 2px solid #965018;
+  outline-offset: 2px;
+}

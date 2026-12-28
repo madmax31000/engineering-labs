@@ -419,14 +419,21 @@
         <div>
           <h2 data-fr="Exporter le résultat" data-en="Export the result">Exporter le résultat</h2>
           <p
-            data-fr="CSV avec temps, entrée et sortie ; WAV mono float32 sans écrêtage implicite ; JSON de la chaîne et des paramètres."
-            data-en="CSV with time, input and output; mono float32 WAV without implicit clipping; JSON pipeline and parameters."
+            data-fr="CSV avec temps, entrée et sortie ; WAV mono float32 sans écrêtage implicite ; JSON de la chaîne et des paramètres, réimportable pour restaurer la session (chaîne, réglages, générateur)."
+            data-en="CSV with time, input and output; mono float32 WAV without implicit clipping; JSON pipeline and parameters, re-importable to restore the session (chain, settings, generator)."
           ></p>
         </div>
         <div class="wb-export-buttons">
           <button id="export-csv" class="wb-button secondary">CSV ↓</button
           ><button id="export-wav" class="wb-button secondary">WAV ↓</button
           ><button id="export-json" class="wb-button secondary">JSON ↓</button
+          ><label class="wb-button secondary wb-file-button"
+            ><span data-fr="Restaurer (JSON) ↑" data-en="Restore (JSON) ↑">Restaurer (JSON) ↑</span
+            ><input
+              id="config-file"
+              type="file"
+              accept=".json,application/json"
+              class="sr-only" /></label
           ><button id="export-python" class="wb-button secondary">Python ↓</button
           ><button id="export-matlab" class="wb-button secondary">MATLAB / Octave ↓</button
           ><button id="print" class="wb-button secondary">

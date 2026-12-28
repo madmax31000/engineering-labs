@@ -11,6 +11,7 @@ import {
   wavExport
 } from './engine.js';
 import { generateSignal, pipelineCode } from './advanced.js';
+import { parseConfig } from './config.js';
 import { acquireSerial } from './serial.js';
 const $ = id => document.getElementById(id);
 let lang = localStorage.getItem('signal-language') === 'en' ? 'en' : 'fr';
@@ -26,6 +27,30 @@ const types = {
   normalize: ['Normalisation crête', 'Peak normalization']
 };
 const errors = {
+  config_format: [
+    'Fichier de configuration illisible (JSON attendu).',
+    'Unreadable configuration file (JSON expected).'
+  ],
+  config_chain: [
+    'Configuration : chaîne de traitement absente ou trop longue (32 étapes au plus).',
+    'Configuration: processing chain missing or too long (32 stages at most).'
+  ],
+  config_stage: [
+    'Configuration : type d’opération inconnu.',
+    'Configuration: unknown operation type.'
+  ],
+  config_parameter: [
+    'Configuration : paramètre manquant ou non numérique.',
+    'Configuration: missing or non-numeric parameter.'
+  ],
+  config_setting: [
+    'Configuration : réglage d’analyse non reconnu.',
+    'Configuration: unrecognised analysis setting.'
+  ],
+  config_generator: [
+    'Configuration : paramètres du générateur invalides.',
+    'Configuration: invalid generator parameters.'
+  ],
   invalid_number: [
     'Valeur non finie ou hors plage numérique.',
     'Non-finite or out-of-range value.'
@@ -683,6 +708,15 @@ $('export-json').onclick = () => {
         },
         chain: activeStages(),
         selectedNode: tap,
+        // Analysis settings: with chain and generator, this file restores the session.
+        settings: {
+          view: $('view').value,
+          position: +$('position').value,
+          fftSize: $('fft-size').value,
+          window: $('window').value,
+          tfSize: $('tf-size').value,
+          threshold: +$('threshold').value
+        },
         timeFrequency: {
           n: result.tf[1].n,
           hop: result.tf[1].hop,
@@ -843,6 +877,48 @@ function renderAdvanced(r) {
     ' · ' +
     $('diagnostics').textContent;
 }
+$('config-file').onchange = async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    if (file.size > 1e6) throw Error('config_format');
+    const config = parseConfig(await file.text());
+    if (config.generator) {
+      fileToken++;
+      setSource(generateSignal(config.generator), tr('Générateur', 'Generator'));
+      const g = config.generator;
+      for (const [id, v] of [
+        ['gen-kind', g.kind],
+        ['gen-fs', g.fs],
+        ['gen-duration', g.duration],
+        ['gen-f0', g.f0],
+        ['gen-f1', g.f1],
+        ['gen-amp', g.amplitude],
+        ['gen-noise', g.noise]
+      ])
+        $(id).value = v;
+    }
+    stages = config.chain;
+    tap = null;
+    const s = config.settings,
+      ids = {
+        view: 'view',
+        position: 'position',
+        fftSize: 'fft-size',
+        window: 'window',
+        tfSize: 'tf-size',
+        threshold: 'threshold'
+      };
+    for (const [k, id] of Object.entries(ids)) if (s[k] !== undefined) $(id).value = s[k];
+    renderStages();
+    schedule();
+    showError('file-error', null);
+  } catch (error) {
+    fileError = error.message;
+    showError('file-error', fileError);
+  }
+};
 $('generate').onclick = () => {
   try {
     fileToken++;
