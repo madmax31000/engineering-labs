@@ -10,12 +10,12 @@ const fmt=(x,n=4)=>x===null?'—':Math.abs(x)>=1e5||Math.abs(x)>0&&Math.abs(x)<.
 const number=(x,n=4)=>Number(x.toPrecision(n));
 let source=demo(),sourceName='',channel=0,stages=[],result=null,revision=0,fileToken=0,timer,workerError=false,fileError=null,processError=null;
 const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
-const defaultStage=type=>({type,bypass:false,...(['lowpass','highpass','bandpass','notch'].includes(type)?{fc:number(source.fs*.08,6),q:Math.SQRT1_2}:type==='moving'?{n:8}:type==='gain'?{db:0}:{})});
+const defaultStage=type=>({type,bypass:false,...(['lowpass','highpass','bandpass','notch'].includes(type)?{fc:number(source.fs*.08,6),q:0.70710678}:type==='moving'?{n:8}:type==='gain'?{db:0}:{})});
 function defaultChain(){return [{...defaultStage('dc')},{...defaultStage('lowpass'),fc:80}]}
 stages=defaultChain();
 function showError(id,code){$(id).hidden=!code;$(id).textContent=code?errorText(code):''}
 function updateLabels(){document.documentElement.lang=lang;document.querySelectorAll('[data-fr]').forEach(e=>e.textContent=e.dataset[lang]);for(const l of ['fr','en'])$(l).setAttribute('aria-pressed',String(l===lang));
- $('file').setAttribute('aria-label',tr('Importer un fichier WAV ou CSV','Import a WAV or CSV file'));$('stage-select').setAttribute('aria-label',tr('Type de traitement','Processing type'));$('window').setAttribute('aria-label',tr('Fenêtre FFT','FFT window'));$('wave').setAttribute('aria-label',tr('Signal temporel avant et après','Before and after waveform'));$('spectrum').setAttribute('aria-label',tr('Spectre avant et après','Before and after spectrum'));
+ $('file').setAttribute('aria-label',tr('Importer un fichier WAV ou CSV','Import a WAV or CSV file'));$('stage-select').setAttribute('aria-label',tr('Type de traitement','Processing type'));$('window').setAttribute('aria-label',tr('Fenêtre FFT','FFT window'));$('freq-zoom').setAttribute('aria-label',tr('Étendue fréquentielle','Frequency extent'));$('db-span').setAttribute('aria-label',tr('Dynamique affichée','Displayed dynamic range'));$('wave').setAttribute('aria-label',tr('Signal temporel avant et après','Before and after waveform'));$('spectrum').setAttribute('aria-label',tr('Spectre avant et après','Before and after spectrum'));
  const selected=$('stage-select').value;$('stage-select').replaceChildren();for(const [v,n] of Object.entries(types)){const o=document.createElement('option');o.value=v;o.textContent=n[lang==='fr'?0:1];$('stage-select').append(o)}if(selected&&types[selected])$('stage-select').value=selected;
  sourceInfo();renderStages();showError('file-error',fileError);showError('process-error',processError);if(result)renderResult(result);else schedule();}
 function sourceInfo(){
@@ -41,14 +41,14 @@ function renderStages(){
  $('stages').append(article);
  });
 }
-function setSource(s,name){source=s;sourceName=name;channel=s.comparison?1:0;stages=s.format==='DEMO'?defaultChain():[];$('position').value=0;$('view').value='all';fileError=null;sourceInfo();showError('file-error',null);renderStages();schedule()}
+function setSource(s,name){source=s;sourceName=name;channel=s.comparison?1:0;stages=s.format==='DEMO'?defaultChain():[];$('position').value=0;$('view').value=s.format==='DEMO'?'.1':'all';fileError=null;sourceInfo();showError('file-error',null);renderStages();schedule()}
 $('demo').onclick=()=>{fileToken++;setSource(demo(),'')};
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const token=++fileToken,rate=$('csv-rate').value;fileError=null;showError('file-error',null);
  try{if(f.size>MAX_FILE)throw Error('too_large');const s=f.name.toLowerCase().endsWith('.wav')?readWav(await f.arrayBuffer()):readCsv(await f.text(),rate);if(token!==fileToken)return;setSource(s,f.name);}
  catch(e){if(token!==fileToken)return;fileError=e.message;showError('file-error',fileError);}
 };
 $('channel').onchange=e=>{channel=e.target.value;schedule()};$('clear').onclick=()=>{stages=[];renderStages();schedule()};$('add').onclick=()=>{if(stages.length<MAX_STAGES){stages.push(defaultStage($('stage-select').value));renderStages();schedule()}};
-for(const id of ['view','position','fft-size','window'])$(id).oninput=schedule;
+for(const id of ['view','position','fft-size','window'])$(id).oninput=schedule;for(const id of ['freq-zoom','db-span'])$(id).onchange=()=>{if(result)renderResult(result)};
 function setExport(enabled){for(const id of ['export-csv','export-wav','export-json'])$(id).disabled=!enabled;$('export-wav').disabled=!enabled||!Number.isInteger(source.fs)}
 function schedule(){
  revision++;result=null;setExport(false);processError=null;showError('process-error',null);$('status').textContent=tr('Calcul en cours…','Processing…');clearTimeout(timer);const id=revision;
@@ -63,10 +63,10 @@ function renderResult(r){
  $('stats').replaceChildren();for(let i=0;i<4;i++){const div=document.createElement('div');div.className='wb-stat';const span=document.createElement('span');span.textContent=names[i];const strong=document.createElement('strong'),small=document.createElement('small');const val=j=>i===3?(r.spectra[j].peakHz===null?'—':fmt(r.spectra[j].peakHz,6)+' Hz'):fmt(r.stats[j][keys[i]],5)+' '+u;strong.textContent=val(1);small.textContent=val(0);div.append(span,strong,small);$('stats').append(div)}
  const colors=['#84b1cc','#f9ba76'];const series=r.waves.map((data,i)=>({data,color:colors[i],width:i===0?1:1.55,alpha:i===0?.8:1}));plot($('wave'),series,{xlabel:'t (s)',ylabel:u});
  const curves=r.spectra.map((s,i)=>({data:Array.from(s.amplitude,(v,k)=>({x:k*s.df,y:20*Math.log10(Math.max(1e-12,v))})),color:colors[i],width:i===0?1:1.55,alpha:i===0?.8:1}));
- plot($('spectrum'),curves,{xlim:[0,source.fs/2],xlabel:'f (Hz)',ylabel:'dB re 1 '+u});const a=r.spectra[0];$('fft-info').textContent='N = '+a.n+' · Δf = '+fmt(a.df,6)+' Hz · '+tr('Bloc','Block')+' '+fmt(source.origin+a.start/source.fs,6)+'–'+fmt(source.origin+(a.start+a.n)/source.fs,6)+' s · '+($('window').value==='hann'?'Hann':tr('Rectangulaire','Rectangular'));
+ const fmax=source.fs/2*Number($('freq-zoom').value),span=Number($('db-span').value);let peakDb=-240;for(const c of curves)for(const p of c.data)if(p.x<=fmax)peakDb=Math.max(peakDb,p.y);const top=Math.ceil(peakDb/10)*10;plot($('spectrum'),curves,{xlim:[0,fmax],ylim:[top-span,top],xlabel:'f (Hz)',ylabel:'dB re 1 '+u});const a=r.spectra[0];$('fft-info').textContent='N = '+a.n+' · Δf = '+fmt(a.df,6)+' Hz · '+tr('Bloc','Block')+' '+fmt(source.origin+a.start/source.fs,6)+'–'+fmt(source.origin+(a.start+a.n)/source.fs,6)+' s · '+($('window').value==='hann'?'Hann':tr('Rectangulaire','Rectangular'));
  $('status').textContent=tr('Calcul terminé · ','Processing complete · ')+stages.filter(s=>!s.bypass).length+' '+tr('opération(s)','operation(s)');
 }
-function download(data,type,ext){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='signal-lab-result.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function download(data,type,ext){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='signal-lab-result.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
 $('export-csv').onclick=()=>{if(result)download(csvExport(channelData(source,channel),result.output,source.fs,source.origin),'text/csv;charset=utf-8','csv')};
 $('export-wav').onclick=()=>{if(result)try{download(wavExport(result.output,source.fs),'audio/wav','wav')}catch(e){processError=e.message;showError('process-error',processError)}};
 $('export-json').onclick=()=>{if(!result)return;download(JSON.stringify({version:'1.2.0',source:{name:sourceName||'synthetic calibration',format:source.format,fs:source.fs,channel,origin_s:source.origin,samples:result.output.length,unit:source.unit},chain:stages,statistics:{input:result.stats[0],output:result.stats[1]},fft:{n:result.spectra[0].n,df_hz:result.spectra[0].df,start_sample:result.spectra[0].start,window:$('window').value,input_peak_hz:result.spectra[0].peakHz,output_peak_hz:result.spectra[1].peakHz}},null,2),'application/json','json')};
