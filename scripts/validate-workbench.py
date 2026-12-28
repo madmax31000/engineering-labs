@@ -1,5 +1,6 @@
 """Independent SciPy/NumPy benchmarks, including file interchange.
 Synthetic calibration data only; no physical-instrument certification."""
+import sys
 import json, tempfile, subprocess
 from pathlib import Path
 import numpy as np
@@ -70,5 +71,6 @@ def main():
             report.append({'id':c['id'],'checks':errors});print('PASS',c['id'])
     points=sum(v['points'] for r in report for v in r['checks'].values())
     result={'passed':len(report),'points':points,'numpy':np.__version__,'scipy':scipy.__version__,'scope':'Independent numerical comparisons; synthetic calibration signals, no physical instrument calibration.','cases':report}
-    Path('public/workbench/validation.json').write_text(json.dumps(result,indent=2)+'\n');print(f'{len(report)} scenarios; {points} numerical observations')
+    if '--check' not in sys.argv: Path('public/workbench/validation.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(f'{len(report)} scenarios; {points} numerical observations')
 if __name__=='__main__':main()

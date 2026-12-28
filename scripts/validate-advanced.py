@@ -1,4 +1,5 @@
 """Independent SciPy comparison for STFT density and Welch, plus executable Python export."""
+import sys
 import subprocess,json
 from pathlib import Path
 import numpy as np
@@ -28,5 +29,5 @@ ns={};exec(r['code'],ns)
 actual=ns['signal_lab'](cases[0]['x']);np.testing.assert_allclose(actual,r['output'],rtol=1e-8,atol=1e-10)
 report.append({'case':'export-python-all-stages','observations':len(actual),'max_abs_error':float(np.max(abs(actual-r['output'])))})
 out={'scope':'synthetic numerical verification; no hardware calibration or external certification','reference':f'NumPy {np.__version__}; SciPy {scipy.__version__}','cases':len(report),'observations':sum(c['observations'] for c in report),'results':report}
-(root/'public/workbench/advanced-validation.json').write_text(json.dumps(out,indent=2)+'\n')
+if '--check' not in sys.argv: (root/'public/workbench/advanced-validation.json').write_text(json.dumps(out,indent=2)+'\n')
 print(f"{out['cases']} scenarios; {out['observations']} observations; all passed")
