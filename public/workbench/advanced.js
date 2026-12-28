@@ -157,11 +157,12 @@ export function pipelineCode(stages, fs, language = 'python') {
     if (['lowpass', 'highpass', 'bandpass', 'notch'].includes(s.type)) {
       const { b, a } = biquad(s.type, fs, +s.fc, +s.q);
       line = (py ? 'x = lfilter(' : 'x = filter(') + arr(b) + ', ' + arr(a) + ', x)';
-    } else if (s.type === 'moving')
+    } else if (s.type === 'moving') {
+      const n = Number(s.n);
       line = py
-        ? 'x = lfilter(np.ones(' + s.n + ') / ' + s.n + ', [1.0], x)'
-        : 'x = filter(ones(1,' + s.n + ') / ' + s.n + ', 1, x)';
-    else if (s.type === 'gain') line = 'x = x * ' + 10 ** (+s.db / 20);
+        ? 'x = lfilter(np.ones(' + n + ') / ' + n + ', [1.0], x)'
+        : 'x = filter(ones(1,' + n + ') / ' + n + ', 1, x)';
+    } else if (s.type === 'gain') line = 'x = x * ' + 10 ** (+s.db / 20);
     else if (s.type === 'dc') line = py ? 'x = x - np.mean(x)' : 'x = x - mean(x)';
     else if (s.type === 'normalize')
       line = py

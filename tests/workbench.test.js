@@ -257,3 +257,17 @@ test('CSV decimal comma rejected when comma is the column separator; two commas 
     /csv_numeric/
   );
 });
+
+test('float WAV export has an 18-byte fmt chunk with cbSize = 0 (v2)', () => {
+  const signal = Float64Array.from({ length: 64 }, (_, i) => Math.fround(Math.sin(i / 3)));
+  const d = new DataView(wavExport(signal, 44100));
+  assert.equal(d.getUint32(16, true), 18);
+  assert.equal(d.getUint16(20, true), 3);
+  assert.equal(d.getUint16(36, true), 0);
+  assert.equal(
+    String.fromCharCode(d.getUint8(50), d.getUint8(51), d.getUint8(52), d.getUint8(53)),
+    'data'
+  );
+  assert.equal(d.getUint32(4, true), d.byteLength - 8);
+  assert.deepEqual(Array.from(readWav(d.buffer).signals[0]), Array.from(signal));
+});

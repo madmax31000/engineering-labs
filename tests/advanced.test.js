@@ -63,3 +63,10 @@ test('MATLAB filename function', () =>
     pipelineCode([{ type: 'moving', n: 3 }], 1000, 'matlab'),
     /function x = signal_lab\(x\)/
   ));
+test('code export writes the moving-average length as a number (v2)', () => {
+  for (const language of ['python', 'matlab']) {
+    const c = pipelineCode([{ type: 'moving', n: '08' }], 1000, language);
+    assert.ok(c.includes('ones(' + (language === 'python' ? '8)' : '1,8)')), c);
+    assert.ok(!c.includes('08'));
+  }
+});

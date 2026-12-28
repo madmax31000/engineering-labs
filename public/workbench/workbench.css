@@ -828,3 +828,29 @@
     display: none;
   }
 }
+
+/* Calculation in progress: a discreet pulsing marker before the status text. */
+body.wb-computing .display-foot #status::before {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.05em;
+  animation: wb-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes wb-pulse {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.wb-computing .display-foot #status::before {
+    animation: none;
+  }
+}

@@ -124,10 +124,41 @@ let source = demo(),
   revision = 0,
   fileToken = 0,
   timer,
-  workerError = false,
+  workerFailures = 0,
+  sourceSerial = 0,
   fileError = null,
   processError = null;
-const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+let worker;
+// The worker is recreated after a crash and the last request is sent again once;
+// a second consecutive crash is reported to the user instead of looping.
+function startWorker() {
+  const instance = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  worker = instance;
+  instance.onerror = event => {
+    event.preventDefault?.();
+    instance.terminate();
+    if (worker !== instance) return; // late error from a replaced worker
+    workerFailures++;
+    if (workerFailures === 1) {
+      startWorker();
+      schedule();
+      return;
+    }
+    // Persistent failure: report it; a new worker is created only on the next request.
+    worker = null;
+    processError = 'worker';
+    showError('process-error', processError);
+    $('status').textContent = errorText('worker');
+    setBusy(false);
+    setExport(false);
+  };
+  instance.onmessage = receive;
+}
+startWorker();
+function setBusy(on) {
+  document.querySelector('.wb-main')?.setAttribute('aria-busy', String(on));
+  document.body.classList.toggle('wb-computing', on);
+}
 const defaultStage = type => ({
   type,
   bypass: false,
@@ -376,6 +407,7 @@ function renderStages() {
 function setSource(s, name) {
   tap = null;
   source = s;
+  sourceSerial++;
   sourceName = name;
   channel = s.comparison ? 1 : 0;
   stages = s.format === 'DEMO' ? defaultChain() : [];
@@ -448,6 +480,18 @@ function setExport(enabled) {
     $(id).disabled = !enabled;
   $('export-wav').disabled = !enabled || !Number.isInteger(source.fs);
 }
+// FFT sizes longer than the signal would silently fall back to a smaller block:
+// disable them and select the largest size that fits (largest power of two ≤ n).
+function limitFftSizes(n) {
+  const select = $('fft-size'),
+    largest = 2 ** Math.floor(Math.log2(Math.max(n, 1)));
+  let fits = null;
+  for (const option of select.options) {
+    option.disabled = Number(option.value) > largest;
+    if (!option.disabled) fits = option;
+  }
+  if (select.selectedOptions[0]?.disabled && fits) select.value = fits.value;
+}
 function schedule() {
   revision++;
   result = null;
@@ -457,11 +501,8 @@ function schedule() {
   $('status').textContent = tr('Calcul en cours…', 'Processing…');
   clearTimeout(timer);
   const id = revision;
+  setBusy(true);
   timer = setTimeout(() => {
-    if (workerError) {
-      $('status').textContent = errorText('worker');
-      return;
-    }
     const input = channelData(source, channel),
       n = input.length,
       fs = source.fs,
@@ -471,8 +512,11 @@ function schedule() {
           : Math.min(n, Math.max(16, Math.round(Number($('view').value) * fs))),
       start = Math.round(((n - length) * Number($('position').value)) / 1000);
     $('position').disabled = length === n;
+    limitFftSizes(n);
+    if (!worker) startWorker();
     worker.postMessage({
       id,
+      sourceKey: sourceSerial + ':' + channel,
       input,
       fs,
       origin: source.origin,
@@ -487,16 +531,11 @@ function schedule() {
     $('position-text').value = fmt(source.origin + start / fs, 6) + ' s';
   }, 85);
 }
-worker.onerror = () => {
-  workerError = true;
-  processError = 'worker';
-  showError('process-error', processError);
-  $('status').textContent = errorText('worker');
-  setExport(false);
-};
-worker.onmessage = e => {
+function receive(e) {
   const r = e.data;
   if (r.id !== revision) return;
+  workerFailures = 0;
+  setBusy(false);
   if (r.error) {
     result = null;
     processError = r.error;
@@ -516,7 +555,7 @@ worker.onmessage = e => {
   result = r;
   renderResult(r);
   setExport(true);
-};
+}
 function renderResult(r) {
   const names = [
       tr('Moyenne', 'Mean'),

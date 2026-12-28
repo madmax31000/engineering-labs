@@ -298,28 +298,32 @@ export function csvExport(input, output, fs, origin = 0) {
 }
 export function wavExport(output, fs) {
   if (!Number.isInteger(fs) || fs < 1 || fs > 1e7) fail('wav_rate');
+  // IEEE float WAV: an 18-byte fmt chunk with cbSize = 0 is required for non-PCM
+  // formats, followed by the fact chunk (sample count). Data starts at byte 58.
   const n = output.length,
-    d = new DataView(new ArrayBuffer(56 + 4 * n));
+    head = 58,
+    d = new DataView(new ArrayBuffer(head + 4 * n));
   const write = (i, s) => [...s].forEach((v, j) => d.setUint8(i + j, v.charCodeAt(0)));
   write(0, 'RIFF');
   d.setUint32(4, d.byteLength - 8, true);
   write(8, 'WAVE');
   write(12, 'fmt ');
-  d.setUint32(16, 16, true);
+  d.setUint32(16, 18, true);
   d.setUint16(20, 3, true);
   d.setUint16(22, 1, true);
   d.setUint32(24, fs, true);
   d.setUint32(28, fs * 4, true);
   d.setUint16(32, 4, true);
   d.setUint16(34, 32, true);
-  write(36, 'fact');
-  d.setUint32(40, 4, true);
-  d.setUint32(44, n, true);
-  write(48, 'data');
-  d.setUint32(52, n * 4, true);
+  d.setUint16(36, 0, true);
+  write(38, 'fact');
+  d.setUint32(42, 4, true);
+  d.setUint32(46, n, true);
+  write(50, 'data');
+  d.setUint32(54, n * 4, true);
   for (let i = 0; i < n; i++) {
     if (!Number.isFinite(output[i]) || Math.abs(output[i]) > 3.402823466e38) fail('wav_range');
-    d.setFloat32(56 + i * 4, output[i], true);
+    d.setFloat32(head + i * 4, output[i], true);
   }
   return d.buffer;
 }

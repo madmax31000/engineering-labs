@@ -1,37 +1,14 @@
-import { process, statistics, spectrumAt, waveEnvelope } from './engine.js';
-import { timeFrequency, diagnostics } from './advanced.js';
+import { makeComputer } from './compute.js';
+const compute = makeComputer();
 self.onmessage = e => {
-  const {
-    id,
-    input,
-    fs,
-    origin,
-    stages,
-    start,
-    length,
-    fftSize,
-    window,
-    tfSize = 512,
-    threshold = 1
-  } = e.data;
   try {
-    const output = process(input, fs, stages),
-      a = spectrumAt(input, fs, start, fftSize, window),
-      b = spectrumAt(output, fs, start, fftSize, window);
-    const response = {
-      id,
-      output,
-      tf: [timeFrequency(input, fs, tfSize), timeFrequency(output, fs, tfSize)],
-      diagnostics: [diagnostics(input, threshold), diagnostics(output, threshold)],
-      stats: [statistics(input), statistics(output)],
-      spectra: [a, b],
-      waves: [
-        waveEnvelope(input, fs, start, length, 1600, origin),
-        waveEnvelope(output, fs, start, length, 1600, origin)
-      ]
-    };
-    self.postMessage(response, [output.buffer, a.amplitude.buffer, b.amplitude.buffer]);
+    const response = compute(e.data);
+    self.postMessage(response, [
+      response.output.buffer,
+      response.spectra[0].amplitude.buffer,
+      response.spectra[1].amplitude.buffer
+    ]);
   } catch (error) {
-    self.postMessage({ id, error: error.message });
+    self.postMessage({ id: e.data.id, error: error.message });
   }
 };
