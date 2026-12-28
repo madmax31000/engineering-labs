@@ -146,3 +146,31 @@ select{width:100%;margin-top:8px;font-weight:600;background:#eff1ea;border-color
 .intro-text,.controls{min-width:0}
 @media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.lab-progress{display:none}.lab-intro{display:block}.lab-intro h1{font-size:clamp(30px,8.5vw,39px);overflow-wrap:anywhere}#nav{max-width:100%}.controls .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{min-width:0}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.chart-head{flex-wrap:wrap;gap:4px}.chart-head span{text-align:left}.scene-wrap{padding-bottom:9px}.theory{padding:10px 0 4px}.next{margin-top:5px}}
+/* Reference curriculum and semantic, textbook-style mathematics. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.catalog-button{display:flex;align-items:center;justify-content:space-between;margin:0 3px 6px;padding:10px 9px;border-radius:7px;background:#dce7dc;color:#204b3a;font-weight:700;font-size:12px}
+.find{width:100%;border:1px solid var(--line);border-radius:7px;padding:9px;background:var(--paper);color:var(--ink);font-size:12px;min-width:0}
+#chapter-nav{display:flex;flex-direction:column;gap:3px;max-height:calc(100vh - 240px);overflow-y:auto;scrollbar-width:thin;padding-right:2px}
+.chapter-nav summary{list-style:none;padding:9px 5px;font-weight:650;font-size:11px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#40584c}
+.chapter-nav summary::before{content:'›';font-size:16px;line-height:1;color:#74917e}
+.chapter-nav[open] summary::before{content:'⌄'}
+.chapter-nav summary small{margin-left:auto;color:var(--muted);font:10px ui-monospace,monospace}
+.chapter-nav .nav{padding:7px 4px;gap:7px}
+.chapter-nav .nav-icon{height:27px;width:27px}
+.chapter-nav .nav-copy b{font-size:11px}
+.math-panel{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;padding:22px;border:1px solid #d3d9d0;border-radius:12px;background:var(--paper)}
+.math-panel h2{font-size:17px;font-weight:730;letter-spacing:-.3px;margin-bottom:12px}
+.equation-sheet{background:#edf1e8;border:1px solid #d9e3d4;border-radius:7px;padding:15px 11px;overflow-x:auto;color:#194637}
+.equation-sheet math{font-family:"Latin Modern Math","STIX Two Math","Cambria Math",math;font-size:clamp(19px,2.1vw,28px);margin:10px auto 15px;display:block;width:max-content;max-width:none;text-align:center;padding:0 4px}
+.equation-sheet math:last-child{margin-bottom:10px}
+.math-panel .note{font-size:14px;line-height:1.75;color:#43594d}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px;margin-bottom:24px}
+.catalog-chapter{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:17px}
+.catalog-chapter h2{font-size:18px;letter-spacing:-.4px}
+.catalog-count{font:11px ui-monospace,monospace;color:#39755e;margin:6px 0 12px}
+.catalog-link,.catalog-planned{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 0;font-size:12px}
+.catalog-link{font-weight:680;color:#245d4e}
+.catalog-planned{color:#777f77}
+.catalog-planned small{font-size:10px;white-space:nowrap}
+@media(max-width:850px){.math-panel{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:620px){#nav{display:block;max-height:none;overflow:visible;padding:10px 12px}.catalog-button{margin:0 0 8px}.find{margin-bottom:5px}#chapter-nav{flex-direction:row;overflow-x:auto;max-height:none;padding:0;gap:8px;align-items:flex-start}.chapter-nav{flex:0 0 auto;min-width:110px;max-width:210px}.chapter-nav summary{background:#e8ebe3;border-radius:6px;padding:8px}.chapter-nav .nav{width:100%;max-width:210px}.chapter-nav .nav-copy b{white-space:normal}.math-panel{padding:15px}.equation-sheet math{font-size:19px}}

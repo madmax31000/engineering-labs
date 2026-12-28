@@ -41,3 +41,6 @@ Prototype developed with AI assistance for Mehdi Abdelhak; the owner should revi
 
 ## Interface v0.2.0
 The experimental landing page and Signal Lab use a light editorial shell and dark scientific instruments. Fourier decomposition is shown in three separated orthographic planes using the same two-tone equations. The cursor moves through a fixed 160 ms observation interval; this is a visual inspection aid rather than a physical 3D simulation. Existing numerical experiments and their validation are unchanged.
+
+## Interface v0.3.0
+18 interactive experiments are organized into 11 curriculum chapters. Chapters with no completed module are listed as planned in the curriculum page. The scientific equations are rendered using native semantic MathML, with a serif mathematical font stack (no third-party requests). Dedicated model tests cover sine power, Fourier series, window gain, quantization bounds, FIR properties, cross-correlation, pole-zero cancellation, noise, OFDM orthogonality and Doppler. The 70-experiment curriculum remains an ongoing target, not a completed release.
