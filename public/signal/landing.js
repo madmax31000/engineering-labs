@@ -111,14 +111,21 @@ function draw() {
   c.lineTo(X(cursor), h - 27);
   c.stroke();
   c.setLineDash([]);
+  // The moving cursor label is clamped inside the plot and the fixed end labels
+  // are hidden while it overlaps them (previously '1.0 ms' was drawn over '0 ms').
+  const text = (cursor * 160).toFixed(1).replace('.', lang === 'fr' ? ',' : '.') + ' ms',
+    half = c.measureText(text).width / 2,
+    centre = Math.max(l + half, Math.min(w - r - half, X(cursor))),
+    gap = 8;
   c.fillStyle = '#a1a7ad';
   c.textAlign = 'left';
-  c.fillText('0 ms', l, h - 8);
+  if (centre - half > l + c.measureText('0 ms').width + gap) c.fillText('0 ms', l, h - 8);
   c.textAlign = 'right';
-  c.fillText('160 ms', w - r, h - 8);
+  if (centre + half < w - r - c.measureText('160 ms').width - gap)
+    c.fillText('160 ms', w - r, h - 8);
   c.textAlign = 'center';
   c.fillStyle = '#f9ba76';
-  c.fillText((cursor * 160).toFixed(1) + ' ms', X(cursor), h - 8);
+  c.fillText(text, centre, h - 8);
   c.textAlign = 'left';
 }
 function tick(time) {

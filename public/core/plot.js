@@ -36,28 +36,29 @@ export function plot(
   ctx.fillStyle = '#a2b1ad';
   ctx.strokeStyle = '#334141';
   ctx.lineWidth = 1;
-  const fmt = (x, span) =>
-    Math.abs(x) < Math.abs(span) * 0.0005
-      ? '0'
-      : Number(x.toPrecision(3)).toString().replace('.', decimal);
-  for (let i = 0; i <= 5; i++) {
-    let x = l + (w * i) / 5;
+  const label = (v, step) => tickLabel(v, step).replace('.', decimal);
+  const xs = niceTicks(minX, maxX, Math.max(3, Math.min(8, Math.round(w / 90)))),
+    ys = niceTicks(minY, maxY, Math.max(3, Math.min(6, Math.round(h / 45))));
+  ctx.textAlign = 'center';
+  for (const v of xs.values) {
+    const x = X(v);
     ctx.beginPath();
     ctx.moveTo(x, t);
     ctx.lineTo(x, t + h);
     ctx.stroke();
-    ctx.textAlign = 'center';
-    ctx.fillText(fmt(minX + ((maxX - minX) * i) / 5, maxX - minX), x, t + h + 16);
+    ctx.fillText(label(v, xs.step), x, t + h + 16);
   }
-  for (let i = 0; i <= 4; i++) {
-    let y = t + (h * i) / 4;
+  ctx.textAlign = 'right';
+  for (const v of ys.values) {
+    const y = Y(v);
     ctx.beginPath();
     ctx.moveTo(l, y);
     ctx.lineTo(l + w, y);
     ctx.stroke();
-    ctx.textAlign = 'right';
-    ctx.fillText(fmt(maxY - ((maxY - minY) * i) / 4, maxY - minY), l - 7, y + 4);
+    ctx.fillText(label(v, ys.step), l - 7, y + 4);
   }
+  // Frame, so the plot area stays delimited when no tick falls on an edge.
+  ctx.strokeRect(l, t, w, h);
   ctx.textAlign = 'center';
   ctx.fillText(xlabel, l + w / 2, height - 3);
   ctx.save();
@@ -113,3 +114,31 @@ export function plot(
   ctx.restore();
 }
 export const xy = (ys, fs = 1) => Array.from(ys, (y, i) => ({ x: i / fs, y }));
+
+/**
+ * Round tick positions (1, 2 or 5 × 10^k) inside [min, max], about `target` intervals.
+ * The axis limits are not changed: ticks are placed at round values within them.
+ */
+export function niceTicks(min, max, target = 5) {
+  const span = max - min;
+  if (!(span > 0) || !Number.isFinite(span)) return { step: 1, values: [min] };
+  const raw = span / target,
+    power = 10 ** Math.floor(Math.log10(raw)),
+    // nearest of 1, 2, 5, 10 × 10^k on a logarithmic scale
+    step = Number(
+      [1, 2, 5, 10]
+        .map(m => m * power)
+        .sort((a, b) => Math.abs(Math.log(a / raw)) - Math.abs(Math.log(b / raw)))[0]
+        .toPrecision(12)
+    );
+  const values = [];
+  for (let k = Math.ceil(min / step - 1e-9); k * step <= max + step * 1e-9; k++)
+    values.push(k === 0 ? 0 : Number((k * step).toPrecision(12)));
+  return { step, values };
+}
+/** One format per axis: decimals needed by the step, or scientific notation for extreme steps. */
+export function tickLabel(v, step) {
+  if (v === 0) return '0';
+  if (step < 1e-3 || step >= 1e6) return Number(v.toPrecision(3)).toExponential();
+  return v.toFixed(Math.max(0, Math.ceil(-Math.log10(step) - 1e-9)));
+}

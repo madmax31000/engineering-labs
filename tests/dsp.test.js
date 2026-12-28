@@ -94,3 +94,32 @@ test('QAM fixed seed reproducible; high SNR lower SER', () => {
   assert.ok(lo.ser > hi.ser);
   eq(hi.ser, 0);
 });
+
+import { niceTicks, tickLabel } from '../public/core/plot.js';
+test('axis ticks are round 1-2-5 values inside the limits (v2)', () => {
+  for (const [a, b, n] of [
+    [0, 0.16, 5],
+    [-1.2, 1.3, 4],
+    [0, 4000, 5],
+    [-60, 0, 4],
+    [0, 12.566, 5],
+    [1e-4, 3e-4, 4],
+    [-15, 15, 5]
+  ]) {
+    const { step, values } = niceTicks(a, b, n),
+      mantissa = step / 10 ** Math.floor(Math.log10(step) + 1e-12);
+    assert.ok(
+      [1, 2, 5].some(m => Math.abs(mantissa - m) < 1e-9),
+      `${a}..${b}: step ${step}`
+    );
+    assert.ok(values.length >= 3 && values.length <= 2 * n + 1, `${a}..${b}: ${values}`);
+    for (const v of values) {
+      assert.ok(v >= a - 1e-12 && v <= b + 1e-12);
+      assert.ok(Math.abs(v / step - Math.round(v / step)) < 1e-9);
+    }
+  }
+  assert.deepEqual(
+    niceTicks(0, 0.16, 5).values.map(v => tickLabel(v, 0.05)),
+    ['0', '0.05', '0.10', '0.15']
+  );
+});
