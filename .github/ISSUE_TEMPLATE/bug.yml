@@ -1,0 +1,33 @@
+name: Bug report
+description: Something does not work in the lab, the workbench or the academy.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Observed and expected behaviour
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, version and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Input file details (workbench)
+      description: Format, size, separator. Do not attach confidential data.

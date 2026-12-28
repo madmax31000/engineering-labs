@@ -65,7 +65,7 @@ Every comparison is tagged with an evidence level, recorded per check in [valida
 | L3 re-implementation | the same published algorithm re-coded in Python: detects coding errors, **not** modelling errors | 9: compressor, doppler, epicycles, exponential, phasor, quantization, reconstruct, sine, step |
 | L4 property only | invariants (perfect reconstruction, energy, uniqueness) | 2: haar, qam256 |
 
-Changes from 1.x:
+Changes from the internal development stages:
 - **Models that displayed a predetermined result now compute it.** Hilbert transform (FFT analytic signal, measured phase shift), SSB (phasing method with a computed Hilbert transform, LSB/USB, measured opposite-sideband level), AM envelope detection (ideal diode–RC peak detector with adjustable τ, or Hilbert envelope, RMS error to the message), three-band equalizer (cascade of RBJ cookbook biquads applied to the signal, measured tone gains), pole–zero (computed stability; conjugate-pair real filter or single complex pair shown on −fs/2…fs/2), LMS (computed verdict, bounds 2/max x² and 2/E[x²], step range extended so divergence is observable).
 - **Circular checks replaced.** Inputs are regenerated in Python rather than read back from plotted data where possible; superposition, time invariance, Kalman (steady-state Riccati gain), Wiener (target noise power, MSE property), QAM (SER within 4σ of square-M-QAM theory), ASK/FSK/BPSK (coherent demodulation recovers the bits), CTFT and Fourier-series coefficients (quadrature), energy (integral), pitch (NumPy argmax) gained independent references.
 - **Spectral windows**: analysis windows are now periodic (SciPy `get_window` convention) everywhere — experiments, STFT, Welch and the workbench FFT; FIR design keeps the symmetric window required for linear phase.
@@ -78,3 +78,55 @@ Still not claimed: experimental validation on hardware, external peer review, ce
 - Workbench suite: **34 scenarios, 261,256 numerical observations** (one new: a French spreadsheet CSV — `;` columns, decimal comma, accented header — written by Python and parsed by the JavaScript importer). Advanced suite unchanged: 19 scenarios, 78,160 observations. Total across the three suites: **200 scenarios, 434,040 observations**.
 - GitHub Actions runs the three suites with pinned `numpy==2.2.4` and `scipy==1.15.3` (`requirements.txt`) in `--check` mode: any mismatch, or any model option without a validation case, fails the build. An injected window fault in each engine was confirmed to fail its job.
 - Scope is unchanged: these are comparisons against independent numerical and analytical references, not peer review or physical instrument calibration.
+
+### 1.0.0-rc.1 — Current state (82 experiments)
+
+| Suite | Result |
+|---|---|
+| Experiments (`validate-science.py`) | 82/82 models, 223/223 cases, 172,569 numerical observations, every UI option value covered |
+| Workbench (`validate-workbench.py`) | 34/34 scenarios, 261,256 observations |
+| Advanced workbench (`validate-advanced.py`) | 19/19 scenarios, 78,160 observations |
+| Total | 276 scenarios, 511,985 observations (NumPy 2.2.4, SciPy 1.15.3) |
+
+Checks by level: L1 445, L2 493, L3 119, L4 51. Strongest level per model: L1 49, L2 22, L3 9
+(compressor, doppler, epicycles, exponential, phasor, quantization, reconstruct, sine, step), L4 2 (haar,
+qam256). Per-experiment checks, errors and tolerances: [TRACEABILITY.md](TRACEABILITY.md).
+
+**Twelve experiments added for 1.0.0** (`public/signal/research/`, validators in `scripts/science/`). Each
+was mutation-checked: one injected fault per model made the validator exit with code 1.
+
+| Experiment | Level | Cases | Evidence levels used | Independent reference | References |
+|---|---|---|---|---|---|
+| ber — BER vs Eb/N₀ (BPSK, QPSK, 16-QAM) | Engineer | 4 | L2, L4 | theory integrated over decision regions; simulated points within a binomial confidence band | Proakis & Salehi 2008; Haykin 2009 |
+| raisedcosine — RC / RRC pulses | Engineer | 5 | L1, L2 | NumPy FFT and convolution; pulse recomputed from its spectrum by quadrature | Proakis & Salehi 2008; Haykin 2009 |
+| equalization — ZF / MMSE / LMS | Engineer | 6 | L1–L4 | `scipy.linalg.solve_toeplitz`; theoretical MSE of the displayed filter | Proakis & Salehi 2008; Haykin 2014 |
+| pll — second-order PLL | Advanced | 5 | L1–L3 | `scipy.signal.lfilter` of the loop error transfer function; zero steady-state error; noise bandwidth | Proakis & Salehi 2008; Haykin 2009 |
+| rangedoppler — FMCW range–Doppler map | Advanced | 4 | L1, L2 | `numpy.fft.fft2` on the same signal; estimates within half a bin of the truth | Richards 2014 |
+| cfar — cell-averaging CFAR | Engineer | 5 | L2, L3 | false-alarm and detection probabilities by numerical integration | Richards 2014; Kay 1998 |
+| rls — RLS vs LMS | Advanced | 6 | L1–L3 | `numpy.linalg.solve` of the weighted regularised least-squares problem at every step | Haykin 2014; Widrow & Hoff 1960 |
+| bilinear — Butterworth by bilinear transform | Engineer | 7 | L1, L2 | `scipy.signal.butter`, `bilinear_zpk`, `freqz_zpk`; closed-form warping | Oppenheim & Schafer 2010; Lyons 2010 |
+| polyphase — rational resampling | Intermediate | 7 | L1–L4 | `scipy.signal.firwin`, `upfirdn`, `freqz` | Vaidyanathan 1993; Oppenheim & Schafer 2010 |
+| lpc — Levinson–Durbin linear prediction | Engineer | 6 | L1, L2 | `scipy.linalg.solve_toeplitz`, `numpy.correlate`, `freqz`, `np.roots` | Kay 1993; Oppenheim & Schafer 2010; Proakis & Salehi 2008 |
+| goertzel — DTMF detection | Intermediate | 15 | L1, L2 | NumPy FFT \|X[k]\|² and the decision recomputed from it | Goertzel 1958; Lyons 2010; Proakis & Salehi 2008 |
+| roc — known-signal detection, ROC | Engineer | 6 | L1, L2, L4 | `scipy.stats.norm`, Mann–Whitney AUC, statistical bounds on P_D | Kay 1998; Proakis & Salehi 2008 |
+
+Full citations: [REFERENCES.md](REFERENCES.md).
+
+### Validation protocol
+
+Applied to every experiment; deviations are listed in [LIMITATIONS.md](LIMITATIONS.md).
+
+1. Identify the equations and hypotheses (displayed in the experiment and in `theory`).
+2. Check units and conventions (one-sided spectra, periodic analysis windows, dB references, sign of the
+   Hilbert transform, Eb/N₀ definition…).
+3. Check the numerical implementation (unit and behavioural tests in `tests/`).
+4. Compare with an independent reference (L1/L2 preferred; L3/L4 labelled as such).
+5. Test several configurations: defaults, stress cases, every option value.
+6. Test limit cases (extreme parameters, zero noise, boundary frequencies).
+7. Measure the numerical error (maximum absolute error recorded per check).
+8. Fix justified tolerances before comparison (comment in the validator).
+9. Document limits (`theory` text, this file, LIMITATIONS.md).
+10. Associate published references (`bibliography.js`, REFERENCES.md).
+
+Not claimed: experimental validation, instrument calibration, certification, external peer review, or
+correctness for parameter values that were not tested.
