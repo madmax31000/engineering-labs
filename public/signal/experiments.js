@@ -2,6 +2,7 @@ import * as d from '../core/dsp.js';
 import { xy } from '../core/plot.js';
 import { extraModules } from './extra.js';
 import { referenceModules } from './reference.js';
+import { researchModules } from './research/index.js';
 export function makeModules(tr) {
   const C = '#60e5d0',
     B = '#8daaff',
@@ -365,6 +366,7 @@ export function makeModules(tr) {
   return [
     ...base.map(m => ({ ...m, chapter: category[m.id] })),
     ...extraModules(tr),
-    ...referenceModules(tr)
+    ...referenceModules(tr),
+    ...researchModules(tr)
   ];
 }

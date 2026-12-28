@@ -102,7 +102,7 @@ for (const m of makeModules((a, b) => a)) {
     .map(f => ({ key: f.key, options: f.options.map(o => (Array.isArray(o) ? o[0] : o)) }));
   Object.assign(state, variants[m.id] || {});
   data[m.id] = { state, result: m.run(state) };
-  for (const [i, change] of (stress[m.id] || []).entries()) {
+  for (const [i, change] of [...(stress[m.id] || []), ...(m.stress || [])].entries()) {
     const v = { ...state, ...change };
     data[m.id + '__' + (i + 1)] = { state: v, result: m.run(v) };
   }

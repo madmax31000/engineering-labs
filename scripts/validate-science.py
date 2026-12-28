@@ -20,6 +20,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import scipy
@@ -32,6 +33,9 @@ data = json.loads(subprocess.check_output(['node', 'scripts/export-models.mjs'])
 fixtures = data.pop('_noise')
 fields = data.pop('_fields')
 checks = {}
+sys.path.insert(0, str(Path(__file__).parent))
+from science import comms, estimation  # noqa: E402  experiment groups added for 1.0.0
+GROUPS = (comms, estimation)
 
 
 def compare(case, actual, expected, atol, rtol, level, what):
@@ -527,7 +531,8 @@ def check(case, s, r):
         eq(p(1, 0, 'x'), signal.correlation_lags(len(p()), len(seq)), L1, 'scipy lags')
         if s['noise'] == 0:
             eq(met(r, 1), s['delay'], L2, 'peak lag = true delay')
-    else:
+    elif not any(group.check(SimpleNamespace(id=id, case=case, s=s, r=r, p=p, eq=eq, true=true, met=lambda n: met(r, n),
+                                              L1=L1, L2=L2, L3=L3, L4=L4, noise=fixtures)) for group in GROUPS):
         raise AssertionError('No benchmark for ' + id)
 
 

@@ -9,5 +9,7 @@ export const chapters = [
   { id: 'digital-mod', name: ['Modulations numériques', 'Digital modulation'] },
   { id: 'noise', name: ['Bruit et estimation', 'Noise & estimation'] },
   { id: 'audio', name: ['Traitement audio', 'Audio DSP'] },
-  { id: 'radio', name: ['Radar et radio', 'Radar & radio'] }
+  { id: 'radio', name: ['Radar et radio', 'Radar & radio'] },
+  { id: 'channel', name: ['Canal, BER et égalisation', 'Channel, BER & equalization'] },
+  { id: 'detection', name: ['Détection et estimation', 'Detection & estimation'] }
 ];
