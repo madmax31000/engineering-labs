@@ -1,12 +1,12 @@
 {
   "numpy": "2.2.4",
   "scipy": "1.15.3",
-  "total_models": 70,
-  "passed_models": 70,
-  "total_cases": 147,
-  "passed_cases": 147,
+  "total_models": 76,
+  "passed_models": 76,
+  "total_cases": 194,
+  "passed_cases": 194,
   "failed": {},
-  "points_checked": 94624,
+  "points_checked": 127590,
   "levels": {
     "L1-external-library": "NumPy/SciPy routine computing the quantity from the inputs",
     "L2-analytic-independent": "closed form, quadrature or theory via a different computational path",
@@ -14,16 +14,17 @@
     "L4-property": "invariant or consistency property only"
   },
   "checks_by_level": {
-    "L1-external-library": 125,
-    "L2-analytic-independent": 120,
-    "L3-reimplementation": 63,
-    "L4-property": 19
+    "L1-external-library": 409,
+    "L2-analytic-independent": 412,
+    "L3-reimplementation": 88,
+    "L4-property": 32
   },
   "models_by_strongest_level": {
     "L1-external-library": [
       "audiofft",
       "autocorrelation",
       "bandpass",
+      "bilinear",
       "butterworth",
       "chebyshev",
       "chirp",
@@ -38,8 +39,10 @@
       "fir",
       "fmcw",
       "fourier",
+      "goertzel",
       "hilbert",
       "invariance",
+      "lpc",
       "matched",
       "modulation",
       "montecarlo",
@@ -51,7 +54,10 @@
       "pitch",
       "pm",
       "polezero",
+      "polyphase",
       "psd",
+      "rls",
+      "roc",
       "ssb",
       "stability",
       "standard",
@@ -3009,6 +3015,5012 @@
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 1
+      }
+    ],
+    "rls": [
+      {
+        "what": "RLS weights = numpy.linalg.solve of weighted normal equations",
+        "level": "L1-external-library",
+        "max_abs_error": 8.382183835919932e-15,
+        "atol": 1e-09,
+        "rtol": 1e-07,
+        "points": 4
+      },
+      {
+        "what": "LMS weights (re-coded update)",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 4
+      },
+      {
+        "what": "noise variance of run 0 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 1 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 2 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 3 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 4 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 5 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 6 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 7 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 8 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 9 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 10 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 11 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 12 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 13 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 14 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 15 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 16 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 17 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 18 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 19 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "RLS learning curve from direct least-squares solutions",
+        "level": "L1-external-library",
+        "max_abs_error": 1.3617579286417936e-16,
+        "atol": 1e-12,
+        "rtol": 1e-06,
+        "points": 400
+      },
+      {
+        "what": "LMS learning curve (re-coded)",
+        "level": "L3-reimplementation",
+        "max_abs_error": 5.551115123125783e-17,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 400
+      },
+      {
+        "what": "noise power from output SNR h^T R h",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.0842021724855044e-19,
+        "atol": 1e-08,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "eigenvalue spread (numpy eigvalsh)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0026667310917858345,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "RLS final MSE metric",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0016670163023846385,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "LMS final MSE metric",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.002024629906046016,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "input lag-1 correlation = rho",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "rls__1": [
+      {
+        "what": "RLS weights = numpy.linalg.solve of weighted normal equations",
+        "level": "L1-external-library",
+        "max_abs_error": 5.551115123125783e-16,
+        "atol": 1e-09,
+        "rtol": 1e-07,
+        "points": 4
+      },
+      {
+        "what": "LMS weights (re-coded update)",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 4
+      },
+      {
+        "what": "noise variance of run 0 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 1 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 2 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 3 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 4 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 5 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 6 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 7 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 8 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 9 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 10 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 11 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 12 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 13 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 14 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 15 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 16 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 17 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 18 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 19 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "RLS learning curve from direct least-squares solutions",
+        "level": "L1-external-library",
+        "max_abs_error": 6.50868248186498e-15,
+        "atol": 1e-12,
+        "rtol": 1e-06,
+        "points": 400
+      },
+      {
+        "what": "LMS learning curve (re-coded)",
+        "level": "L3-reimplementation",
+        "max_abs_error": 5.551115123125783e-17,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 400
+      },
+      {
+        "what": "noise power from output SNR h^T R h",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-08,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "eigenvalue spread (numpy eigvalsh)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "RLS final MSE metric",
+        "level": "L1-external-library",
+        "max_abs_error": 0.00283514810963581,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "LMS final MSE metric",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.003124285799898985,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "input lag-1 correlation = rho",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "rls__2": [
+      {
+        "what": "RLS weights = numpy.linalg.solve of weighted normal equations",
+        "level": "L1-external-library",
+        "max_abs_error": 7.549516567451064e-15,
+        "atol": 1e-09,
+        "rtol": 1e-07,
+        "points": 4
+      },
+      {
+        "what": "LMS weights (re-coded update)",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 4
+      },
+      {
+        "what": "noise variance of run 0 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 1 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 2 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 3 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 4 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 5 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 6 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 7 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 8 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 9 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 10 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 11 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 12 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 13 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 14 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 15 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 16 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 17 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 18 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 19 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "RLS learning curve from direct least-squares solutions",
+        "level": "L1-external-library",
+        "max_abs_error": 1.328147661294743e-16,
+        "atol": 1e-12,
+        "rtol": 1e-06,
+        "points": 400
+      },
+      {
+        "what": "LMS learning curve (re-coded)",
+        "level": "L3-reimplementation",
+        "max_abs_error": 5.551115123125783e-17,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 400
+      },
+      {
+        "what": "noise power from output SNR h^T R h",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.0842021724855044e-19,
+        "atol": 1e-08,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "eigenvalue spread (numpy eigvalsh)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0026667310917858345,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "RLS final MSE metric",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0005540259844849516,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "LMS final MSE metric",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.002024629906046016,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "input lag-1 correlation = rho",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "rls__3": [
+      {
+        "what": "RLS weights = numpy.linalg.solve of weighted normal equations",
+        "level": "L1-external-library",
+        "max_abs_error": 2.55351295663786e-15,
+        "atol": 1e-09,
+        "rtol": 1e-07,
+        "points": 4
+      },
+      {
+        "what": "LMS weights (re-coded update)",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 4
+      },
+      {
+        "what": "noise variance of run 0 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 1 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 2 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 3 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 4 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 5 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 6 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 7 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 8 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 9 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 10 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 11 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 12 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 13 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 14 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 15 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 16 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 17 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 18 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 19 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "RLS learning curve from direct least-squares solutions",
+        "level": "L1-external-library",
+        "max_abs_error": 8.604228440844963e-16,
+        "atol": 1e-12,
+        "rtol": 1e-06,
+        "points": 400
+      },
+      {
+        "what": "LMS learning curve (re-coded)",
+        "level": "L3-reimplementation",
+        "max_abs_error": 5.551115123125783e-17,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 400
+      },
+      {
+        "what": "noise power from output SNR h^T R h",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.3877787807814457e-17,
+        "atol": 1e-08,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "eigenvalue spread (numpy eigvalsh)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0026667310917858345,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "RLS final MSE metric",
+        "level": "L1-external-library",
+        "max_abs_error": 0.004941027903720752,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "LMS final MSE metric",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.00316850870746066,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "input lag-1 correlation = rho",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "rls__4": [
+      {
+        "what": "RLS weights = numpy.linalg.solve of weighted normal equations",
+        "level": "L1-external-library",
+        "max_abs_error": 3.3306690738754696e-16,
+        "atol": 1e-09,
+        "rtol": 1e-07,
+        "points": 4
+      },
+      {
+        "what": "LMS weights (re-coded update)",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 4
+      },
+      {
+        "what": "noise variance of run 0 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 1 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 2 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 3 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 4 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 5 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 6 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 7 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 8 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 9 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 10 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 11 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 12 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 13 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 14 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 15 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 16 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 17 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 18 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 19 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "RLS learning curve from direct least-squares solutions",
+        "level": "L1-external-library",
+        "max_abs_error": 3.808509063674137e-12,
+        "atol": 1e-12,
+        "rtol": 1e-06,
+        "points": 400
+      },
+      {
+        "what": "LMS learning curve (re-coded)",
+        "level": "L3-reimplementation",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 400
+      },
+      {
+        "what": "noise power from output SNR h^T R h",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-08,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "eigenvalue spread (numpy eigvalsh)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "RLS final MSE metric",
+        "level": "L1-external-library",
+        "max_abs_error": 0.002819225527502356,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "LMS final MSE metric",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0007283459674104487,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "input lag-1 correlation = rho",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "rls__5": [
+      {
+        "what": "RLS weights = numpy.linalg.solve of weighted normal equations",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1546319456101628e-14,
+        "atol": 1e-09,
+        "rtol": 1e-07,
+        "points": 4
+      },
+      {
+        "what": "LMS weights (re-coded update)",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 4
+      },
+      {
+        "what": "noise variance of run 0 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 1 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 2 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 3 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 4 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 5 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 6 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 7 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 8 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 9 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 10 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 11 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 12 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 13 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 14 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 15 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 16 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 17 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 18 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "noise variance of run 19 (400 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "RLS learning curve from direct least-squares solutions",
+        "level": "L1-external-library",
+        "max_abs_error": 1.5265566588595902e-16,
+        "atol": 1e-12,
+        "rtol": 1e-06,
+        "points": 400
+      },
+      {
+        "what": "LMS learning curve (re-coded)",
+        "level": "L3-reimplementation",
+        "max_abs_error": 5.551115123125783e-17,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 400
+      },
+      {
+        "what": "noise power from output SNR h^T R h",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 6.776263578034403e-21,
+        "atol": 1e-08,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "eigenvalue spread (numpy eigvalsh)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0026667310917858345,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "RLS final MSE metric",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0010102292238940436,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "LMS final MSE metric",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.001397611666250853,
+        "atol": 0.005,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "input lag-1 correlation = rho",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "bilinear": [
+      {
+        "what": "magnitude response (scipy butter/bilinear_zpk + freqz_zpk)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1102230246251565e-15,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 401
+      },
+      {
+        "what": "pole positions (scipy)",
+        "level": "L1-external-library",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-10,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "denominator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 8.881784197001252e-16,
+        "atol": 1.968427786938518e-10,
+        "rtol": 1e-08,
+        "points": 5
+      },
+      {
+        "what": "numerator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 2.0809308470816292e-10,
+        "rtol": 1e-08,
+        "points": 5
+      },
+      {
+        "what": "analog prototype (scipy freqs)",
+        "level": "L1-external-library",
+        "max_abs_error": 6.661338147750939e-16,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "-3 dB frequency, warping closed form",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "|H(fc)| in dB",
+        "level": "L1-external-library",
+        "max_abs_error": 0.000299956639815413,
+        "atol": 0.0006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "stability verdict vs pole radius",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "bilinear__1": [
+      {
+        "what": "magnitude response (scipy butter/bilinear_zpk + freqz_zpk)",
+        "level": "L1-external-library",
+        "max_abs_error": 6.661338147750939e-16,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 401
+      },
+      {
+        "what": "pole positions (scipy)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-10,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "denominator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 6.661338147750939e-16,
+        "atol": 1.9684277869385182e-10,
+        "rtol": 1e-08,
+        "points": 5
+      },
+      {
+        "what": "numerator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 2.7755575615628914e-17,
+        "atol": 6.125688474721883e-12,
+        "rtol": 1e-08,
+        "points": 5
+      },
+      {
+        "what": "analog prototype (scipy freqs)",
+        "level": "L1-external-library",
+        "max_abs_error": 7.771561172376096e-16,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "-3 dB frequency, warping closed form",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "|H(fc)| in dB",
+        "level": "L1-external-library",
+        "max_abs_error": 0.00029995663981274845,
+        "atol": 0.0006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "stability verdict vs pole radius",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "bilinear__2": [
+      {
+        "what": "magnitude response (scipy butter/bilinear_zpk + freqz_zpk)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.2212453270876722e-15,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 401
+      },
+      {
+        "what": "pole positions (scipy)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-10,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "denominator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-10,
+        "rtol": 1e-08,
+        "points": 5
+      },
+      {
+        "what": "numerator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 7.696916869545375e-11,
+        "rtol": 1e-08,
+        "points": 5
+      },
+      {
+        "what": "analog prototype (scipy freqs)",
+        "level": "L1-external-library",
+        "max_abs_error": 6.661338147750939e-16,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "-3 dB frequency, warping closed form",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0033375878674632986,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "|H(fc)| in dB",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0004942276455111028,
+        "atol": 0.0006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "stability verdict vs pole radius",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "bilinear__3": [
+      {
+        "what": "magnitude response (scipy butter/bilinear_zpk + freqz_zpk)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.5543122344752192e-15,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 401
+      },
+      {
+        "what": "pole positions (scipy)",
+        "level": "L1-external-library",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-10,
+        "rtol": 1e-09,
+        "points": 16
+      },
+      {
+        "what": "denominator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 1.4210854715202004e-14,
+        "atol": 3.732397467189355e-09,
+        "rtol": 1e-08,
+        "points": 9
+      },
+      {
+        "what": "numerator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 7.105427357601002e-15,
+        "atol": 3.83056779716677e-09,
+        "rtol": 1e-08,
+        "points": 9
+      },
+      {
+        "what": "analog prototype (scipy freqs)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.329070518200751e-15,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "-3 dB frequency, warping closed form",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.003531340721849574,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "|H(fc)| in dB",
+        "level": "L1-external-library",
+        "max_abs_error": 3.3774991063051374e-05,
+        "atol": 0.0006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "stability verdict vs pole radius",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "bilinear__4": [
+      {
+        "what": "magnitude response (scipy butter/bilinear_zpk + freqz_zpk)",
+        "level": "L1-external-library",
+        "max_abs_error": 6.661338147750939e-16,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 401
+      },
+      {
+        "what": "pole positions (scipy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-10,
+        "rtol": 1e-09,
+        "points": 2
+      },
+      {
+        "what": "denominator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-10,
+        "rtol": 1e-08,
+        "points": 2
+      },
+      {
+        "what": "numerator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 1.3877787807814457e-17,
+        "atol": 3.780475417089648e-12,
+        "rtol": 1e-08,
+        "points": 2
+      },
+      {
+        "what": "analog prototype (scipy freqs)",
+        "level": "L1-external-library",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "-3 dB frequency, warping closed form",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "|H(fc)| in dB",
+        "level": "L1-external-library",
+        "max_abs_error": 0.00029995663981186027,
+        "atol": 0.0006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "stability verdict vs pole radius",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "bilinear__5": [
+      {
+        "what": "magnitude response (scipy butter/bilinear_zpk + freqz_zpk)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.551914400963142e-15,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 401
+      },
+      {
+        "what": "pole positions (scipy)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-10,
+        "rtol": 1e-09,
+        "points": 16
+      },
+      {
+        "what": "denominator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 7.105427357601002e-15,
+        "atol": 5.7067860421860366e-09,
+        "rtol": 1e-08,
+        "points": 9
+      },
+      {
+        "what": "numerator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 7.105427357601002e-15,
+        "atol": 5.723337262649523e-09,
+        "rtol": 1e-08,
+        "points": 9
+      },
+      {
+        "what": "analog prototype (scipy freqs)",
+        "level": "L1-external-library",
+        "max_abs_error": 7.771561172376096e-15,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "-3 dB frequency, warping closed form",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "|H(fc)| in dB",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0002999566397487996,
+        "atol": 0.0006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "stability verdict vs pole radius",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "bilinear__6": [
+      {
+        "what": "magnitude response (scipy butter/bilinear_zpk + freqz_zpk)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.5543122344752192e-15,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 401
+      },
+      {
+        "what": "pole positions (scipy)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.551115123125783e-17,
+        "atol": 1e-10,
+        "rtol": 1e-09,
+        "points": 4
+      },
+      {
+        "what": "denominator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-10,
+        "rtol": 1e-08,
+        "points": 3
+      },
+      {
+        "what": "numerator coefficients",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 8.511593130535165e-11,
+        "rtol": 1e-08,
+        "points": 3
+      },
+      {
+        "what": "analog prototype (scipy freqs)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.551115123125783e-16,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "-3 dB frequency, warping closed form",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0006075707929085183,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "|H(fc)| in dB",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0002512348745042914,
+        "atol": 0.0006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "stability verdict vs pole radius",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "polyphase": [
+      {
+        "what": "prototype filter = scipy firwin x L",
+        "level": "L1-external-library",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-13,
+        "rtol": 1e-10,
+        "points": 37
+      },
+      {
+        "what": "polyphase output = scipy upfirdn (upsample, filter, downsample)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 161
+      },
+      {
+        "what": "prototype response (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.773159728050814e-15,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "polyphase multiplication count",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "direct-form multiplication count",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "output rate",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed output (delay compensated)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 143
+      },
+      {
+        "what": "displayed time axis",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 143
+      },
+      {
+        "what": "at most ceil(N/L) multiplications per output",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "polyphase__1": [
+      {
+        "what": "prototype filter = scipy firwin x L",
+        "level": "L1-external-library",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-13,
+        "rtol": 1e-10,
+        "points": 37
+      },
+      {
+        "what": "polyphase output = scipy upfirdn (upsample, filter, downsample)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 161
+      },
+      {
+        "what": "prototype response (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.384093778454391e-15,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "polyphase multiplication count",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "direct-form multiplication count",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "output rate",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed output (delay compensated)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 143
+      },
+      {
+        "what": "displayed time axis",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 143
+      },
+      {
+        "what": "at most ceil(N/L) multiplications per output",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "polyphase__2": [
+      {
+        "what": "prototype filter = scipy firwin x L",
+        "level": "L1-external-library",
+        "max_abs_error": 5.551115123125783e-17,
+        "atol": 1e-13,
+        "rtol": 1e-10,
+        "points": 61
+      },
+      {
+        "what": "polyphase output = scipy upfirdn (upsample, filter, downsample)",
+        "level": "L1-external-library",
+        "max_abs_error": 3.3306690738754696e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 32
+      },
+      {
+        "what": "prototype response (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.9984014443252818e-15,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "polyphase multiplication count",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "direct-form multiplication count",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "output rate",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed output (delay compensated)",
+        "level": "L1-external-library",
+        "max_abs_error": 3.3306690738754696e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 20
+      },
+      {
+        "what": "displayed time axis",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 20
+      },
+      {
+        "what": "at most ceil(N/L) multiplications per output",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "polyphase__3": [
+      {
+        "what": "prototype filter = scipy firwin x L",
+        "level": "L1-external-library",
+        "max_abs_error": 3.3306690738754696e-16,
+        "atol": 1e-13,
+        "rtol": 1e-10,
+        "points": 61
+      },
+      {
+        "what": "polyphase output = scipy upfirdn (upsample, filter, downsample)",
+        "level": "L1-external-library",
+        "max_abs_error": 6.661338147750939e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 536
+      },
+      {
+        "what": "prototype response (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1546319456101628e-14,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "polyphase multiplication count",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "direct-form multiplication count",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "output rate",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed output (delay compensated)",
+        "level": "L1-external-library",
+        "max_abs_error": 6.661338147750939e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 476
+      },
+      {
+        "what": "displayed time axis",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 476
+      },
+      {
+        "what": "at most ceil(N/L) multiplications per output",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "polyphase__4": [
+      {
+        "what": "prototype filter = scipy firwin x L",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-13,
+        "rtol": 1e-10,
+        "points": 25
+      },
+      {
+        "what": "polyphase output = scipy upfirdn (upsample, filter, downsample)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 120
+      },
+      {
+        "what": "prototype response (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.3322676295501878e-15,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "polyphase multiplication count",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "direct-form multiplication count",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "output rate",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed output (delay compensated)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 96
+      },
+      {
+        "what": "displayed time axis",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 96
+      },
+      {
+        "what": "at most ceil(N/L) multiplications per output",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "polyphase__5": [
+      {
+        "what": "prototype filter = scipy firwin x L",
+        "level": "L1-external-library",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-13,
+        "rtol": 1e-10,
+        "points": 81
+      },
+      {
+        "what": "polyphase output = scipy upfirdn (upsample, filter, downsample)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 231
+      },
+      {
+        "what": "prototype response (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.4210854715202004e-14,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "polyphase multiplication count",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "direct-form multiplication count",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "output rate",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed output (delay compensated)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 191
+      },
+      {
+        "what": "displayed time axis",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 191
+      },
+      {
+        "what": "at most ceil(N/L) multiplications per output",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "polyphase__6": [
+      {
+        "what": "prototype filter = scipy firwin x L",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-13,
+        "rtol": 1e-10,
+        "points": 13
+      },
+      {
+        "what": "polyphase output = scipy upfirdn (upsample, filter, downsample)",
+        "level": "L1-external-library",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 68
+      },
+      {
+        "what": "prototype response (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.5543122344752192e-15,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 401
+      },
+      {
+        "what": "polyphase multiplication count",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "direct-form multiplication count",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "output rate",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.033333333333416704,
+        "atol": 0.05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed output (delay compensated)",
+        "level": "L1-external-library",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 64
+      },
+      {
+        "what": "displayed time axis",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 64
+      },
+      {
+        "what": "at most ceil(N/L) multiplications per output",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "lpc": [
+      {
+        "what": "biased autocorrelation (numpy correlate)",
+        "level": "L1-external-library",
+        "max_abs_error": 8.881784197001252e-15,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 5
+      },
+      {
+        "what": "AR coefficients = scipy solve_toeplitz",
+        "level": "L1-external-library",
+        "max_abs_error": 9.769962616701378e-15,
+        "atol": 1e-09,
+        "rtol": 1e-08,
+        "points": 5
+      },
+      {
+        "what": "reflection coefficients from order-m Toeplitz solves",
+        "level": "L1-external-library",
+        "max_abs_error": 3.552713678800501e-15,
+        "atol": 1e-09,
+        "rtol": 1e-08,
+        "points": 4
+      },
+      {
+        "what": "prediction error power r0 + a.r",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.509903313490213e-14,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "prediction gain metric",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 8.595363732055716e-05,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "periodogram (numpy rfft)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.684341886080801e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "AR model spectrum (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 7.332801033044234e-12,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "reference spectrum (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 8.810729923425242e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "reference pole radii (numpy roots)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 8.881784197001252e-16,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 2
+      },
+      {
+        "what": "reference pole frequencies",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 9.094947017729282e-13,
+        "atol": 1e-06,
+        "rtol": 1e-09,
+        "points": 2
+      },
+      {
+        "what": "stability verdict vs numpy roots of A(z)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "AR excitation variance (1016 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "lpc__1": [
+      {
+        "what": "biased autocorrelation (numpy correlate)",
+        "level": "L1-external-library",
+        "max_abs_error": 6.661338147750939e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 13
+      },
+      {
+        "what": "AR coefficients = scipy solve_toeplitz",
+        "level": "L1-external-library",
+        "max_abs_error": 2.651434627409799e-12,
+        "atol": 1e-09,
+        "rtol": 1e-08,
+        "points": 13
+      },
+      {
+        "what": "reflection coefficients from order-m Toeplitz solves",
+        "level": "L1-external-library",
+        "max_abs_error": 3.7624590942808567e-13,
+        "atol": 1e-09,
+        "rtol": 1e-08,
+        "points": 12
+      },
+      {
+        "what": "prediction error power r0 + a.r",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 4.649058915617843e-15,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "prediction gain metric",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.002724815828226923,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "periodogram (numpy rfft)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1368683772161603e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "AR model spectrum (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 9.769962616701378e-12,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "reference spectrum (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 7.72715225139109e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "reference pole radii (numpy roots)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.6653345369377348e-15,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 3
+      },
+      {
+        "what": "reference pole frequencies",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.8421709430404007e-12,
+        "atol": 1e-06,
+        "rtol": 1e-09,
+        "points": 3
+      },
+      {
+        "what": "stability verdict vs numpy roots of A(z)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "lpc__2": [
+      {
+        "what": "biased autocorrelation (numpy correlate)",
+        "level": "L1-external-library",
+        "max_abs_error": 8.881784197001252e-15,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 2
+      },
+      {
+        "what": "AR coefficients = scipy solve_toeplitz",
+        "level": "L1-external-library",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-09,
+        "rtol": 1e-08,
+        "points": 2
+      },
+      {
+        "what": "reflection coefficients from order-m Toeplitz solves",
+        "level": "L1-external-library",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-09,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "prediction error power r0 + a.r",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 8.881784197001252e-16,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "prediction gain metric",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.004640171492305445,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "periodogram (numpy rfft)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.684341886080801e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "AR model spectrum (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.7053025658242404e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "reference spectrum (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 8.810729923425242e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "reference pole radii (numpy roots)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 8.881784197001252e-16,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 2
+      },
+      {
+        "what": "reference pole frequencies",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 9.094947017729282e-13,
+        "atol": 1e-06,
+        "rtol": 1e-09,
+        "points": 2
+      },
+      {
+        "what": "stability verdict vs numpy roots of A(z)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "AR excitation variance (1016 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "lpc__3": [
+      {
+        "what": "biased autocorrelation (numpy correlate)",
+        "level": "L1-external-library",
+        "max_abs_error": 8.881784197001252e-15,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 21
+      },
+      {
+        "what": "AR coefficients = scipy solve_toeplitz",
+        "level": "L1-external-library",
+        "max_abs_error": 5.551115123125783e-14,
+        "atol": 1e-09,
+        "rtol": 1e-08,
+        "points": 21
+      },
+      {
+        "what": "reflection coefficients from order-m Toeplitz solves",
+        "level": "L1-external-library",
+        "max_abs_error": 1.5466794511809212e-14,
+        "atol": 1e-09,
+        "rtol": 1e-08,
+        "points": 20
+      },
+      {
+        "what": "prediction error power r0 + a.r",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.0761170560490427e-14,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "prediction gain metric",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0007362213471893142,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "periodogram (numpy rfft)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.684341886080801e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "AR model spectrum (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.2732925824820995e-11,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "reference spectrum (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 8.810729923425242e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "reference pole radii (numpy roots)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 8.881784197001252e-16,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 2
+      },
+      {
+        "what": "reference pole frequencies",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 9.094947017729282e-13,
+        "atol": 1e-06,
+        "rtol": 1e-09,
+        "points": 2
+      },
+      {
+        "what": "stability verdict vs numpy roots of A(z)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "AR excitation variance (1016 samples, 5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "lpc__4": [
+      {
+        "what": "biased autocorrelation (numpy correlate)",
+        "level": "L1-external-library",
+        "max_abs_error": 6.661338147750939e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 21
+      },
+      {
+        "what": "AR coefficients = scipy solve_toeplitz",
+        "level": "L1-external-library",
+        "max_abs_error": 5.67739605328299e-12,
+        "atol": 1e-09,
+        "rtol": 1e-08,
+        "points": 21
+      },
+      {
+        "what": "reflection coefficients from order-m Toeplitz solves",
+        "level": "L1-external-library",
+        "max_abs_error": 5.055920959673443e-13,
+        "atol": 1e-09,
+        "rtol": 1e-08,
+        "points": 20
+      },
+      {
+        "what": "prediction error power r0 + a.r",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 4.81906181626357e-15,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "prediction gain metric",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0021330329025452954,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "periodogram (numpy rfft)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1368683772161603e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "AR model spectrum (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.623590151211829e-12,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "reference spectrum (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 7.72715225139109e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "reference pole radii (numpy roots)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.6653345369377348e-15,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 3
+      },
+      {
+        "what": "reference pole frequencies",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.8421709430404007e-12,
+        "atol": 1e-06,
+        "rtol": 1e-09,
+        "points": 3
+      },
+      {
+        "what": "stability verdict vs numpy roots of A(z)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "lpc__5": [
+      {
+        "what": "biased autocorrelation (numpy correlate)",
+        "level": "L1-external-library",
+        "max_abs_error": 6.661338147750939e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 3
+      },
+      {
+        "what": "AR coefficients = scipy solve_toeplitz",
+        "level": "L1-external-library",
+        "max_abs_error": 8.881784197001252e-16,
+        "atol": 1e-09,
+        "rtol": 1e-08,
+        "points": 3
+      },
+      {
+        "what": "reflection coefficients from order-m Toeplitz solves",
+        "level": "L1-external-library",
+        "max_abs_error": 7.771561172376096e-16,
+        "atol": 1e-09,
+        "rtol": 1e-08,
+        "points": 2
+      },
+      {
+        "what": "prediction error power r0 + a.r",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 4.926614671774132e-16,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "prediction gain metric",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0037707710890053647,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "periodogram (numpy rfft)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1368683772161603e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "AR model spectrum (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.435651928564766e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "reference spectrum (scipy freqz)",
+        "level": "L1-external-library",
+        "max_abs_error": 7.72715225139109e-13,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 513
+      },
+      {
+        "what": "reference pole radii (numpy roots)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.6653345369377348e-15,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 3
+      },
+      {
+        "what": "reference pole frequencies",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.8421709430404007e-12,
+        "atol": 1e-06,
+        "rtol": 1e-09,
+        "points": 3
+      },
+      {
+        "what": "stability verdict vs numpy roots of A(z)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 1.4097167877480388e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1368683772161603e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.3642420526593924e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.004727867270275965,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__1": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 1.0459189070388675e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 1.000444171950221e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 2.7284841053187847e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.003589686611217502,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__2": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 1.3642420526593924e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 1.3642420526593924e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.547473508864641e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.003288652581311169,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__3": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 1.5916157281026244e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 1.546140993013978e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 3.183231456205249e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.004255504041150715,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__4": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 6.139089236967266e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 5.4569682106375694e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1368683772161603e-13,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0016557100420833137,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__5": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 1.8189894035458565e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 2.0463630789890885e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 2.2737367544323206e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.004519833721573718,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__6": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 7.73070496506989e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 7.275957614183426e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 9.094947017729282e-13,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0048374301884734905,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__7": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 7.73070496506989e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 5.9117155615240335e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 3.637978807091713e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.004084241124658661,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__8": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 1.7280399333685637e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 1.5916157281026244e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 3.183231456205249e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0032862603738372798,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__9": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 8.185452315956354e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 8.185452315956354e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 2.2737367544323206e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.00496509887892671,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__10": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 1.4779288903810084e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 1.2505552149377763e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.547473508864641e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.004349977425839313,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__11": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 1.864464138634503e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 1.77351466845721e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 2.2737367544323206e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0038508129323240325,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__12": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 9.549694368615746e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 1.0913936421275139e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.8189894035458565e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0028112260012740364,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise-free block = two DTMF tones",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 205
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__13": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 1.5916157281026244e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 1.659827830735594e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.002220859751105e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.004489343297941706,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "goertzel__14": [
+      {
+        "what": "bins k = round(N f / fs)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 8
+      },
+      {
+        "what": "Goertzel power = numpy FFT |X[k]|^2",
+        "level": "L1-external-library",
+        "max_abs_error": 3.865352482534945e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted Goertzel powers",
+        "level": "L1-external-library",
+        "max_abs_error": 4.3655745685100555e-11,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 8
+      },
+      {
+        "what": "plotted DFT spectrum (numpy FFT)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.9117155615240335e-12,
+        "atol": 1e-09,
+        "rtol": 1e-09,
+        "points": 103
+      },
+      {
+        "what": "decision from numpy FFT powers",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "group margins",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0027067620931782166,
+        "atol": 0.006,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "noise standard deviation",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "transmitted key",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "roc": [
+      {
+        "what": "signal energy E = 10^(snr/10) sigma^2",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.3322676295501878e-15,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 1
+      },
+      {
+        "what": "d = sqrt(E / sigma^2)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 1
+      },
+      {
+        "what": "matched-filter statistic from raw trials (h0)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 8
+      },
+      {
+        "what": "matched-filter statistic from raw trials (h1)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 8
+      },
+      {
+        "what": "mean of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "variance of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "mean of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "variance of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical ROC (scipy norm sf/isf)",
+        "level": "L1-external-library",
+        "max_abs_error": 3.3861802251067274e-15,
+        "atol": 1e-09,
+        "rtol": 1e-07,
+        "points": 201
+      },
+      {
+        "what": "empirical P_FA (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 1e-12,
+        "points": 121
+      },
+      {
+        "what": "empirical P_D (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 1e-12,
+        "points": 121
+      },
+      {
+        "what": "theoretical P_D at P_FA = 0.01",
+        "level": "L1-external-library",
+        "max_abs_error": 1.0070360244196497e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo P_D at P_FA = 0.01",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo P_D vs theory (statistical bound)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical AUC = Phi(d / sqrt 2)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.24312580902253e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo AUC = scipy Mann-Whitney U / M^2",
+        "level": "L1-external-library",
+        "max_abs_error": 4.2749999999980304e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo AUC vs theory (statistical bound)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical ROC above the chance diagonal",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "histogram density (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 40
+      },
+      {
+        "what": "histogram density (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 40
+      },
+      {
+        "what": "H0 density (scipy norm pdf)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 40
+      },
+      {
+        "what": "H1 density (scipy norm pdf)",
+        "level": "L1-external-library",
+        "max_abs_error": 6.776263578034403e-21,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 40
+      }
+    ],
+    "roc__1": [
+      {
+        "what": "signal energy E = 10^(snr/10) sigma^2",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 1
+      },
+      {
+        "what": "d = sqrt(E / sigma^2)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 1
+      },
+      {
+        "what": "matched-filter statistic from raw trials (h0)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 8
+      },
+      {
+        "what": "matched-filter statistic from raw trials (h1)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 8
+      },
+      {
+        "what": "mean of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "variance of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "mean of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "variance of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical ROC (scipy norm sf/isf)",
+        "level": "L1-external-library",
+        "max_abs_error": 3.3861802251067274e-15,
+        "atol": 1e-09,
+        "rtol": 1e-07,
+        "points": 201
+      },
+      {
+        "what": "empirical P_FA (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 1e-12,
+        "points": 121
+      },
+      {
+        "what": "empirical P_D (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 1e-12,
+        "points": 121
+      },
+      {
+        "what": "theoretical P_D at P_FA = 0.01",
+        "level": "L1-external-library",
+        "max_abs_error": 1.0070360244196497e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo P_D at P_FA = 0.01",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo P_D vs theory (statistical bound)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical AUC = Phi(d / sqrt 2)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.24312580902253e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo AUC = scipy Mann-Whitney U / M^2",
+        "level": "L1-external-library",
+        "max_abs_error": 2.4750000000017813e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo AUC vs theory (statistical bound)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical ROC above the chance diagonal",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "histogram density (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 40
+      },
+      {
+        "what": "histogram density (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 40
+      },
+      {
+        "what": "H0 density (scipy norm pdf)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 40
+      },
+      {
+        "what": "H1 density (scipy norm pdf)",
+        "level": "L1-external-library",
+        "max_abs_error": 6.776263578034403e-21,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 40
+      }
+    ],
+    "roc__2": [
+      {
+        "what": "signal energy E = 10^(snr/10) sigma^2",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 1
+      },
+      {
+        "what": "d = sqrt(E / sigma^2)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 1
+      },
+      {
+        "what": "matched-filter statistic from raw trials (h0)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 8
+      },
+      {
+        "what": "matched-filter statistic from raw trials (h1)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 8
+      },
+      {
+        "what": "mean of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "variance of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "mean of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "variance of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical ROC (scipy norm sf/isf)",
+        "level": "L1-external-library",
+        "max_abs_error": 3.3861802251067274e-15,
+        "atol": 1e-09,
+        "rtol": 1e-07,
+        "points": 201
+      },
+      {
+        "what": "empirical P_FA (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 1e-12,
+        "points": 121
+      },
+      {
+        "what": "empirical P_D (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 1e-12,
+        "points": 121
+      },
+      {
+        "what": "theoretical P_D at P_FA = 0.01",
+        "level": "L1-external-library",
+        "max_abs_error": 1.0070360244196497e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo P_D at P_FA = 0.01",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo P_D vs theory (statistical bound)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical AUC = Phi(d / sqrt 2)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.24312580902253e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo AUC = scipy Mann-Whitney U / M^2",
+        "level": "L1-external-library",
+        "max_abs_error": 5.999999999950489e-06,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo AUC vs theory (statistical bound)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical ROC above the chance diagonal",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "histogram density (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 40
+      },
+      {
+        "what": "histogram density (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 40
+      },
+      {
+        "what": "H0 density (scipy norm pdf)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 40
+      },
+      {
+        "what": "H1 density (scipy norm pdf)",
+        "level": "L1-external-library",
+        "max_abs_error": 6.776263578034403e-21,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 40
+      }
+    ],
+    "roc__3": [
+      {
+        "what": "signal energy E = 10^(snr/10) sigma^2",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.7755575615628914e-17,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 1
+      },
+      {
+        "what": "d = sqrt(E / sigma^2)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 5.551115123125783e-17,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 1
+      },
+      {
+        "what": "matched-filter statistic from raw trials (h0)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 8
+      },
+      {
+        "what": "matched-filter statistic from raw trials (h1)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 8
+      },
+      {
+        "what": "mean of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "variance of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "mean of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "variance of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical ROC (scipy norm sf/isf)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.238864897449957e-16,
+        "atol": 1e-09,
+        "rtol": 1e-07,
+        "points": 201
+      },
+      {
+        "what": "empirical P_FA (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 1e-12,
+        "points": 121
+      },
+      {
+        "what": "empirical P_D (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 1e-12,
+        "points": 121
+      },
+      {
+        "what": "theoretical P_D at P_FA = 0.01",
+        "level": "L1-external-library",
+        "max_abs_error": 9.239172738415014e-06,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo P_D at P_FA = 0.01",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo P_D vs theory (statistical bound)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical AUC = Phi(d / sqrt 2)",
+        "level": "L1-external-library",
+        "max_abs_error": 3.163687906071466e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo AUC = scipy Mann-Whitney U / M^2",
+        "level": "L1-external-library",
+        "max_abs_error": 2.8000000000028002e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo AUC vs theory (statistical bound)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical ROC above the chance diagonal",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "histogram density (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 34
+      },
+      {
+        "what": "histogram density (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 34
+      },
+      {
+        "what": "H0 density (scipy norm pdf)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 34
+      },
+      {
+        "what": "H1 density (scipy norm pdf)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.3877787807814457e-17,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 34
+      }
+    ],
+    "roc__4": [
+      {
+        "what": "signal energy E = 10^(snr/10) sigma^2",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 3.552713678800501e-15,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 1
+      },
+      {
+        "what": "d = sqrt(E / sigma^2)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 8.881784197001252e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 1
+      },
+      {
+        "what": "matched-filter statistic from raw trials (h0)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 8
+      },
+      {
+        "what": "matched-filter statistic from raw trials (h1)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 8
+      },
+      {
+        "what": "mean of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "variance of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "mean of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "variance of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical ROC (scipy norm sf/isf)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.551115123125783e-16,
+        "atol": 1e-09,
+        "rtol": 1e-07,
+        "points": 201
+      },
+      {
+        "what": "empirical P_FA (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 1e-12,
+        "points": 121
+      },
+      {
+        "what": "empirical P_D (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 1e-12,
+        "points": 121
+      },
+      {
+        "what": "theoretical P_D at P_FA = 0.01",
+        "level": "L1-external-library",
+        "max_abs_error": 1.149621939622314e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo P_D at P_FA = 0.01",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo P_D vs theory (statistical bound)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical AUC = Phi(d / sqrt 2)",
+        "level": "L1-external-library",
+        "max_abs_error": 3.499001712981009e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo AUC = scipy Mann-Whitney U / M^2",
+        "level": "L1-external-library",
+        "max_abs_error": 4.925000000000068e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo AUC vs theory (statistical bound)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical ROC above the chance diagonal",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "histogram density (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 55
+      },
+      {
+        "what": "histogram density (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 55
+      },
+      {
+        "what": "H0 density (scipy norm pdf)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 55
+      },
+      {
+        "what": "H1 density (scipy norm pdf)",
+        "level": "L1-external-library",
+        "max_abs_error": 5.551115123125783e-17,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 55
+      }
+    ],
+    "roc__5": [
+      {
+        "what": "signal energy E = 10^(snr/10) sigma^2",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 1
+      },
+      {
+        "what": "d = sqrt(E / sigma^2)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 1
+      },
+      {
+        "what": "matched-filter statistic from raw trials (h0)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 8
+      },
+      {
+        "what": "matched-filter statistic from raw trials (h1)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 8
+      },
+      {
+        "what": "mean of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "variance of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "mean of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "variance of T (5 sigma)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical ROC (scipy norm sf/isf)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.0685896612017132e-15,
+        "atol": 1e-09,
+        "rtol": 1e-07,
+        "points": 201
+      },
+      {
+        "what": "empirical P_FA (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 1e-12,
+        "points": 121
+      },
+      {
+        "what": "empirical P_D (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 1e-12,
+        "points": 121
+      },
+      {
+        "what": "theoretical P_D at P_FA = 0.01",
+        "level": "L1-external-library",
+        "max_abs_error": 3.775192630596502e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo P_D at P_FA = 0.01",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo P_D vs theory (statistical bound)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical AUC = Phi(d / sqrt 2)",
+        "level": "L1-external-library",
+        "max_abs_error": 4.9938906523272486e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo AUC = scipy Mann-Whitney U / M^2",
+        "level": "L1-external-library",
+        "max_abs_error": 4.225000000002144e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo AUC vs theory (statistical bound)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "theoretical ROC above the chance diagonal",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "histogram density (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 36
+      },
+      {
+        "what": "histogram density (numpy)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-10,
+        "points": 36
+      },
+      {
+        "what": "H0 density (scipy norm pdf)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 36
+      },
+      {
+        "what": "H1 density (scipy norm pdf)",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 1e-09,
+        "points": 36
       }
     ]
   },

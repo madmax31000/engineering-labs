@@ -78,7 +78,8 @@ test('radar Doppler sign, scale, stationary target', () => {
 });
 test('all available experiments have one or more semantic MathML equations and valid chapters', () => {
   const mods = makeModules((a, b) => a);
-  assert.equal(mods.length, 70);
+  // 70 original experiments plus the research groups (no experiment may disappear).
+  assert.ok(mods.length >= 76, String(mods.length));
   assert.equal(new Set(mods.map(m => m.id)).size, mods.length);
   assert.equal(equationIds.length, 18);
   for (const m of mods) {
