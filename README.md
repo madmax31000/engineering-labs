@@ -38,3 +38,6 @@ Import a new repository into a personal Vercel project, use the included vercel.
 
 ## Authorship and review
 Prototype developed with AI assistance for Mehdi Abdelhak; the owner should review the code, scientific assumptions and project description before presenting it professionally. VIGIE and CyberAcademy are references to existing projects, not imported or represented as deployed here.
+
+## Interface v0.2.0
+The experimental landing page and Signal Lab use a light editorial shell and dark scientific instruments. Fourier decomposition is shown in three separated orthographic planes using the same two-tone equations. The cursor moves through a fixed 160 ms observation interval; this is a visual inspection aid rather than a physical 3D simulation. Existing numerical experiments and their validation are unchanged.
