@@ -51,6 +51,10 @@ def main():
         add('wav-float-stereo',2048,stereo[:,1].astype(float),[],wav=str(tmp/'stereo.wav'),channel=1)
         np.savetxt(tmp/'input.csv',np.c_[np.arange(len(x))/2048,x],delimiter=',',header='time_s,value',comments='')
         add('csv-timestamp',2048,x,[dict(type='highpass',fc=10,q=2**-.5)],csv=str(tmp/'input.csv'))
+        # French spreadsheet export: semicolon columns, decimal comma, accented header (v2).
+        rows=['temps (s);tension (µV)']+[f'{i/2048:.12g};{v:.17g}'.replace('.',',') for i,v in enumerate(x)]
+        (tmp/'input-fr.csv').write_text('\r\n'.join(rows),encoding='utf-8')
+        add('csv-french-decimal-comma',2048,x,[dict(type='lowpass',fc=100,q=2**-.5)],csv=str(tmp/'input-fr.csv'))
         req=tmp/'cases.json';req.write_text(json.dumps({'cases':cases}))
         out=json.loads(subprocess.check_output(['node','scripts/export-workbench.mjs',str(req)]))
         for c,r in zip(cases,out):

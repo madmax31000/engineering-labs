@@ -30,7 +30,10 @@ const ref = arr(
 );
 for (const delimiter of [',', ';', '\t'])
   test('CSV time/value ' + JSON.stringify(delimiter), () => {
-    const text = ['time' + delimiter + 'value', ...ref.slice(0, 20).map((v, i) => v)].join('\n');
+    const text = [
+      'time' + delimiter + 'value',
+      ...Array.from(ref.slice(0, 20)).map((v, i) => v)
+    ].join('\n');
     const actual = [
       'time' + delimiter + 'value',
       ...Array.from(ref.slice(0, 20), (v, i) => [i / 1000, v].join(delimiter))
@@ -211,4 +214,46 @@ test('demo has 30 and 240 Hz; low-pass reduces second tone', () => {
   const k = 240 / a.df;
   assert.ok(b.amplitude[k] < a.amplitude[k] * 0.13);
   assert.ok(b.amplitude[30 / a.df] > 0.75);
+});
+
+// v2: French spreadsheet exports (semicolon or tab columns, decimal comma, accented headers).
+test('CSV French decimal comma with semicolon separator and accented header', () => {
+  const text = [
+    'temps (s);tension (µV)',
+    ...Array.from(ref.slice(0, 40)).map(
+      (v, i) => `${String(i / 500).replace('.', ',')};${String(v).replace('.', ',')}`
+    )
+  ].join('\r\n');
+  const s = readCsv(text, 1);
+  close(s.fs, 500, 1e-6);
+  equ(s.signals[0], ref.slice(0, 40));
+});
+test('CSV French decimal comma with tab separator, single value column', () => {
+  const text = [
+    'durée\tvaleur',
+    ...Array.from(ref.slice(0, 20)).map(
+      (v, i) => `${String(i / 1000).replace('.', ',')}\t${String(v).replace('.', ',')}`
+    )
+  ].join('\n');
+  equ(readCsv(text, 1).signals[0], ref.slice(0, 20));
+});
+test('CSV semicolon file still accepts period decimals and exponents', () => {
+  const text = Array.from({ length: 20 }, (_, i) => `${i * 1e-3};${(i - 10) * 2.5e-3}`).join('\n');
+  const s = readCsv(text, 1);
+  close(s.fs, 1000, 1e-6);
+  close(s.signals[0][0], -0.025);
+});
+test('CSV decimal comma rejected when comma is the column separator; two commas rejected', () => {
+  assert.throws(
+    () => readCsv(Array.from({ length: 20 }, (_, i) => `${i},5,1`).join('\n'), 1000),
+    /csv_columns/
+  );
+  assert.throws(
+    () => readCsv(Array.from({ length: 20 }, (_, i) => `${i};1,2,3`).join('\n'), 1000),
+    /csv_numeric/
+  );
+  assert.throws(
+    () => readCsv(Array.from({ length: 20 }, () => '0;1,5e').join('\n'), 1000),
+    /csv_numeric/
+  );
 });

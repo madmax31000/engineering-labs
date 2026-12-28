@@ -88,8 +88,13 @@ export function readWav(bytes) {
   signals.forEach(bounded);
   return { fs, signals, origin: 0, format: 'WAV', bits, channels, unit: 'FS' };
 }
-const num = s => {
-  const x = s.trim().replace(/^"|"$/g, '');
+/**
+ * Strict decimal parser. With decimalComma (only when columns are separated by
+ * ';' or tab, as in French spreadsheet exports), a single ',' is the decimal mark.
+ */
+const num = (s, decimalComma = false) => {
+  let x = s.trim().replace(/^"|"$/g, '');
+  if (decimalComma && /^[-+]?(?:\d+,\d*|,\d+)(?:e[-+]?\d+)?$/i.test(x)) x = x.replace(',', '.');
   if (!x || !/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i.test(x)) fail('csv_numeric');
   return finite(Number(x), 'csv_numeric');
 };
@@ -101,14 +106,16 @@ export function readCsv(text, manualFs) {
     .filter(x => x && !x.startsWith('#'));
   if (lines.length > MAX_SAMPLES + 1) fail('too_long');
   if (!lines.length) fail('too_short');
-  const sep = lines[0].includes(';') ? ';' : lines[0].includes('\t') ? '\t' : ',';
+  const sep = lines[0].includes(';') ? ';' : lines[0].includes('\t') ? '\t' : ',',
+    decimalComma = sep !== ',';
   const fields = l => l.split(sep);
   const header = fields(lines[0]);
   const comparison = header.map(x => x.trim().toLowerCase()).join(',') === 'time_s,input,output';
   if (header.length > 2 && !comparison) fail('csv_columns');
   let hasHeader = false;
   // Accept a single header row only when all fields are explicit identifiers.
-  if (header.every(s => /^[\s"]*[A-Za-z_][A-Za-z_0-9 ()/\[\] .-]*[\s"]*$/.test(s)))
+  // Letters may be accented (temps, durée) and units may use µ, °, %.
+  if (header.every(s => /^[\s"]*[\p{L}_][\p{L}\p{N}_ ()/\[\] .°%µ-]*[\s"]*$/u.test(s)))
     hasHeader = true;
   const cols = header.length;
   const n = lines.length - Number(hasHeader);
@@ -119,9 +126,9 @@ export function readCsv(text, manualFs) {
   for (let i = 0; i < n; i++) {
     const f = fields(lines[i + Number(hasHeader)]);
     if (f.length !== cols) fail('csv_columns');
-    if (times) times[i] = num(f[0]);
-    x[i] = num(f[comparison ? 1 : cols - 1]);
-    if (second) second[i] = num(f[2]);
+    if (times) times[i] = num(f[0], decimalComma);
+    x[i] = num(f[comparison ? 1 : cols - 1], decimalComma);
+    if (second) second[i] = num(f[2], decimalComma);
   }
   let fs,
     origin = 0;

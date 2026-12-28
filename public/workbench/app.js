@@ -49,12 +49,12 @@ const errors = {
     'Unsupported WAV: mono/stereo PCM 8/16/24/32-bit or float32 required.'
   ],
   csv_numeric: [
-    'CSV : valeurs numériques décimales avec point, sans cellule vide.',
-    'CSV: numeric values with decimal point, no empty cells.'
+    'CSV : valeurs numériques sans cellule vide ; virgule décimale seulement si les colonnes sont séparées par « ; » ou une tabulation.',
+    'CSV: numeric values, no empty cells; decimal comma only when columns are separated by “;” or a tab.'
   ],
   csv_columns: [
-    'CSV : une colonne valeur, deux colonnes temps/valeur ou le CSV de comparaison exporté.',
-    'CSV: one value column, time/value columns, or exported comparison CSV.'
+    'CSV : une colonne valeur, deux colonnes temps/valeur ou le CSV de comparaison exporté. Avec des virgules décimales, séparez les colonnes par « ; ».',
+    'CSV: one value column, time/value columns, or exported comparison CSV. With decimal commas, separate columns with “;”.'
   ],
   csv_time: [
     'Temps non croissants ou échantillonnage irrégulier (tolérance 0,1 %).',

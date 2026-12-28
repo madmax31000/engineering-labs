@@ -1,6 +1,6 @@
 {
-  "passed": 33,
-  "points": 256644,
+  "passed": 34,
+  "points": 261256,
   "numpy": "2.2.4",
   "scipy": "1.15.3",
   "scope": "Independent numerical comparisons; synthetic calibration signals, no physical instrument calibration.",
@@ -962,6 +962,35 @@
         },
         "stats": {
           "max_abs_error": 1.9761969838327786e-14,
+          "atol": 2e-08,
+          "rtol": 2e-08,
+          "points": 3
+        }
+      }
+    },
+    {
+      "id": "csv-french-decimal-comma",
+      "checks": {
+        "input": {
+          "max_abs_error": 0.0,
+          "atol": 1e-10,
+          "rtol": 1e-10,
+          "points": 2048
+        },
+        "output": {
+          "max_abs_error": 5.995204332975845e-15,
+          "atol": 2e-08,
+          "rtol": 2e-08,
+          "points": 2048
+        },
+        "spectrum": {
+          "max_abs_error": 2.1094237467877974e-15,
+          "atol": 2e-08,
+          "rtol": 2e-08,
+          "points": 513
+        },
+        "stats": {
+          "max_abs_error": 3.3306690738754696e-15,
           "atol": 2e-08,
           "rtol": 2e-08,
           "points": 3
