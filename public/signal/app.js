@@ -151,7 +151,8 @@ function catalog() {
     ' ' +
     tr('expériences disponibles', 'experiments available') +
     ' · ' +
-    tr('70 expériences interactives', '70 interactive experiments') +
+    modules.length +
+    tr(' expériences interactives', ' interactive experiments') +
     '</footer>'
   );
 }

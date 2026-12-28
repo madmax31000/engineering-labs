@@ -1,5 +1,6 @@
 import { chapters } from './curriculum.js';
-import { makeModules } from './experiments.js';
+// Lightweight list (generated): the landing page does not need the models themselves.
+import { catalog } from './catalog.js';
 import { sine } from '../core/dsp.js';
 const $ = id => document.getElementById(id);
 let lang = localStorage.getItem('signal-language') === 'en' ? 'en' : 'fr';
@@ -8,7 +9,7 @@ let paused = reduced.matches,
   cursor = 0.37,
   previous = 0,
   frame;
-const modules = makeModules((a, b) => (lang === 'en' ? b : a));
+const modules = catalog;
 const canvas = $('landing-wave');
 function translate() {
   document.documentElement.lang = lang;
@@ -47,30 +48,12 @@ function updateButton() {
         : 'Pause'
   );
 }
-function draw() {
-  const w = canvas.clientWidth,
-    h = canvas.clientHeight;
-  if (!w || !h) return;
-  const d = Math.min(devicePixelRatio || 1, 2);
-  if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
-    canvas.width = Math.round(w * d);
-    canvas.height = Math.round(h * d);
-  }
-  const c = canvas.getContext('2d');
+const staticLayer = document.createElement('canvas');
+let staticKey = '';
+/** Grid, curves and names: redrawn only when the size or a frequency changes. */
+function drawStatic(c, d, w, h, l, r, layers, X, T) {
   c.setTransform(d, 0, 0, d, 0, 0);
   c.clearRect(0, 0, w, h);
-  const l = 48,
-    r = 25,
-    area = w - l - r,
-    f1 = +$('f1').value,
-    f2 = +$('f2').value,
-    T = 0.16;
-  const layers = [
-    { fn: t => sine(f1, t) + 0.6 * sine(f2, t), color: '#f9ba76', name: 'x(t)' },
-    { fn: t => sine(f1, t), color: '#f1e9d8', name: 'x₁(t)' },
-    { fn: t => 0.6 * sine(f2, t), color: '#83aeca', name: 'x₂(t)' }
-  ];
-  const X = u => l + u * area;
   c.font = '11px ui-monospace,monospace';
   c.lineWidth = 1;
   for (let i = 0; i <= 8; i++) {
@@ -85,6 +68,7 @@ function draw() {
     const y = h * (0.19 + j * 0.3),
       a = h * 0.066;
     c.strokeStyle = '#ffffff26';
+    c.lineWidth = 1;
     c.beginPath();
     c.moveTo(l, y);
     c.lineTo(w - r, y);
@@ -100,6 +84,47 @@ function draw() {
     c.stroke();
     c.fillStyle = s.color;
     c.fillText(s.name, 6, y + 3);
+  });
+}
+function draw() {
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight;
+  if (!w || !h) return;
+  const d = Math.min(devicePixelRatio || 1, 2);
+  if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
+    canvas.width = Math.round(w * d);
+    canvas.height = Math.round(h * d);
+  }
+  const c = canvas.getContext('2d');
+  const l = 48,
+    r = 25,
+    area = w - l - r,
+    f1 = +$('f1').value,
+    f2 = +$('f2').value,
+    T = 0.16;
+  const layers = [
+    { fn: t => sine(f1, t) + 0.6 * sine(f2, t), color: '#f9ba76', name: 'x(t)' },
+    { fn: t => sine(f1, t), color: '#f1e9d8', name: 'x₁(t)' },
+    { fn: t => 0.6 * sine(f2, t), color: '#83aeca', name: 'x₂(t)' }
+  ];
+  const X = u => l + u * area;
+  const key = [canvas.width, canvas.height, f1, f2].join();
+  if (staticKey !== key) {
+    staticKey = key;
+    staticLayer.width = canvas.width;
+    staticLayer.height = canvas.height;
+    drawStatic(staticLayer.getContext('2d'), d, w, h, l, r, layers, X, T);
+  }
+  // Each frame: copy the static layer, then draw the moving cursor only.
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.clearRect(0, 0, canvas.width, canvas.height);
+  c.drawImage(staticLayer, 0, 0);
+  c.setTransform(d, 0, 0, d, 0, 0);
+  c.font = '11px ui-monospace,monospace';
+  layers.forEach((s, j) => {
+    const y = h * (0.19 + j * 0.3),
+      a = h * 0.066;
+    c.fillStyle = s.color;
     c.beginPath();
     c.arc(X(cursor), y - a * s.fn(cursor * T), 4, 0, Math.PI * 2);
     c.fill();
