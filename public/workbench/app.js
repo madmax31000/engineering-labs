@@ -1,3 +1,4 @@
+import { VERSION } from '../core/version.js';
 import { plot } from '../core/plot.js';
 import {
   MAX_FILE,
@@ -626,7 +627,7 @@ $('export-json').onclick = () => {
   download(
     JSON.stringify(
       {
-        version: '1.3.0',
+        version: VERSION,
         source: {
           name: sourceName || 'synthetic calibration',
           format: source.format,

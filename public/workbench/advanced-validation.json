@@ -1,6 +1,6 @@
 {
   "scope": "synthetic numerical verification; no hardware calibration or external certification",
-  "reference": "NumPy 2.3.5; SciPy 1.17.0",
+  "reference": "NumPy 2.2.4; SciPy 1.15.3",
   "cases": 19,
   "observations": 78160,
   "results": [
@@ -37,7 +37,7 @@
     {
       "case": "tone-1000-1024",
       "observations": 4104,
-      "max_abs_error": 2.220446049250313e-16
+      "max_abs_error": 2.7755575615628914e-16
     },
     {
       "case": "chirp-1000-1024",

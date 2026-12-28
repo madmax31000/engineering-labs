@@ -16,7 +16,7 @@ const r = (key, fr, en, min, max, step, value, unit = '') => ({
   unit
 });
 const ch = (key, fr, en, options, value) => ({ key, fr, en, options, value });
-const module = (id, chapter, icon, name, desc, fields, theory, run) => ({
+const module = (id, chapter, icon, name, desc, fields, theory, run, math) => ({
   id,
   chapter,
   icon,
@@ -24,7 +24,8 @@ const module = (id, chapter, icon, name, desc, fields, theory, run) => ({
   desc,
   fields,
   theory,
-  run
+  run,
+  ...(math ? { math } : {})
 });
 export function extraModules(tr) {
   const chart = (title, legend, series, opts) => ({ title, legend, series, opts });
@@ -222,7 +223,7 @@ export function extraModules(tr) {
       s => {
         const fs = 256,
           x = d.samples(t => d.sine(s.f, t), fs, 256),
-          w = m.windowWeights(256, s.type),
+          w = m.windowWeights(256, s.type, true),
           sp = m.windowSpectrum(x, fs, s.type);
         return {
           metrics: [
@@ -408,25 +409,43 @@ export function extraModules(tr) {
       [
         r('rp', 'Rayon du pôle', 'Pole radius', 0, 0.95, 0.05, 0.8),
         r('rz', 'Rayon du zéro', 'Zero radius', 0, 1, 0.05, 0.4),
-        r('angle', 'Angle commun', 'Common angle', 0, 180, 5, 60, '°')
+        r('angle', 'Angle commun', 'Common angle', 0, 180, 5, 60, '°'),
+        ch(
+          'pair',
+          'Configuration',
+          'Configuration',
+          [
+            ['conjugate', 'Paires conjuguées (filtre réel)', 'Conjugate pairs (real filter)'],
+            ['complex', 'Pôle et zéro complexes uniques', 'Single complex pole and zero']
+          ],
+          'conjugate'
+        )
       ],
       [
-        'Système complexe H(z)=(1−z₀z⁻¹)/(1−p₀z⁻¹). Le pôle reste à l’intérieur du cercle unité ; la réponse est stable pour une réalisation causale. Réponse positive uniquement.',
-        'Complex system H(z)=(1−z₀z⁻¹)/(1−p₀z⁻¹). The pole stays inside the unit circle, making a causal realization stable. Positive frequencies only.'
+        'Paires conjuguées : H(z)=(1−z₀z⁻¹)(1−z̄₀z⁻¹)/((1−p₀z⁻¹)(1−p̄₀z⁻¹)), coefficients réels, réponse symétrique, affichée de 0 à fₛ/2. Cas complexe : H(z)=(1−z₀z⁻¹)/(1−p₀z⁻¹), coefficients complexes, réponse non symétrique, affichée de −fₛ/2 à fₛ/2. La stabilité causale est évaluée par |p₀| < 1. fₛ = 1000 Hz.',
+        'Conjugate pairs: H(z)=(1−z₀z⁻¹)(1−z̄₀z⁻¹)/((1−p₀z⁻¹)(1−p̄₀z⁻¹)), real coefficients, symmetric response shown from 0 to fₛ/2. Complex case: H(z)=(1−z₀z⁻¹)/(1−p₀z⁻¹), complex coefficients, asymmetric response shown from −fₛ/2 to fₛ/2. Causal stability is evaluated as |p₀| < 1. fₛ = 1000 Hz.'
       ],
       s => {
         const theta = (s.angle * Math.PI) / 180,
+          conj = s.pair === 'conjugate',
           circ = Array.from({ length: 181 }, (_, i) => ({
             x: Math.cos((d.TAU * i) / 180),
             y: Math.sin((d.TAU * i) / 180)
           })),
           pt = r => ({ x: r * Math.cos(theta), y: r * Math.sin(theta) }),
-          resp = m.dtftPoleZero(s.rp, s.rz, theta, 1000);
+          mirror = r => ({ x: r * Math.cos(theta), y: -r * Math.sin(theta) }),
+          resp = conj
+            ? m.dtftConjugatePair(s.rp, s.rz, theta, 1000)
+            : m.dtftPoleZero(s.rp, s.rz, theta, 1000, 360, true),
+          stable = s.rp < 1;
         return {
           metrics: [
-            ['|p|', s.rp],
+            ['|p₀|', s.rp],
             ['|z₀|', s.rz],
-            [tr('Stable', 'Stable'), tr('Oui', 'Yes')]
+            [
+              tr('Stabilité causale', 'Causal stability'),
+              stable ? tr('Stable', 'Stable') : tr('Instable', 'Unstable')
+            ]
           ],
           plots: [
             chart(
@@ -434,8 +453,8 @@ export function extraModules(tr) {
               tr('Orange : pôle · Vert : zéro', 'Orange: pole · Green: zero'),
               [
                 line(circ, B),
-                line([pt(s.rp)], A, 'dots', { radius: 6 }),
-                line([pt(s.rz)], C, 'dots', { radius: 5 })
+                line(conj ? [pt(s.rp), mirror(s.rp)] : [pt(s.rp)], A, 'dots', { radius: 6 }),
+                line(conj ? [pt(s.rz), mirror(s.rz)] : [pt(s.rz)], C, 'dots', { radius: 5 })
               ],
               { xlim: [-1.2, 1.2], ylim: [-1.2, 1.2], xlabel: 'Re', ylabel: 'Im', equal: true }
             ),
@@ -445,7 +464,12 @@ export function extraModules(tr) {
             })
           ]
         };
-      }
+      },
+      [
+        'H(z)=frac{(1−z_0 z^{−1})(1−z̄_0 z^{−1})}{(1−p_0 z^{−1})(1−p̄_0 z^{−1})}',
+        'H(z)=frac{1−z_0 z^{−1}}{1−p_0 z^{−1}} text{(cas complexe)|(complex case)}',
+        'abs(p_0)<1 ⇒ text{stable|stable}'
+      ]
     ),
     module(
       'noise',
@@ -551,16 +575,16 @@ export function extraModules(tr) {
       '↔',
       ['Effet Doppler radar', 'Radar Doppler effect'],
       [
-        'Estimez le décalage Doppler monostatique à partir de la vitesse radiale et de la porteuse.',
-        'Estimate monostatic Doppler shift from radial velocity and carrier frequency.'
+        'Estimez le décalage Doppler monostatique à partir de la vitesse de rapprochement et de la porteuse.',
+        'Estimate monostatic Doppler shift from closing velocity and carrier frequency.'
       ],
       [
-        r('v', 'Vitesse radiale', 'Radial velocity', -60, 60, 1, 20, 'm/s'),
+        r('v', 'Vitesse de rapprochement', 'Closing velocity', -60, 60, 1, 20, 'm/s'),
         r('fc', 'Porteuse', 'Carrier', 1, 24, 0.5, 10, 'GHz')
       ],
       [
-        'Approximation non relativiste, propagation dans le vide, radar monostatique. La convention choisit un Doppler positif pour un rapprochement. Le signal complexe en bande de base est représenté par ses composantes I et Q.',
-        'Nonrelativistic approximation, free-space propagation, monostatic radar. Positive Doppler denotes approach. The complex baseband signal is represented by its I and Q components.'
+        'Approximation non relativiste, propagation dans le vide, radar monostatique : f_D = 2v f_c / c. La vitesse de rapprochement v est positive quand la cible approche (vitesse radiale usuelle = −v) ; le Doppler est alors positif. Le signal complexe en bande de base est représenté par ses composantes I et Q.',
+        'Nonrelativistic approximation, free-space propagation, monostatic radar: f_D = 2v f_c / c. Closing velocity v is positive when the target approaches (conventional range rate = −v); Doppler is then positive. The complex baseband signal is represented by its I and Q components.'
       ],
       s => {
         const fd = m.doppler(s.v, s.fc * 1e9),

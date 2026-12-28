@@ -11,7 +11,7 @@ The executable tests compare numerical output to direct definitions and closed-f
 | FM | β=0 reduces to carrier | numerical FFT, no receiver |
 | QAM | mean energy 1, unique points; repeatability; strong SNR lowers SER | discrete empirical symbol error rate, not BER; AWGN only |
 
-Equations are displayed in each bilingual module. Tests do not establish correctness for all inputs. Additional planned checks: quantitative FM sidebands against Bessel functions, Monte Carlo SER confidence intervals and published analytical benchmarks, broader browser compatibility, accessibility audit, independent review.
+Equations are displayed in each bilingual module. Tests do not establish correctness for all inputs. (Historical v0 note: FM Bessel sidebands and a QAM SER statistical check have since been added — see v2 below.)
 
 ## v0.3.0
 New experiments: sine, phasor, energy/power, Fourier series, spectral windowing, quantization, FIR, cross-correlation, poles/zeros, AWGN, simplified OFDM and monostatic Doppler. Additional unit tests compare selected model properties to analytical results and exercise defaults and parameter endpoints in both languages. These are educational simulations: OFDM is a real cosine demonstration (no complex QAM or cyclic prefix); Doppler uses nonrelativistic monostatic free-space assumptions; the first-order pole-zero example is complex-valued. Independent verification remains recommended.
@@ -39,7 +39,7 @@ Scientific references:
 New workbench validation: **33 scenarios, 256,644 numerical observations** against NumPy and SciPy. In addition, the complete JavaScript suite has **205 tests** (33 new). Run `npm run validate:workbench` with NumPy/SciPy installed. [Full per-case results](../public/workbench/validation.json).
 - Low/high-pass biquads validated against SciPy Butterworth SOS at Q=1/sqrt(2), and direct filter transfer function for other Q; bandpass/notch compared against SciPy iirpeak/iirnotch at the corresponding bandwidth. Tests include 1 kHz and 48 kHz, low/high center frequencies and several Q values.
 - Moving average, gain, DC removal, peak normalization, bypass and ordered composition checked against separate calculations.
-- NumPy real FFT and SciPy symmetric Hann reference; one-sided coherent-gain-corrected amplitude, DC/Nyquist not doubled.
+- NumPy real FFT and SciPy periodic Hann reference (v2; symmetric before); one-sided coherent-gain-corrected amplitude, DC/Nyquist not doubled.
 - Independent Python-generated PCM WAV, float32 stereo WAV, CSV timestamps; Python reads browser pipeline exported float32 WAV and CSV and compares samples. Additional JS tests cover PCM 8/16/24/32-bit, malformed inputs, transient handling, peak preservation and export/import.
 - All reference input data are synthetic calibration signals, not measured physical signals. User-provided measurements retain their original uncertainty. No physical certification or peer review. Filter stability near Nyquist/DC is guarded with a relative cutoff margin of 10^-6 Fs. Causal zero-initialized filters preserve startup transients. The FFT uses an observed power-of-two block, at most 32768 samples; no zero-padding, no full-file PSD.
 
@@ -47,3 +47,25 @@ Reference: [SciPy lfilter](https://docs.scipy.org/doc/scipy/reference/generated/
 
 ### v1.3 advanced analysis
 Run `npm run validate:advanced`. The independent Python harness compares density spectrogram and averaged periodograms (SciPy periodic Hann, no detrending) against implementation arrays at 1 kHz and 48 kHz, with three segment lengths and tone/chirp/noise data. It also executes the exported Python function across the eight stages and compares with the JS processing chain. 19 scenarios; 78,160 scalar values. See `public/workbench/advanced-validation.json`. Long records may have gaps between blocks because display work is bounded. Arduino acquisition uses nominal rate only; serial hardware, ADC calibration, clock accuracy and MATLAB/Octave runtime equivalence require separate verification.
+
+## 2.0 — Evidence levels, computed models, full option coverage
+Run `npm run validate:science` (writes the evidence) or `python3 scripts/validate-science.py --check` (verifies only; used in CI).
+
+**70/70 models; 147/147 scenarios; 94,624 scalar observations; every UI option value validated** (the script fails if a new option is added without a validated case).
+
+Every comparison is tagged with an evidence level, recorded per check in [validation.json](../public/signal/validation.json):
+
+| Level | Meaning | Models whose strongest check is at this level |
+|---|---|---|
+| L1 external library | NumPy/SciPy routine computing the quantity from the inputs | 39 |
+| L2 analytic, independent | closed form, quadrature or theory reached by a different computational path | 20 |
+| L3 re-implementation | the same published algorithm re-coded in Python: detects coding errors, **not** modelling errors | 9: compressor, doppler, epicycles, exponential, phasor, quantization, reconstruct, sine, step |
+| L4 property only | invariants (perfect reconstruction, energy, uniqueness) | 2: haar, qam256 |
+
+Changes from 1.x:
+- **Models that displayed a predetermined result now compute it.** Hilbert transform (FFT analytic signal, measured phase shift), SSB (phasing method with a computed Hilbert transform, LSB/USB, measured opposite-sideband level), AM envelope detection (ideal diode–RC peak detector with adjustable τ, or Hilbert envelope, RMS error to the message), three-band equalizer (cascade of RBJ cookbook biquads applied to the signal, measured tone gains), pole–zero (computed stability; conjugate-pair real filter or single complex pair shown on −fs/2…fs/2), LMS (computed verdict, bounds 2/max x² and 2/E[x²], step range extended so divergence is observable).
+- **Circular checks replaced.** Inputs are regenerated in Python rather than read back from plotted data where possible; superposition, time invariance, Kalman (steady-state Riccati gain), Wiener (target noise power, MSE property), QAM (SER within 4σ of square-M-QAM theory), ASK/FSK/BPSK (coherent demodulation recovers the bits), CTFT and Fourier-series coefficients (quadrature), energy (integral), pitch (NumPy argmax) gained independent references.
+- **Spectral windows**: analysis windows are now periodic (SciPy `get_window` convention) everywhere — experiments, STFT, Welch and the workbench FFT; FIR design keeps the symmetric window required for linear phase.
+- **Mutation check of the validator**: six deliberate faults (Hilbert sign, SSB sideband sign, equalizer Q, Kalman gain, symmetric window, RC detector rectification) were each injected in a scratch copy; every one made the validation fail.
+
+Still not claimed: experimental validation on hardware, external peer review, certification. L3/L4 models remain the weakest evidence and are listed above.

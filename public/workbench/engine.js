@@ -245,7 +245,7 @@ export function spectrumAt(x, fs, start = 0, size = 32768, window = 'hann') {
   const a = new Float64Array(n);
   let gain = 0;
   for (let i = 0; i < n; i++) {
-    const w = window === 'rect' ? 1 : 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (n - 1));
+    const w = window === 'rect' ? 1 : 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / n); // periodic Hann (SciPy default)
     a[i] = x[from + i] * w;
     gain += w;
   }

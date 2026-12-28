@@ -1,19 +1,25 @@
-import { TAU, fft, spectrum, gaussian } from '../core/dsp.js';
+import { TAU, spectrum, gaussian, freqResponse } from '../core/dsp.js';
 export const mean = x => x.reduce((s, v) => s + v, 0) / x.length;
 export const energy = x => x.reduce((s, v) => s + v * v, 0);
 export const power = x => energy(x) / x.length;
 export const sinc = x => (Math.abs(x) < 1e-12 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x));
-export function windowWeights(n, type) {
+/**
+ * Window weights. Symmetric (period n−1) suits FIR design (linear phase);
+ * periodic (period n, SciPy's get_window default) suits spectral analysis.
+ */
+export function windowWeights(n, type, periodic = false) {
+  const p = periodic ? n : n - 1;
   return Array.from({ length: n }, (_, i) =>
     type === 'hann'
-      ? 0.5 - 0.5 * Math.cos((TAU * i) / (n - 1))
+      ? 0.5 - 0.5 * Math.cos((TAU * i) / p)
       : type === 'hamming'
-        ? 0.54 - 0.46 * Math.cos((TAU * i) / (n - 1))
+        ? 0.54 - 0.46 * Math.cos((TAU * i) / p)
         : 1
   );
 }
+/** One-sided amplitude spectrum with a periodic window, corrected for coherent gain. */
 export function windowSpectrum(x, fs, type) {
-  const w = windowWeights(x.length, type),
+  const w = windowWeights(x.length, type, true),
     gain = mean(w);
   return spectrum(
     x.map((v, i) => v * w[i]),
@@ -67,12 +73,23 @@ export function addNoise(x, snr, seed = 123) {
     noise = x.map(() => g() * sigma);
   return { noise, noisy: x.map((v, i) => v + noise[i]), sigma };
 }
-export function dtftPoleZero(rp, rz, theta, fs, n = 360) {
+/** |H(e^jω)| of the complex first-order system (1−z₀z⁻¹)/(1−p₀z⁻¹); two-sided if requested. */
+export function dtftPoleZero(rp, rz, theta, fs, n = 360, twoSided = false) {
   return Array.from({ length: n + 1 }, (_, i) => {
-    const w = (Math.PI * i) / n;
+    const w = twoSided ? (TAU * i) / n - Math.PI : (Math.PI * i) / n;
     const a = 1 + rz * rz - 2 * rz * Math.cos(w - theta),
       b = 1 + rp * rp - 2 * rp * Math.cos(w - theta);
     return { x: (w * fs) / TAU, y: Math.sqrt(a / b) };
+  });
+}
+/** |H(e^jω)| for conjugate pole and zero pairs: real coefficients, symmetric response. */
+export function dtftConjugatePair(rp, rz, theta, fs, n = 360) {
+  const b = [1, -2 * rz * Math.cos(theta), rz * rz],
+    a = [1, -2 * rp * Math.cos(theta), rp * rp];
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const w = (Math.PI * i) / n,
+      h = freqResponse(b, a, w);
+    return { x: (w * fs) / TAU, y: Math.hypot(h.re, h.im) };
   });
 }
 export function ofdmSymbol(n, spacing) {

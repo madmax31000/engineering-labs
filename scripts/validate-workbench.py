@@ -56,7 +56,7 @@ def main():
         for c,r in zip(cases,out):
             x=expected[c['id']];y=x.copy();fs=c['fs']
             for s in c['stages']: y=stage_ref(y,fs,s)
-            n=r['fft']['n'];start=r['fft']['start'];w=signal.windows.hann(n,sym=True) if c.get('window','hann')=='hann' else np.ones(n)
+            n=r['fft']['n'];start=r['fft']['start'];w=signal.get_window('hann',n) if c.get('window','hann')=='hann' else np.ones(n)
             spec=np.abs(np.fft.rfft(y[start:start+n]*w))/w.sum();spec[1:-1]*=2
             errors={}
             for name,a,b,tol in [('input',r['input'],x,1e-10),('output',r['output'],y,2e-8),('spectrum',r['fft']['amplitude'],spec,2e-8),('stats',[r['stats']['mean'],r['stats']['rms'],r['stats']['peak']],[y.mean(),np.sqrt(np.mean(y*y)),np.max(np.abs(y))],2e-8)]:

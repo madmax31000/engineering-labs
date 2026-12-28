@@ -3,7 +3,7 @@ A standalone bilingual interactive mathematics and signal processing laboratory.
 
 ## Reproduce the results
 ```bash
-npm test                       # 232 JS regression and parameter tests
+npm test                       # JS regression, exactness and smoke tests
 npm run build
 npm run dev                    # http://127.0.0.1:4173/
 python3 -m pip install numpy scipy
@@ -11,7 +11,7 @@ npm run validate:science       # independent NumPy/SciPy/analytical benchmarks
 ```
 Node.js 20+; Python and scientific packages are required only for the validation script, not the static website.
 
-**Numerical verification:** 70/70 models, 112/112 scenarios, 50,207 scalar numerical checks. The [scientific evidence](public/signal/validation.json) includes the observed absolute errors, numerical tolerances, and library versions. See [methodology and limitations](docs/VALIDATION.md). These are idealized educational simulations, not physically calibrated or externally peer-reviewed engineering instruments.
+**Numerical verification:** 70/70 models, 147/147 scenarios, 94,624 scalar numerical checks, including every option value offered by the interface. Each check is tagged with an evidence level — L1 external NumPy/SciPy routine, L2 independent analytic result (closed form, quadrature, theory), L3 independent re-implementation of the same algorithm, L4 property only. Strongest level per model: L1 39, L2 20, L3 9, L4 2. The [scientific evidence](public/signal/validation.json) includes observed errors, tolerances, levels and library versions. See [methodology and limitations](docs/VALIDATION.md). These are idealized educational simulations: numerical verification only, no experimental validation, no external peer review.
 
 ## Architecture
 - `public/index.html`: standalone landing page and animated signal.
@@ -38,6 +38,6 @@ WAV: PCM 8/16/24/32-bit or IEEE float32, mono/stereo; selected channel or averag
 - Print-ready report; choose Save as PDF in the browser. Eight bilingual learning problems with local progress at `/academy/`.
 - Optional Web Serial capture (115200 baud, one numeric value per line, up to 10,000 samples) with an Arduino Uno example. Explicit user permission is required and support depends on browser/platform. Nominal sample rate; uncalibrated ADC codes; physical timing, jitter and acquisition have not been verified on hardware.
 
-`npm run validate:advanced`: 19 independent scenarios, 78,160 observations, SciPy spectrogram/Welch and executed Python export. [Evidence](public/workbench/advanced-validation.json). Total: 164 numerical scenarios, 385,011 observations across all three independent validation suites. These are comparisons against numerical references, not independent peer review or instrument calibration.
+`npm run validate:advanced`: 19 independent scenarios, 78,160 observations, SciPy spectrogram/Welch and executed Python export. [Evidence](public/workbench/advanced-validation.json). Total: 199 numerical scenarios, 429,428 observations across the three validation suites. These are comparisons against numerical references, not independent peer review or instrument calibration.
 
 References: [SciPy Welch](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html), [SciPy spectrogram](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.spectrogram.html), [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API).

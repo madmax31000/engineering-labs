@@ -660,6 +660,29 @@ body::before {
   font-size: 13px;
   color: var(--muted);
 }
+.level-table {
+  width: 100%;
+  max-width: 780px;
+  border-collapse: collapse;
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+.level-table th,
+.level-table td {
+  text-align: left;
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.level-table th {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 12px;
+}
+.level-table td + td,
+.level-table th + th {
+  text-align: right;
+  font-family: ui-monospace, monospace;
+}
 .validation-summary p {
   max-width: 780px;
   color: var(--muted);

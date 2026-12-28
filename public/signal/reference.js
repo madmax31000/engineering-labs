@@ -178,7 +178,7 @@ export function referenceModules(tr) {
       r('f', 'Fréquence', 'Frequency', 1, 20, 1, 8, 'Hz'),
       r('tau', 'Constante de temps', 'Time constant', 0.05, 1, 0.05, 0.3, 's')
     ],
-    ['x(t)=e^{−t/τ} cos(2πft)', 'A(τ)=e^{−1}'],
+    ['x(t)=e^{−t/τ} cos(2πft)', 'frac{x_{env}(τ)}{x_{env}(0)}=e^{−1}'],
     [
       'L’enveloppe exponentielle décroît à 1/e de sa valeur initiale après une constante de temps.',
       'The exponential envelope decays to 1/e of its initial value after one time constant.'
@@ -291,8 +291,8 @@ export function referenceModules(tr) {
     ],
     ['X(m,k)=sum{n=0}{N−1} x[n+mH] w[n] e^{−j2πkn/N}'],
     [
-      'Fenêtre Hann et pas N/4, magnitude normalisée par le gain de fenêtre. La carte montre le temps et la fréquence, couleur relative en dB.',
-      'Hann window and hop N/4; magnitude corrected for window gain. The map shows time and frequency, relative dB color.'
+      'Fenêtre de Hann périodique et pas N/4, magnitude normalisée par le gain de fenêtre. La carte montre le temps et la fréquence, couleur relative en dB.',
+      'Periodic Hann window and hop N/4; magnitude corrected for window gain. The map shows time and frequency, relative dB color.'
     ],
     s => {
       const fs = 512,
@@ -732,26 +732,37 @@ export function referenceModules(tr) {
       'Adapt a coefficient to identify an unknown gain.'
     ],
     [
-      r('mu', 'Pas LMS', 'LMS step', 0.01, 0.5, 0.01, 0.15),
+      r('mu', 'Pas LMS', 'LMS step', 0.01, 5, 0.01, 0.15),
       r('gain', 'Gain réel', 'True gain', 0.2, 2, 0.1, 1.4)
     ],
     ['e[n]=d[n]−w[n]x[n]', 'w[n+1]=w[n]+μ e[n]x[n]'],
     [
-      'Identification scalaire sans bruit, entrée sinusoïdale, coefficient initial zéro. Le choix du pas influence convergence et stabilité.',
-      'Noiseless scalar identification, sinusoidal input and zero initial coefficient. Step size affects convergence and stability.'
+      'Identification scalaire sans bruit, entrée x[n] = sin(2π·0,13n), coefficient initial nul. L’erreur de coefficient évolue comme ε[n+1] = (1 − μx²[n]) ε[n] : elle décroît à chaque pas si μ < 2/max x² ; au-delà, certaines itérations l’amplifient sans forcément faire diverger l’ensemble. La convergence en moyenne exige μ < 2/E[x²] (= 4 ici). Le verdict affiché est mesuré sur les 100 itérations.',
+      'Noiseless scalar identification, input x[n] = sin(2π·0.13n), zero initial coefficient. The coefficient error evolves as ε[n+1] = (1 − μx²[n]) ε[n]: it shrinks at every step if μ < 2/max x²; beyond that, some iterations amplify it without necessarily making the whole run diverge. Mean convergence requires μ < 2/E[x²] (= 4 here). The verdict shown is measured over the 100 iterations.'
     ],
     s => {
-      let w = 0;
+      let w = 0,
+        peak = 0,
+        sq = 0;
       const y = Array.from({ length: 100 }, (_, i) => {
         const x = sin(0.13, i),
           e = s.gain * x - w * x;
+        peak = Math.max(peak, x * x);
+        sq += x * x;
         w += s.mu * e * x;
         return w;
       });
+      const ratio = Math.abs(s.gain - w) / s.gain;
       return result(
         [
-          ['w final', w.toFixed(4)],
-          ['gain', s.gain]
+          [tr('w final', 'final w'), w.toPrecision(5)],
+          [tr('Erreur relative', 'Relative error'), ratio.toExponential(2)],
+          ['2 / max x²', (2 / peak).toFixed(3)],
+          ['2 / E[x²]', (200 / sq).toFixed(3)],
+          [
+            tr('Verdict mesuré', 'Measured verdict'),
+            ratio < 1 ? tr('Converge', 'Converges') : tr('Diverge', 'Diverges')
+          ]
         ],
         chart(
           tr('Convergence', 'Convergence'),
@@ -855,17 +866,22 @@ export function referenceModules(tr) {
     [r('a', 'Pôle réel', 'Real pole', -1.15, 1.15, 0.05, 0.85)],
     ['h[n]=a^n u[n]', 'sum{n=0}{∞} abs(h[n]) < ∞ si abs(a)<1'],
     [
-      'Le modèle causal est BIBO stable si |a|<1. À |a|=1 la réponse impulsionnelle n’est pas absolument sommable.',
-      'Causal model is BIBO-stable if |a|<1. At |a|=1 the impulse response is not absolutely summable.'
+      'Le modèle causal est BIBO stable si |a|<1. À |a|=1 (pôle sur le cercle unité), le système est marginalement stable : la réponse impulsionnelle reste bornée mais n’est pas absolument sommable, donc il n’est pas BIBO stable.',
+      'Causal model is BIBO-stable if |a|<1. At |a|=1 (pole on the unit circle) it is marginally stable: the impulse response stays bounded but is not absolutely summable, so it is not BIBO-stable.'
     ],
     s => {
-      const x = Array.from({ length: 40 }, (_, i) => s.a ** i);
+      const x = Array.from({ length: 40 }, (_, i) => s.a ** i),
+        mag = Math.round(Math.abs(s.a) * 1e9) / 1e9;
       return result(
         [
-          ['|a|', Math.abs(s.a).toFixed(2)],
+          ['|a|', mag.toFixed(2)],
           [
-            tr('BIBO', 'BIBO'),
-            Math.abs(s.a) < 1 ? tr('Stable', 'Stable') : tr('Instable', 'Unstable')
+            'BIBO',
+            mag < 1
+              ? tr('Stable', 'Stable')
+              : mag === 1
+                ? tr('Marginal : non BIBO stable', 'Marginal: not BIBO-stable')
+                : tr('Instable', 'Unstable')
           ]
         ],
         chart(tr('Réponse impulsionnelle', 'Impulse response'), 'h[n]', [stem(x)], {
@@ -1078,22 +1094,48 @@ export function referenceModules(tr) {
     ],
     [
       r('f', 'Porteuse', 'Carrier', 5, 50, 5, 20, 'Hz'),
-      r('a', 'Amplitude', 'Amplitude', 0.2, 2, 0.1, 1)
+      r('a', 'Amplitude', 'Amplitude', 0.2, 2, 0.1, 1),
+      ch(
+        'kind',
+        'Signal',
+        'Signal',
+        [
+          ['cos', 'Cosinus pur', 'Pure cosine'],
+          ['am', 'Cosinus modulé AM (3 Hz)', 'AM-modulated cosine (3 Hz)']
+        ],
+        'cos'
+      )
     ],
-    ['H{cos(ωt)}=sin(ωt)', 'z(t)=x(t)+j H{x(t)}'],
+    ['z[n]=x[n]+j H{x}[n]', 'Z[k]=2X[k] si 0<k<N/2', 'Z[k]=0 si k>N/2'],
     [
-      'Paire analytique idéale pour un cosinus monochromatique, pas une approximation FIR générale de Hilbert.',
-      'Ideal analytical pair for a monochromatic cosine, not a general FIR Hilbert approximation.'
+      'H{x} est calculé par FFT : les fréquences positives sont doublées, les négatives annulées (même définition que scipy.signal.hilbert). Le bloc de 512 échantillons est traité comme une période ; un nombre entier de cycles évite les effets de bord. Le déphasage est mesuré sur le bin de la porteuse.',
+      'H{x} is computed by FFT: positive frequencies are doubled and negative ones zeroed (same definition as scipy.signal.hilbert). The 512-sample block is treated as one period; an integer number of cycles avoids edge effects. Phase shift is measured on the carrier bin.'
     ],
     s => {
-      const x = real(t => s.a * cos(s.f, t)),
-        y = real(t => s.a * sin(s.f, t));
+      const fs = 512,
+        x = real(t => s.a * (s.kind === 'am' ? 1 + 0.5 * cos(3, t) : 1) * cos(s.f, t), fs),
+        z = d.analytic(x),
+        envelope = Array.from(z.re, (v, i) => Math.hypot(v, z.im[i])),
+        X = d.fft(x),
+        Y = d.fft(z.im),
+        k = s.f, // carrier bin: N = fs, so bin spacing is 1 Hz
+        shift = (Math.atan2(Y.im[k], Y.re[k]) - Math.atan2(X.im[k], X.re[k])) * (180 / Math.PI),
+        wrapped = ((((shift + 180) % 360) + 360) % 360) - 180;
       return result(
         [
-          ['|z|', s.a.toFixed(2)],
-          ['Phase', '90°']
+          [tr('Déphasage H{x} / x', 'Phase shift H{x} / x'), wrapped.toFixed(2) + '°'],
+          [tr('Enveloppe moyenne |z|', 'Mean envelope |z|'), m.mean(envelope).toFixed(3)]
         ],
-        time(tr('Quadrature', 'Quadrature'), x, 512, {}, [line(xy(y, 512), A)])
+        time(
+          tr(
+            'Signal, quadrature calculée et enveloppe',
+            'Signal, computed quadrature and envelope'
+          ),
+          x,
+          fs,
+          {},
+          [line(xy(z.im, fs), A), line(xy(envelope, fs), B)]
+        )
       );
     }
   );
@@ -1118,26 +1160,6 @@ export function referenceModules(tr) {
       ],
       (t, s) => s.index * cos(s.fm, t) * cos(80, t),
       ['x(t)=m(t) cos(2πf_c t)']
-    ],
-    [
-      'ssb',
-      ['Bande latérale unique', 'Single-sideband modulation'],
-      [
-        'Sélectionnez une bande latérale par la construction en quadrature.',
-        'Select one sideband using a quadrature construction.'
-      ],
-      (t, s) => s.index * cos(80 + s.fm, t),
-      ['x_{USB}=a[cos(ω_m t)cos(ω_c t)−sin(ω_m t)sin(ω_c t)]']
-    ],
-    [
-      'envelope',
-      ['Détection d’enveloppe AM', 'AM envelope detection'],
-      [
-        'Comparez le signal AM et son enveloppe idéale pour observer la surmodulation.',
-        'Compare AM and ideal envelope to observe overmodulation.'
-      ],
-      (t, s) => (1 + s.index * cos(s.fm, t)) * cos(80, t),
-      ['x(t)=[1+μ cos(ω_m t)] cos(ω_c t)', 'E(t)=abs(1+μ cos(ω_m t))']
     ]
   ])
     add(
@@ -1152,34 +1174,136 @@ export function referenceModules(tr) {
       ],
       formula,
       [
-        'Modèle idéal en temps discret, porteuse 80 Hz, échantillonnage 1024 Hz. La détection d’enveloppe est analytique, sans circuit RC.',
-        'Ideal discrete-time model, 80 Hz carrier, 1024 Hz sampling. Envelope detection is analytical, not an RC detector.'
+        'Modèle idéal en temps discret, porteuse 80 Hz, échantillonnage 1024 Hz, une seconde observée.',
+        'Ideal discrete-time model, 80 Hz carrier, 1024 Hz sampling, one second observed.'
       ],
       s => {
         const fs = 1024,
-          x = real(t => fn(t, s), fs),
-          extra =
-            id === 'envelope'
-              ? [
-                  line(
-                    xy(
-                      real(t => Math.abs(1 + s.index * cos(s.fm, t)), fs),
-                      fs
-                    ),
-                    A
-                  )
-                ]
-              : [];
+          x = real(t => fn(t, s), fs);
         return result(
           [
             ['f_c', '80 Hz'],
             ['f_m', s.fm + ' Hz']
           ],
-          time(tr('Signal modulé', 'Modulated signal'), x, fs, {}, extra),
+          time(tr('Signal modulé', 'Modulated signal'), x, fs),
           spec(x, fs, tr('Spectre', 'Spectrum'))
         );
       }
     );
+  const modFields = [
+    r('fm', 'Message', 'Message', 2, 20, 1, 10, 'Hz'),
+    r('index', 'Indice / amplitude', 'Index / amplitude', 0, 2, 0.05, 0.8)
+  ];
+  add(
+    'ssb',
+    'analog-mod',
+    '≈',
+    ['Bande latérale unique', 'Single-sideband modulation'],
+    [
+      'Supprimez une bande latérale par la méthode de déphasage (transformée de Hilbert du message).',
+      'Suppress one sideband with the phasing method (Hilbert transform of the message).'
+    ],
+    [
+      ...modFields,
+      ch(
+        'side',
+        'Bande conservée',
+        'Kept sideband',
+        [
+          ['usb', 'Supérieure (BLU+)', 'Upper (USB)'],
+          ['lsb', 'Inférieure (BLU−)', 'Lower (LSB)']
+        ],
+        'usb'
+      )
+    ],
+    ['x(t)=m(t) cos(ω_c t) ∓ H{m}(t) sin(ω_c t)', 'm(t)=a cos(ω_m t)'],
+    [
+      'Méthode de déphasage : H{m} est calculé par FFT, puis combiné en quadrature avec la porteuse 80 Hz (signe − : bande supérieure, + : bande inférieure). La réjection de la bande opposée est mesurée sur le spectre ; elle n’est limitée ici que par l’arrondi numérique, car le Hilbert est idéal. Un Hilbert FIR réel la limiterait.',
+      'Phasing method: H{m} is computed by FFT and combined in quadrature with the 80 Hz carrier (− sign: upper sideband, +: lower). Opposite-sideband rejection is measured on the spectrum; here only floating-point rounding limits it, because the Hilbert transform is ideal. A practical FIR Hilbert would limit it.'
+    ],
+    s => {
+      const fs = 1024,
+        msg = real(t => s.index * cos(s.fm, t), fs),
+        hm = d.analytic(msg).im,
+        sign = s.side === 'usb' ? -1 : 1,
+        x = msg.map((v, i) => v * cos(80, i / fs) + sign * hm[i] * sin(80, i / fs)),
+        sp = d.spectrum(x, fs),
+        band = (lo, hi) => sp.filter(p => p.x > lo && p.x < hi).reduce((a, p) => a + p.y ** 2, 0),
+        upper = band(80, 512),
+        lower = band(0, 80),
+        kept = s.side === 'usb' ? upper : lower,
+        other = s.side === 'usb' ? lower : upper,
+        rejection = kept > 0 ? 10 * Math.log10(Math.max(other, 1e-30) / kept) : null;
+      return result(
+        [
+          ['f_c', '80 Hz'],
+          [tr('Raie conservée', 'Kept line'), 80 + (s.side === 'usb' ? 1 : -1) * s.fm + ' Hz'],
+          [
+            tr('Bande opposée', 'Opposite sideband'),
+            rejection === null ? '—' : Math.max(rejection, -300).toFixed(1) + ' dB'
+          ]
+        ],
+        time(tr('Signal BLU', 'SSB signal'), x, fs),
+        spec(x, fs, tr('Spectre', 'Spectrum'))
+      );
+    }
+  );
+  add(
+    'envelope',
+    'analog-mod',
+    '≈',
+    ['Détection d’enveloppe AM', 'AM envelope detection'],
+    [
+      'Comparez un détecteur crête à diode et RC avec l’enveloppe de Hilbert et le message attendu.',
+      'Compare a diode-RC peak detector with the Hilbert envelope and the expected message.'
+    ],
+    [
+      ...modFields,
+      ch(
+        'detector',
+        'Détecteur',
+        'Detector',
+        [
+          ['rc', 'Diode + RC', 'Diode + RC'],
+          ['hilbert', 'Enveloppe de Hilbert', 'Hilbert envelope']
+        ],
+        'rc'
+      ),
+      r('tau', 'Constante RC', 'RC time constant', 2, 50, 1, 8, 'ms')
+    ],
+    [
+      'x(t)=[1+μ cos(ω_m t)] cos(ω_c t)',
+      'v[n]=max(x[n], v[n−1] e^{−T_s/τ})',
+      'E[n]=abs(x[n]+j H{x}[n])'
+    ],
+    [
+      'Détecteur crête idéal : la diode charge instantanément, puis le condensateur se décharge avec τ = RC. τ trop petit : ondulation à la porteuse ; τ trop grand : écrêtage diagonal. L’enveloppe de Hilbert donne |1+μ cos|, si bien que la surmodulation (μ > 1) déforme le message quel que soit le détecteur. Porteuse 80 Hz, fₛ = 1024 Hz.',
+      'Ideal peak detector: the diode charges instantly, then the capacitor discharges with τ = RC. Too small τ: carrier ripple; too large τ: diagonal clipping. The Hilbert envelope is |1+μ cos|, so overmodulation (μ > 1) distorts the message whatever the detector. 80 Hz carrier, fₛ = 1024 Hz.'
+    ],
+    s => {
+      const fs = 1024,
+        x = real(t => (1 + s.index * cos(s.fm, t)) * cos(80, t), fs),
+        expected = real(t => 1 + s.index * cos(s.fm, t), fs),
+        decay = Math.exp(-1 / (fs * s.tau * 1e-3));
+      let v = 0;
+      const detected =
+        s.detector === 'rc'
+          ? x.map(sample => (v = Math.max(sample, v * decay)))
+          : (z => Array.from(z.re, (q, i) => Math.hypot(q, z.im[i])))(d.analytic(x));
+      const error = Math.sqrt(P(detected.map((q, i) => q - expected[i])));
+      return result(
+        [
+          [tr('Écart RMS au message', 'RMS error to message'), error.toFixed(4)],
+          ['μ', s.index.toFixed(2)],
+          [tr('Surmodulation', 'Overmodulation'), s.index > 1 ? tr('Oui', 'Yes') : tr('Non', 'No')]
+        ],
+        time(tr('Signal AM et enveloppe détectée', 'AM signal and detected envelope'), x, fs, {}, [
+          line(xy(expected, fs), B, 'line', { alpha: 0.8 }),
+          line(xy(detected, fs), A)
+        ])
+      );
+    }
+  );
   // 6 digital-modulation experiments.
   for (const [id, nm, mod, formula] of [
     ['ask', ['ASK', 'ASK'], (b, t, s) => b * cos(10, t), ['x(t)=b_k cos(2π f_c t)']],
@@ -1474,15 +1598,15 @@ export function referenceModules(tr) {
     ],
     ['S_x[k]=frac{abs(X_w[k])^2}{f_s sum{n=0}{N−1} w[n]^2}'],
     [
-      'Welch : fenêtre Hann, recouvrement 50 %, PSD unilatérale doublée hors DC et Nyquist, unité amplitude²/Hz.',
-      'Welch: Hann window, 50% overlap, one-sided PSD doubled except DC and Nyquist, amplitude²/Hz.'
+      'Welch : fenêtre de Hann périodique, recouvrement 50 %, PSD unilatérale doublée hors DC et Nyquist, unité amplitude²/Hz.',
+      'Welch: periodic Hann window, 50% overlap, one-sided PSD doubled except DC and Nyquist, amplitude²/Hz.'
     ],
     s => {
       const fs = 512,
         N = +s.N,
         g = d.gaussian(12),
         x = real(t => s.amp * sin(40, t) + 0.5 * g(), fs, 2),
-        w = m.windowWeights(N, 'hann'),
+        w = m.windowWeights(N, 'hann', true),
         norm = fs * m.energy(w),
         acc = Array(N / 2 + 1).fill(0);
       let seg = 0;
@@ -1574,34 +1698,69 @@ export function referenceModules(tr) {
       r('mid', 'Médiums', 'Mid', -12, 12, 1, -2, 'dB'),
       r('high', 'Aigus', 'Treble', -12, 12, 1, 5, 'dB')
     ],
-    ['Y[k]=G[k] X[k]', 'G[k]=10^{g_{dB}/20}'],
     [
-      'Signal synthétique à trois tons 100, 800 et 3000 Hz ; gains appliqués aux composantes selon leurs bandes. Pas un filtre temps réel ni un fichier audio.',
-      'Synthetic three-tone signal at 100, 800 and 3000 Hz; gains applied to respective components. Not a real-time filter or audio file.'
+      'H(z)=H_{LS}(z) H_{PK}(z) H_{HS}(z)',
+      'A=10^{g_{dB}/40}',
+      'α=frac{sin(ω_0)}{2Q}',
+      'abs(H_{PK}(e^{jω_0}))=A^2=10^{g_{dB}/20}'
+    ],
+    [
+      'Cascade de trois biquads RBJ (Bristow-Johnson, « Audio EQ Cookbook ») : plateau grave 250 Hz, cloche 800 Hz (Q = 1), plateau aigu 2500 Hz, pente S = 1, fₛ = 8192 Hz. Le signal à trois tons (100, 800 et 3000 Hz) est réellement filtré ; le gain de chaque ton est mesuré sur la seconde moitié du bloc, après le transitoire. Les bandes se recouvrent : le gain mesuré diffère du réglage.',
+      'Cascade of three RBJ biquads (Bristow-Johnson, “Audio EQ Cookbook”): 250 Hz low shelf, 800 Hz peaking (Q = 1), 2500 Hz high shelf, slope S = 1, fₛ = 8192 Hz. The three-tone signal (100, 800 and 3000 Hz) is actually filtered; each tone gain is measured on the second half of the block, after the transient. Bands overlap, so measured gain differs from the setting.'
     ],
     s => {
       const fs = 8192,
         ff = [100, 800, 3000],
-        gg = [s.low, s.mid, s.high].map(v => 10 ** (v / 20)),
+        sections = [
+          d.rbj('lowshelf', fs, 250, s.low),
+          d.rbj('peaking', fs, 800, s.mid, 1),
+          d.rbj('highshelf', fs, 2500, s.high)
+        ],
         input = real(t => ff.reduce((a, f) => a + sin(f, t) / 3, 0), fs),
-        output = real(t => ff.reduce((a, f, i) => a + (gg[i] * sin(f, t)) / 3, 0), fs);
+        output = sections.reduce((x, q) => d.filterIIR(q.b, q.a, x), input),
+        half = fs / 2,
+        before = d.spectrum(input.slice(half), fs),
+        after = d.spectrum(Array.from(output.slice(half)), fs),
+        df = fs / half,
+        measured = ff.map(f => 20 * Math.log10(after[f / df].y / before[f / df].y)),
+        response = Array.from({ length: 401 }, (_, i) => {
+          const f = (i * 4000) / 400,
+            w = (d.TAU * f) / fs,
+            mag = sections.reduce((g, q) => {
+              const h = d.freqResponse(q.b, q.a, w);
+              return g * Math.hypot(h.re, h.im);
+            }, 1);
+          return { x: f, y: 20 * Math.log10(mag) };
+        });
+      const label = (fr, en, g, v) => [tr(fr, en), g + ' dB → ' + v.toFixed(2) + ' dB'];
       return result(
         [
-          ['Bass', s.low + ' dB'],
-          ['Mid', s.mid + ' dB'],
-          ['Treble', s.high + ' dB']
+          label('Graves 100 Hz', 'Bass 100 Hz', s.low, measured[0]),
+          label('Médiums 800 Hz', 'Mid 800 Hz', s.mid, measured[1]),
+          label('Aigus 3000 Hz', 'Treble 3000 Hz', s.high, measured[2])
         ],
+        chart(
+          tr('Réponse de la cascade', 'Cascade response'),
+          '20 log₁₀ |H(f)|',
+          [line(response, A)],
+          {
+            xlim: [0, 4000],
+            ylim: [-15, 15],
+            xlabel: 'f (Hz)',
+            ylabel: 'dB'
+          }
+        ),
         chart(
           tr('Spectres avant/après', 'Spectra before/after'),
           '|X| / |Y|',
           [
             line(
-              d.spectrum(input, fs).filter(p => p.y > 0.001),
+              before.filter(p => p.y > 0.001),
               B,
               'stems'
             ),
             line(
-              d.spectrum(output, fs).filter(p => p.y > 0.001),
+              after.filter(p => p.y > 0.001),
               C,
               'stems'
             )

@@ -47,10 +47,16 @@ const stress = {
     { value: 1, bits: 2 }
   ],
   haar: [{ f: 8, edge: 2 }],
-  hilbert: [{ f: 50, a: 2 }],
-  ssb: [{ fm: 20, index: 2 }],
+  hilbert: [{ f: 50, a: 2 }, { kind: 'am' }, { kind: 'am', f: 5, a: 0.2 }],
+  ssb: [{ fm: 20, index: 2 }, { side: 'lsb' }, { side: 'lsb', fm: 2, index: 0 }],
   dsb: [{ fm: 2, index: 0 }],
-  envelope: [{ fm: 20, index: 2 }],
+  envelope: [
+    { fm: 20, index: 2 },
+    { detector: 'hilbert' },
+    { detector: 'hilbert', fm: 20, index: 2 },
+    { tau: 50 },
+    { tau: 2, index: 0 }
+  ],
   denoise: [{ snr: -5, threshold: 0.5 }],
   chirp: [{ f0: 50, f1: 60 }],
   fmcw: [
@@ -70,11 +76,30 @@ const stress = {
   kalman: [
     { Q: 0.01, R: 5 },
     { Q: 2, R: 0.1 }
-  ]
+  ],
+  // Every option value offered by the UI must appear in at least one validated case.
+  window: [{ type: 'rect' }, { type: 'hamming', f: 40 }],
+  standard: [{ kind: 'triangle' }, { kind: 'saw', f: 20 }],
+  zeropad: [{ n: 128 }, { n: 256, df: 12 }, { n: 512, df: 1 }],
+  upsample: [{ L: 2 }, { L: 8, f: 30 }],
+  decimation: [{ M: 2 }, { M: 8 }, { filter: 'off' }, { M: 8, filter: 'off' }],
+  superposition: [{ kind: 'square' }, { kind: 'square', a: 2, b: 0 }],
+  psd: [{ N: 64 }, { N: 256, amp: 0 }],
+  polezero: [{ pair: 'complex' }, { pair: 'complex', rz: 1, angle: 180 }, { rp: 0, rz: 0 }],
+  adaptive: [{ mu: 3 }, { mu: 5 }, { mu: 0.01, gain: 0.2 }],
+  equalizer: [
+    { low: -12, mid: 12, high: -12 },
+    { low: 0, mid: 0, high: 0 }
+  ],
+  wiener: [{ snr: -10 }, { snr: 20 }]
 };
-const data = {};
+const data = {},
+  fields = {};
 for (const m of makeModules((a, b) => a)) {
   const state = Object.fromEntries(m.fields.map(f => [f.key, f.value]));
+  fields[m.id] = m.fields
+    .filter(f => f.options)
+    .map(f => ({ key: f.key, options: f.options.map(o => (Array.isArray(o) ? o[0] : o)) }));
   Object.assign(state, variants[m.id] || {});
   data[m.id] = { state, result: m.run(state) };
   for (const [i, change] of (stress[m.id] || []).entries()) {
@@ -91,4 +116,5 @@ for (const [seed, n] of [
   const g = gaussian(seed);
   data._noise[seed] = Array.from({ length: n }, () => g());
 }
+data._fields = fields;
 console.log(JSON.stringify(data));

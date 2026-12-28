@@ -24,7 +24,7 @@ test('window endpoints and coherent amplitude for on-bin sinusoid', () => {
   near(m.mean(w), 255 / 512);
   const x = d.samples(t => d.sine(32, t), 256, 256);
   near(m.windowSpectrum(x, 256, 'rect')[32].y, 1);
-  near(m.windowSpectrum(x, 256, 'hann')[32].y, 1, 0.00001);
+  near(m.windowSpectrum(x, 256, 'hann')[32].y, 1, 1e-12); // periodic Hann: exact on-bin amplitude
 });
 test('uniform quantizer endpoints and worst-case error', () => {
   for (const bits of [2, 4, 8, 12]) {
@@ -138,4 +138,79 @@ test('STFT chirp ridge follows rising instantaneous frequency', () => {
     const peak = a.filter(p => p.x === t).reduce((p, q) => (p.z > q.z ? p : q));
     assert.ok(Math.abs(peak.y - (20 + 80 * t)) <= 8);
   }
+});
+
+// v2: models that compute their displayed result (previously closed forms or constants).
+test('analytic signal: H{cos} = sin and DC/Nyquist handling', () => {
+  const N = 256,
+    x = Array.from(
+      { length: N },
+      (_, i) => 0.3 + Math.cos((2 * Math.PI * 9 * i) / N) + 0.2 * (-1) ** i
+    ),
+    z = d.analytic(x);
+  z.re.forEach((v, i) => near(v, x[i], 1e-12));
+  z.im.forEach((v, i) => near(v, Math.sin((2 * Math.PI * 9 * i) / N), 1e-12));
+});
+test('inverse FFT round trip on a complex sequence', () => {
+  const re = Float64Array.from({ length: 64 }, (_, i) => Math.sin(i)),
+    im = Float64Array.from({ length: 64 }, (_, i) => Math.cos(3 * i)),
+    a = Float64Array.from(re),
+    b = Float64Array.from(im);
+  d.fftComplex(a, b);
+  const back = d.ifft(a, b);
+  back.re.forEach((v, i) => near(v, re[i], 1e-12));
+  back.im.forEach((v, i) => near(v, im[i], 1e-12));
+});
+test('RBJ sections reach the set gain at DC, f0 and Nyquist', () => {
+  for (const g of [-12, -3, 0, 4, 12]) {
+    const db = (q, w) =>
+      20 * Math.log10(Math.hypot(d.freqResponse(q.b, q.a, w).re, d.freqResponse(q.b, q.a, w).im));
+    near(db(d.rbj('lowshelf', 8192, 250, g), 0), g, 1e-9);
+    near(db(d.rbj('peaking', 8192, 800, g, 1), (2 * Math.PI * 800) / 8192), g, 1e-9);
+    near(db(d.rbj('highshelf', 8192, 2500, g), Math.PI), g, 1e-9);
+  }
+});
+test('Hilbert model measures a -90 degree shift for every carrier', () => {
+  for (const f of [5, 20, 50]) assert.equal(run('hilbert', { f }).metrics[0][1], '-90.00°');
+});
+test('SSB phasing keeps one line and rejects the other sideband', () => {
+  for (const side of ['usb', 'lsb']) {
+    const r = run('ssb', { side, fm: 10, index: 1 }),
+      sp = r.plots[1].series[0].data,
+      peak = sp.reduce((a, b) => (b.y > a.y ? b : a));
+    assert.equal(peak.x, side === 'usb' ? 90 : 70);
+    near(peak.y, 1, 1e-9);
+    assert.ok(parseFloat(r.metrics[2][1]) < -200);
+  }
+});
+test('flat equalizer is transparent; boosted bands raise measured gain', () => {
+  const flat = run('equalizer', { low: 0, mid: 0, high: 0 });
+  for (const [, v] of flat.metrics) near(parseFloat(v.split('→ ')[1]), 0, 1e-9);
+  const boost = run('equalizer', { low: 12, mid: -12, high: 12 }).metrics.map(([, v]) =>
+    parseFloat(v.split('→ ')[1])
+  );
+  assert.ok(boost[0] > 10 && boost[1] < -10 && boost[2] > 8); // bands overlap: not exactly the setting
+});
+test('envelope: Hilbert detector is exact for mu <= 1; RC detector leaves ripple', () => {
+  assert.ok(+run('envelope', { detector: 'hilbert', index: 0.8 }).metrics[0][1] < 1e-9);
+  assert.ok(+run('envelope', { detector: 'rc', index: 0.8 }).metrics[0][1] > 0.01);
+  assert.ok(+run('envelope', { detector: 'hilbert', index: 2 }).metrics[0][1] > 0.1); // overmodulation
+});
+test('pole-zero stability and conjugate symmetry', () => {
+  assert.equal(run('polezero', { rp: 0.95 }).metrics[2][1], 'Stable');
+  const conj = run('polezero', { pair: 'conjugate' }).plots[1].series[0].data;
+  near(conj[0].x, 0);
+  near(conj.at(-1).x, 500);
+  const cplx = run('polezero', { pair: 'complex' }).plots[1].series[0].data;
+  near(cplx[0].x, -500);
+});
+test('LMS verdict follows the mean-convergence bound 2/E[x^2]', () => {
+  assert.equal(run('adaptive', { mu: 0.15 }).metrics[4][1], 'Converge');
+  assert.equal(run('adaptive', { mu: 3 }).metrics[4][1], 'Converge'); // > 2/max x², < 2/E[x²]
+  assert.equal(run('adaptive', { mu: 5 }).metrics[4][1], 'Diverge');
+});
+test('pole on the unit circle is marginal, not BIBO-stable', () => {
+  assert.match(run('stability', { a: 1 }).metrics[1][1], /Marginal/);
+  assert.equal(run('stability', { a: 0.85 }).metrics[1][1], 'Stable');
+  assert.equal(run('stability', { a: -1.15 }).metrics[1][1], 'Instable');
 });

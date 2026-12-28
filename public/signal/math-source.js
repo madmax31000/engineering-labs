@@ -1,5 +1,7 @@
 // Small, deterministic MathML renderer for our trusted formula strings.
 // Braced groups support fractions, roots, summation limits and scripts.
+// abs(...) renders |...|; text{fr|en} renders upright text in the page language;
+// the keywords si / sinon render as "if" / "otherwise" in English.
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const node = (tag, ...children) => '<' + tag + '>' + children.join('') + '</' + tag + '>';
 const functions = [
@@ -17,7 +19,24 @@ const functions = [
   'mod',
   'si'
 ];
-export function mathSource(src) {
+const WORDS = { si: ['si', 'if'], sinon: ['sinon', 'otherwise'] };
+/** Index of the bracket closing the one at `open`, or -1. */
+function closing(src, open, a, b) {
+  for (let depth = 0, i = open; i < src.length; i++) {
+    if (src[i] === a) depth++;
+    else if (src[i] === b && --depth === 0) return i;
+  }
+  return -1;
+}
+export function mathSource(src, lang = 'fr') {
+  return (
+    '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">' +
+    node('mrow', parse(src, lang)) +
+    '</math>'
+  );
+}
+function parse(src, lang) {
+  const en = lang === 'en';
   let pos = 0;
   function group() {
     if (src[pos] === '{') {
@@ -31,13 +50,26 @@ export function mathSource(src) {
   function atom() {
     const c = src[pos];
     if (!c) return '';
+    if (src.startsWith('text{', pos)) {
+      const end = closing(src, pos + 4, '{', '}'),
+        [fr, english = fr] = src.slice(pos + 5, end).split('|');
+      pos = end + 1;
+      return node('mtext', escape(' ' + (en ? english : fr) + ' '));
+    }
+    if (src.startsWith('abs(', pos)) {
+      const end = closing(src, pos + 3, '(', ')'),
+        inner = parse(src.slice(pos + 4, end), lang);
+      pos = end + 1;
+      return node('mrow', node('mo', '|'), inner, node('mo', '|'));
+    }
     for (const name of functions) {
       if (src.startsWith(name, pos)) {
         pos += name.length;
         if (name === 'frac') return node('mfrac', group(), group());
         if (name === 'sqrt') return node('msqrt', group());
         if (name === 'sum') return node('munderover', node('mo', '∑'), group(), group());
-        if (name === 'si' || name === 'sinon') return node('mtext', escape(' ' + name + ' '));
+        if (name === 'si' || name === 'sinon')
+          return node('mtext', escape(' ' + WORDS[name][en ? 1 : 0] + ' '));
         return node('mi', escape(name));
       }
     }
@@ -48,7 +80,7 @@ export function mathSource(src) {
       return node('mn', s);
     }
     pos++;
-    if (/[=+−\-×⋅/<>≤≥≈⊕∞()\[\]|,:]/.test(c)) return node('mo', escape(c));
+    if (/[=+−\-×⋅/<>≤≥≈⊕∞()\[\]|,:⇒∓±→≠]/.test(c)) return node('mo', escape(c));
     if (/\s/.test(c)) return '<mspace width="0.14em"/>';
     return node('mi', escape(c));
   }
@@ -76,9 +108,5 @@ export function mathSource(src) {
     }
     return out;
   }
-  return (
-    '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">' +
-    node('mrow', sequence('\0')) +
-    '</math>'
-  );
+  return sequence('\0');
 }
