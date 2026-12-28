@@ -1,13 +1,14 @@
 {
   "name": "signal-lab",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs",
-    "validate:science": "python3 scripts/validate-science.py"
+    "validate:science": "python3 scripts/validate-science.py",
+    "validate:workbench": "python3 scripts/validate-workbench.py"
   },
   "engines": {
     "node": ">=20"

@@ -34,3 +34,13 @@ Scientific references:
 - [Steven W. Smith, The Scientist and Engineer's Guide to DSP](https://www.dspguide.com/)
 - [SciPy signal processing reference](https://docs.scipy.org/doc/scipy/reference/signal.html)
 - [SciPy filter frequency responses, freqz](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.freqz.html) and [freqs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.freqs.html)
+
+## 1.2 — Real-signal workbench
+New workbench validation: **33 scenarios, 256,644 numerical observations** against NumPy and SciPy. In addition, the complete JavaScript suite has **205 tests** (33 new). Run `npm run validate:workbench` with NumPy/SciPy installed. [Full per-case results](../public/workbench/validation.json).
+- Low/high-pass biquads validated against SciPy Butterworth SOS at Q=1/sqrt(2), and direct filter transfer function for other Q; bandpass/notch compared against SciPy iirpeak/iirnotch at the corresponding bandwidth. Tests include 1 kHz and 48 kHz, low/high center frequencies and several Q values.
+- Moving average, gain, DC removal, peak normalization, bypass and ordered composition checked against separate calculations.
+- NumPy real FFT and SciPy symmetric Hann reference; one-sided coherent-gain-corrected amplitude, DC/Nyquist not doubled.
+- Independent Python-generated PCM WAV, float32 stereo WAV, CSV timestamps; Python reads browser pipeline exported float32 WAV and CSV and compares samples. Additional JS tests cover PCM 8/16/24/32-bit, malformed inputs, transient handling, peak preservation and export/import.
+- All reference input data are synthetic calibration signals, not measured physical signals. User-provided measurements retain their original uncertainty. No physical certification or peer review. Filter stability near Nyquist/DC is guarded with a relative cutoff margin of 10^-6 Fs. Causal zero-initialized filters preserve startup transients. The FFT uses an observed power-of-two block, at most 32768 samples; no zero-padding, no full-file PSD.
+
+Reference: [SciPy lfilter](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.lfilter.html), [sosfilt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfilt.html).
