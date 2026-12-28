@@ -1,3 +1,4 @@
+import { chartSummary, chartTable } from '../core/chart-data.js';
 import { VERSION } from '../core/version.js';
 import { plot } from '../core/plot.js';
 import { signalScene } from '../core/scene.js';
@@ -446,15 +447,18 @@ function update() {
           p.legend +
           '</span></div><canvas id="chart-' +
           i +
-          '" role="img" aria-label="' +
-          p.title +
-          '"></canvas></article>'
+          '" role="img"></canvas><div class="sr-only" id="chart-data-' +
+          i +
+          '"></div></article>'
       )
       .join('');
   }
-  r.plots.forEach((p, i) =>
-    plot($('chart-' + i), p.series, { ...p.opts, decimal: lang === 'fr' ? ',' : '.' })
-  );
+  r.plots.forEach((p, i) => {
+    plot($('chart-' + i), p.series, { ...p.opts, decimal: lang === 'fr' ? ',' : '.' });
+    // Text alternative: summary on the canvas, sampled values in a hidden table.
+    $('chart-' + i).setAttribute('aria-label', chartSummary(p, lang));
+    $('chart-data-' + i).innerHTML = chartTable(p, lang);
+  });
   drawScene();
 }
 window.addEventListener('hashchange', () => {
