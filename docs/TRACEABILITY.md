@@ -10,7 +10,7 @@ This is numerical verification of the displayed observables, not experimental va
 
 | # | Experiment | Level | Validation cases | Checks (L1/L2/L3/L4) | Strongest | Worst abs. error | Unit-test files |
 |---|---|---|---|---|---|---|---|
-| 1 | [Sinusoidal signal](#sine) (`sine`) | Discovery | 1 | 0/0/1/0 | L3 | 1.1e-16 | advanced.test.js, config.test.js, research-estimation.test.js |
+| 1 | [Sinusoidal signal](#sine) (`sine`) | Discovery | 1 | 0/0/1/0 | L3 | 1.1e-16 | advanced.test.js, config.test.js, research-comms.test.js, research-estimation.test.js |
 | 2 | [Complex phasor](#phasor) (`phasor`) | Discovery | 1 | 0/0/1/0 | L3 | 0.0e+0 | — |
 | 3 | [Energy & power](#energy) (`energy`) | Discovery | 1 | 0/1/1/0 | L2 | 4.4e-16 | — |
 | 4 | [Standard waveforms](#standard) (`standard`) | Fundamentals | 3 | 6/3/0/0 | L1 | 2.2e-15 | — |
@@ -62,7 +62,7 @@ This is numerical verification of the displayed observables, not experimental va
 | 50 | [OFDM orthogonality](#ofdm) (`ofdm`) | Engineer | 1 | 1/0/1/1 | L1 | 3.3e-16 | — |
 | 51 | [ASK](#ask) (`ask`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | — |
 | 52 | [FSK](#fsk) (`fsk`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | — |
-| 53 | [BPSK](#bpsk) (`bpsk`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | — |
+| 53 | [BPSK](#bpsk) (`bpsk`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | research-comms.test.js |
 | 54 | [256-QAM](#qam256) (`qam256`) | Engineer | 1 | 0/0/0/2 | L4 | 2.2e-16 | — |
 | 55 | [Eye diagram](#eye) (`eye`) | Intermediate | 1 | 1/0/0/0 | L1 | 4.4e-16 | — |
 | 56 | [Hamming (7,4) code](#hamming) (`hamming`) | Intermediate | 3 | 0/9/0/0 | L2 | 0.0e+0 | models.test.js, research-estimation.test.js |
@@ -84,12 +84,18 @@ This is numerical verification of the displayed observables, not experimental va
 | 72 | [FMCW radar](#fmcw) (`fmcw`) | Intermediate | 3 | 3/3/3/0 | L1 | 4.8e-3 | — |
 | 73 | [Array beamforming](#beamforming) (`beamforming`) | Engineer | 3 | 0/3/0/0 | L2 | 1.3e-15 | models.test.js |
 | 74 | [Matched filtering](#matched) (`matched`) | Intermediate | 2 | 4/2/0/0 | L1 | 0.0e+0 | models.test.js |
-| 75 | [Linear prediction (LPC)](#lpc) (`lpc`) | Engineer | 6 | 42/27/0/0 | L1 | 4.6e-3 | research-estimation.test.js |
-| 76 | [Detection and ROC curve](#roc) (`roc`) | Engineer | 6 | 66/60/0/6 | L1 | 5.0e-5 | research-estimation.test.js |
+| 75 | [Range-Doppler map](#rangedoppler) (`rangedoppler`) | Advanced | 4 | 4/8/0/0 | L1 | 3.9e-13 | research-comms.test.js |
+| 76 | [BER versus Eb/N₀](#ber) (`ber`) | Engineer | 4 | 0/16/0/8 | L2 | 4.1e-8 | research-comms.test.js |
+| 77 | [Raised cosine](#raisedcosine) (`raisedcosine`) | Engineer | 5 | 20/16/0/0 | L1 | 3.0e-2 | research-comms.test.js |
+| 78 | [Channel equalization](#equalization) (`equalization`) | Engineer | 6 | 10/14/6/11 | L1 | 5.7e-3 | research-comms.test.js |
+| 79 | [Phase-locked loop](#pll) (`pll`) | Advanced | 5 | 2/10/10/0 | L1 | 8.4e-3 | research-comms.test.js |
+| 80 | [CA-CFAR detection](#cfar) (`cfar`) | Engineer | 5 | 0/17/15/0 | L2 | 4.1e-5 | research-comms.test.js |
+| 81 | [Linear prediction (LPC)](#lpc) (`lpc`) | Engineer | 6 | 42/27/0/0 | L1 | 4.6e-3 | research-estimation.test.js |
+| 82 | [Detection and ROC curve](#roc) (`roc`) | Engineer | 6 | 66/60/0/6 | L1 | 5.0e-5 | research-estimation.test.js |
 
 ## Totals
 
-76/76 models, 194/194 cases, 127,590 numerical observations. Strongest evidence per model: L1 45, L2 20, L3 9, L4 2.
+82/82 models, 223/223 cases, 172,569 numerical observations. Strongest evidence per model: L1 49, L2 22, L3 9, L4 2.
 
 ## Per-experiment detail
 
@@ -1646,6 +1652,239 @@ This is numerical verification of the displayed observables, not experimental va
   - L1 · scipy correlate · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 111 points)
   - L1 · scipy lags · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 111 points)
   - L2 · peak lag = true delay · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 1 points)
+
+### rangedoppler
+
+**Range-Doppler map** — Estimate the range and velocity of moving targets with a 77 GHz FMCW radar and a two-dimensional Fourier transform over a burst of chirps.
+
+- Chapter: Radar & radio; level: Advanced
+- Equations (source notation): `x[m,n]=sum{i}{} a_i e^{j(2π frac{2SR_{i,m}}{c} frac{n}{f_s}+frac{4πR_{i,m}}{λ})}, R_{i,m}=R_i+v_i m T_c ; ΔR=frac{c}{2B}, Δv=frac{λ}{2N_cT_c}, v_{max}=frac{λ}{4T_c} ; P[l,k]=abs(X[l,k])^2, X=text{FFT 2D\|2-D FFT}(w_m w_n x[m,n])`
+- Hypotheses and limits: Monostatic radar, fc = 77 GHz, Tc = 50 µs chirps, 128 complex samples per chirp, non-fluctuating point targets, complex white noise. Intra-chirp range-Doppler coupling is neglected. v > 0: the target moves away. Hann windows on both dimensions; the estimate keeps the maximum of the map (to the nearest bin, no interpolation). Velocity is ambiguous beyond ±λ/(4Tc).
+- References: M. A. Richards, Fundamentals of Radar Signal Processing, 2nd ed., McGraw-Hill, 2014.
+- Options validated: chirps ∈ {32, 64, 128}; targets ∈ {one, two}
+- Checks:
+  - L1 · numpy 2-D FFT range-Doppler map (scipy Hann windows) · max error 1.35e-13 (atol 0.0001, rtol 0, 8192 points)
+  - L2 · range estimate within half a range bin of the truth · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · velocity estimate within half a Doppler bin of the truth · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L1 · numpy 2-D FFT range-Doppler map (scipy Hann windows) · max error 1.28e-13 (atol 0.0001, rtol 0, 4096 points)
+  - L2 · range estimate within half a range bin of the truth · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · velocity estimate within half a Doppler bin of the truth · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L1 · numpy 2-D FFT range-Doppler map (scipy Hann windows) · max error 2.13e-13 (atol 0.0001, rtol 0, 16384 points)
+  - L2 · range estimate within half a range bin of the truth · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · velocity estimate within half a Doppler bin of the truth · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L1 · numpy 2-D FFT range-Doppler map (scipy Hann windows) · max error 3.91e-13 (atol 0.0001, rtol 0, 8192 points)
+  - L2 · range estimate within half a range bin of the truth · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · velocity estimate within half a Doppler bin of the truth · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+
+### ber
+
+**BER versus Eb/N₀** — Measure the bit error rate of BPSK, QPSK and 16-QAM over an additive white Gaussian noise channel by Monte Carlo simulation and compare it with theory.
+
+- Chapter: Channel, BER & equalization; level: Engineer
+- Equations (source notation): `P_b=Q(sqrt{frac{2E_b}{N_0}}) text{(BPSK, QPSK Gray)\|(BPSK, QPSK Gray)} ; P_b=frac{3Q(a)+2Q(3a)−Q(5a)}{4}, a=sqrt{frac{4E_b}{5N_0}} text{(16-QAM Gray)\|(16-QAM Gray)} ; Q(x)=frac{1}{2} text{erfc\|erfc}(frac{x}{sqrt{2}}) ; P_b≈frac{k}{n}`
+- Hypotheses and limits: Complex AWGN channel with variance N₀/2 per axis, perfect synchronization, per-axis threshold detection, Gray mapping. The 16-QAM expression is exact for square Gray mapping (not the high-Eb/N₀ approximation). Each simulated point uses a fixed seed, blocks of 1000 bits and stops at 100 errors or 50,000 bits: points without errors are not plotted, and the relative uncertainty is about 1/√k (10 % for 100 errors): beyond P_b ≈ 10⁻⁴ few errors are counted and points become imprecise.
+- References: J. G. Proakis, M. Salehi, Digital Communications, 5th ed., McGraw-Hill, 2008. ; S. Haykin, Communication Systems, 5th ed., Wiley, 2009.
+- Options validated: mod ∈ {bpsk, qpsk, qam16}
+- Checks:
+  - L2 · theoretical BER = Gaussian integral over Gray decision regions · max error 4.07e-8 (atol 0.000001, rtol 0, 101 points)
+  - L2 · every Monte Carlo BER point inside its binomial 4.5σ band around theory · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · displayed theoretical BER · max error 2.19e-10 (atol 0, rtol 0.000002, 1 points)
+  - L2 · measured point inside binomial band · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L4 · displayed BER = errors / bits · max error 3.95e-8 (atol 0, rtol 0.0001, 1 points)
+  - L4 · displayed constellation normalized to Es = 1 · max error 0.00e+0 (atol 1e-12, rtol 0, 1 points)
+  - L2 · theoretical BER = Gaussian integral over Gray decision regions · max error 4.07e-8 (atol 0.000001, rtol 0, 101 points)
+  - L2 · every Monte Carlo BER point inside its binomial 4.5σ band around theory · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · displayed theoretical BER · max error 2.19e-10 (atol 0, rtol 0.000002, 1 points)
+  - L2 · measured point inside binomial band · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L4 · displayed BER = errors / bits · max error 3.95e-8 (atol 0, rtol 0.0001, 1 points)
+  - L4 · displayed constellation normalized to Es = 1 · max error 2.22e-16 (atol 1e-12, rtol 0, 1 points)
+  - L2 · theoretical BER = Gaussian integral over Gray decision regions · max error 4.07e-8 (atol 0.000001, rtol 0, 121 points)
+  - L2 · every Monte Carlo BER point inside its binomial 4.5σ band around theory · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · displayed theoretical BER · max error 3.82e-10 (atol 0, rtol 0.000002, 1 points)
+  - L2 · measured point inside binomial band · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L4 · displayed BER = errors / bits · max error 0.00e+0 (atol 0, rtol 0.0001, 1 points)
+  - L4 · displayed constellation normalized to Es = 1 · max error 0.00e+0 (atol 1e-12, rtol 0, 1 points)
+  - L2 · theoretical BER = Gaussian integral over Gray decision regions · max error 4.07e-8 (atol 0.000001, rtol 0, 41 points)
+  - L2 · every Monte Carlo BER point inside its binomial 4.5σ band around theory · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · displayed theoretical BER · max error 6.47e-9 (atol 0, rtol 0.000002, 1 points)
+  - L2 · measured point inside binomial band · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L4 · displayed BER = errors / bits · max error 0.00e+0 (atol 0, rtol 0.0001, 1 points)
+  - L4 · displayed constellation normalized to Es = 1 · max error 0.00e+0 (atol 1e-12, rtol 0, 1 points)
+
+### raisedcosine
+
+**Raised cosine** — Compare raised-cosine and root-raised-cosine pulses: intersymbol interference, occupied bandwidth and matched filtering.
+
+- Chapter: Channel, BER & equalization; level: Engineer
+- Equations (source notation): `p_{RC}(t)=text{sinc\|sinc}(frac{t}{T}) frac{cos(πβt/T)}{1−(2βt/T)^2} ; P_{RC}(f)=T text{pour\|for} abs(f)≤frac{1−β}{2T} ; P_{RRC}(f)=sqrt{P_{RC}(f)}, (p_{RRC}∗p_{RRC})(t)=p_{RC}(t) ; B=frac{(1+β)R_s}{2}`
+- Hypotheses and limits: The raised cosine satisfies the Nyquist criterion: p(kT) = 0 for k ≠ 0. In practice it is split between transmitter and receiver (root raised cosine), so the transmit-receive cascade is free of interference and the receiver is matched to white noise. Pulses truncated to ±6 symbols, 16 samples per symbol, T = 1 (Rₛ = 1). Truncation leaves a small residual interference and out-of-band spectral lobes, measured here.
+- References: J. G. Proakis, M. Salehi, Digital Communications, 5th ed., McGraw-Hill, 2008. ; S. Haykin, Communication Systems, 5th ed., Wiley, 2009.
+- Options validated: shape ∈ {rc, rrc}
+- Checks:
+  - L2 · pulse = inverse Fourier transform of its spectrum (quadrature) · max error 3.33e-16 (atol 1e-8, rtol 0, 193 points)
+  - L2 · displayed ISI of p(kT) · max error 2.04e-6 (atol 1e-9, rtol 0.002, 1 points)
+  - L1 · numpy FFT of the sampled pulse · max error 4.44e-16 (atol 1e-12, rtol 0, 154 points)
+  - L2 · spectrum vs analytic P(f) within the truncation bound · max error 3.04e-2 (atol 0.06056840965199696, rtol 0, 154 points)
+  - L1 · numpy convolution p∗p · max error 0.00e+0 (atol 1e-12, rtol 0, 193 points)
+  - L1 · displayed ISI after matched filter · max error 5.29e-9 (atol 1e-12, rtol 0.002, 1 points)
+  - L1 · out-of-band energy from the numpy FFT · max error 2.21e-6 (atol 1e-12, rtol 0.006, 1 points)
+  - L2 · pulse = inverse Fourier transform of its spectrum (quadrature) · max error 3.89e-15 (atol 1e-8, rtol 0, 193 points)
+  - L2 · Nyquist criterion: p(kT) = 0 for k ≠ 0 · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · displayed ISI of p(kT) · max error 7.63e-17 (atol 1e-9, rtol 0.002, 1 points)
+  - L1 · numpy FFT of the sampled pulse · max error 5.55e-16 (atol 1e-12, rtol 0, 154 points)
+  - L2 · spectrum vs analytic P(f) within the truncation bound · max error 3.97e-3 (atol 0.01070021221770091, rtol 0, 154 points)
+  - L1 · numpy convolution p∗p · max error 0.00e+0 (atol 1e-12, rtol 0, 193 points)
+  - L1 · displayed ISI after matched filter · max error 1.41e-6 (atol 1e-12, rtol 0.002, 1 points)
+  - L1 · out-of-band energy from the numpy FFT · max error 1.13e-7 (atol 1e-12, rtol 0.006, 1 points)
+  - L2 · pulse = inverse Fourier transform of its spectrum (quadrature) · max error 2.22e-16 (atol 1e-8, rtol 0, 193 points)
+  - L2 · Nyquist criterion: p(kT) = 0 for k ≠ 0 · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · displayed ISI of p(kT) · max error 3.07e-17 (atol 1e-9, rtol 0.002, 1 points)
+  - L1 · numpy FFT of the sampled pulse · max error 4.44e-16 (atol 1e-12, rtol 0, 154 points)
+  - L1 · numpy convolution p∗p · max error 0.00e+0 (atol 1e-12, rtol 0, 193 points)
+  - L1 · displayed ISI after matched filter · max error 5.93e-7 (atol 1e-12, rtol 0.002, 1 points)
+  - L1 · out-of-band energy from the numpy FFT · max error 2.54e-5 (atol 1e-12, rtol 0.006, 1 points)
+  - L2 · pulse = inverse Fourier transform of its spectrum (quadrature) · max error 2.58e-16 (atol 1e-8, rtol 0, 193 points)
+  - L2 · displayed ISI of p(kT) · max error 3.33e-6 (atol 1e-9, rtol 0.002, 1 points)
+  - L1 · numpy FFT of the sampled pulse · max error 3.89e-16 (atol 1e-12, rtol 0, 154 points)
+  - L2 · spectrum vs analytic P(f) within the truncation bound · max error 1.31e-2 (atol 0.02106311792963711, rtol 0, 154 points)
+  - L1 · numpy convolution p∗p · max error 0.00e+0 (atol 1e-12, rtol 0, 193 points)
+  - L1 · displayed ISI after matched filter · max error 2.71e-8 (atol 1e-12, rtol 0.002, 1 points)
+  - L2 · RRC ∗ RRC = RC within the truncation bound · max error 3.76e-4 (atol 0.05363524288777891, rtol 0, 193 points)
+  - L1 · out-of-band energy from the numpy FFT · max error 2.70e-7 (atol 1e-12, rtol 0.006, 1 points)
+  - L2 · pulse = inverse Fourier transform of its spectrum (quadrature) · max error 3.38e-15 (atol 1e-8, rtol 0, 193 points)
+  - L2 · displayed ISI of p(kT) · max error 4.98e-6 (atol 1e-9, rtol 0.002, 1 points)
+  - L1 · numpy FFT of the sampled pulse · max error 5.55e-16 (atol 1e-12, rtol 0, 154 points)
+  - L1 · numpy convolution p∗p · max error 0.00e+0 (atol 1e-12, rtol 0, 193 points)
+  - L1 · displayed ISI after matched filter · max error 3.90e-6 (atol 1e-12, rtol 0.002, 1 points)
+  - L1 · out-of-band energy from the numpy FFT · max error 3.24e-4 (atol 1e-12, rtol 0.006, 1 points)
+
+### equalization
+
+**Channel equalization** — Compensate the intersymbol interference of a three-tap channel with a zero-forcing, MMSE or LMS FIR equalizer.
+
+- Chapter: Channel, BER & equalization; level: Engineer
+- Equations (source notation): `y[n]=sum{i=0}{2} h[i]s[n−i]+w[n], h∝[ρ, 1, ρ/2] ; R w=p, R[k]=sum{i}{} h[i]h[i+k]+σ^2δ[k], p[k]=h[D−k] ; w[n+1]=w[n]+μ e[n] y^*[n] text{(LMS)\|(LMS)} ; J(w)=‖h∗w−δ_D‖^2+σ^2‖w‖^2`
+- Hypotheses and limits: Independent unit-power QPSK symbols, known real channel h ∝ [ρ, 1, ρ/2] normalized to unit energy, complex white noise of variance σ² = 10^(−Eₛ/N₀/10). Zero forcing is the least-squares solution of h∗w ≈ δ[n−D] (not an exact inverse, impossible with an FIR). MMSE solves the Wiener normal equations. LMS (μ = 0.01) learns on 2000 known training symbols, then is frozen. MSE and SER are measured on the next 2000 symbols; J(w) is the theoretical MSE of the displayed filter. Delay D = (L−1)/2 + 1.
+- References: J. G. Proakis, M. Salehi, Digital Communications, 5th ed., McGraw-Hill, 2008. ; S. Haykin, Adaptive Filter Theory, 5th ed., Pearson, 2014.
+- Options validated: method ∈ {zf, mmse, lms}
+- Checks:
+  - L1 · numpy convolution h∗w · max error 1.11e-16 (atol 1e-12, rtol 0, 13 points)
+  - L1 · scipy solve_toeplitz of the normal equations · max error 5.55e-16 (atol 1e-10, rtol 1e-8, 11 points)
+  - L3 · displayed J(w) recomputed from the taps · max error 2.10e-7 (atol 0, rtol 0.0002, 1 points)
+  - L2 · measured MSE vs analytic MSE of the frozen filter · max error 1.54e-3 (atol 0.0001, rtol 0.12, 1 points)
+  - L2 · measured MSE without equalizer vs analytic ISI + noise · max error 1.04e-3 (atol 0.0001, rtol 0.12, 1 points)
+  - L4 · Wiener optimality: J(w) ≥ J(w_MMSE) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L4 · equalization does not increase the symbol error rate · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L1 · numpy convolution h∗w · max error 4.16e-17 (atol 1e-12, rtol 0, 13 points)
+  - L1 · scipy solve_toeplitz of the normal equations · max error 4.44e-16 (atol 1e-10, rtol 1e-8, 11 points)
+  - L3 · displayed J(w) recomputed from the taps · max error 1.69e-7 (atol 0, rtol 0.0002, 1 points)
+  - L2 · measured MSE vs analytic MSE of the frozen filter · max error 7.34e-4 (atol 0.0001, rtol 0.12, 1 points)
+  - L2 · measured MSE without equalizer vs analytic ISI + noise · max error 1.04e-3 (atol 0.0001, rtol 0.12, 1 points)
+  - L4 · Wiener optimality: J(w) ≥ J(w_MMSE) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L4 · equalization does not increase the symbol error rate · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L1 · numpy convolution h∗w · max error 2.78e-17 (atol 1e-12, rtol 0, 13 points)
+  - L3 · displayed J(w) recomputed from the taps · max error 1.33e-7 (atol 0, rtol 0.0002, 1 points)
+  - L2 · measured MSE vs analytic MSE of the frozen filter · max error 2.92e-3 (atol 0.0001, rtol 0.12, 1 points)
+  - L2 · measured MSE without equalizer vs analytic ISI + noise · max error 1.04e-3 (atol 0.0001, rtol 0.12, 1 points)
+  - L4 · Wiener optimality: J(w) ≥ J(w_MMSE) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · LMS excess MSE within 4× the theoretical misadjustment · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L4 · equalization does not increase the symbol error rate · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L1 · numpy convolution h∗w · max error 2.78e-17 (atol 1e-12, rtol 0, 13 points)
+  - L1 · scipy solve_toeplitz of the normal equations · max error 3.55e-15 (atol 1e-10, rtol 1e-8, 11 points)
+  - L3 · displayed J(w) recomputed from the taps · max error 3.72e-7 (atol 0, rtol 0.0002, 1 points)
+  - L2 · measured MSE vs analytic MSE of the frozen filter · max error 3.73e-4 (atol 0.0001, rtol 0.12, 1 points)
+  - L2 · measured MSE without equalizer vs analytic ISI + noise · max error 5.64e-4 (atol 0.0001, rtol 0.12, 1 points)
+  - L4 · Wiener optimality: J(w) ≥ J(w_MMSE) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L4 · equalization does not increase the symbol error rate · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L1 · numpy convolution h∗w · max error 0.00e+0 (atol 1e-12, rtol 0, 5 points)
+  - L1 · scipy solve_toeplitz of the normal equations · max error 0.00e+0 (atol 1e-10, rtol 1e-8, 3 points)
+  - L3 · displayed J(w) recomputed from the taps · max error 3.38e-7 (atol 0, rtol 0.0002, 1 points)
+  - L2 · measured MSE vs analytic MSE of the frozen filter · max error 2.69e-4 (atol 0.0001, rtol 0.12, 1 points)
+  - L2 · measured MSE without equalizer vs analytic ISI + noise · max error 3.19e-4 (atol 0.0001, rtol 0.12, 1 points)
+  - L4 · Wiener optimality: J(w) ≥ J(w_MMSE) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L1 · numpy convolution h∗w · max error 2.78e-17 (atol 1e-12, rtol 0, 23 points)
+  - L3 · displayed J(w) recomputed from the taps · max error 4.71e-6 (atol 0, rtol 0.0002, 1 points)
+  - L2 · measured MSE vs analytic MSE of the frozen filter · max error 5.66e-3 (atol 0.0001, rtol 0.12, 1 points)
+  - L2 · measured MSE without equalizer vs analytic ISI + noise · max error 4.27e-3 (atol 0.0001, rtol 0.12, 1 points)
+  - L4 · Wiener optimality: J(w) ≥ J(w_MMSE) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · LMS excess MSE within 4× the theoretical misadjustment · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L4 · equalization does not increase the symbol error rate · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+
+### pll
+
+**Phase-locked loop** — Track a phase step and then a frequency offset with a second-order digital loop using a proportional-integral loop filter.
+
+- Chapter: Channel, BER & equalization; level: Advanced
+- Equations (source notation): `e[n]=sin(θ[n]−θ̂[n]) ; θ̂[n+1]=θ̂[n]+K_p e[n]+K_i sum{m=0}{n} e[m] ; frac{E(z)}{Θ(z)}=frac{(z−1)^2}{z^2+(K_p+K_i−2)z+1−K_p} ; θ_n=frac{B_nT}{ζ+1/(4ζ)}, K_p=frac{4ζθ_n}{1+2ζθ_n+θ_n^2}, K_i=frac{4θ_n^2}{1+2ζθ_n+θ_n^2}`
+- Hypotheses and limits: Unit detector and numerically controlled oscillator gains. Phase step at n = 50, frequency ramp from n = 300. The type-2 loop (two integrators) cancels the steady-state error for a phase step and a frequency offset (final value theorem); a frequency ramp would leave a constant error. Gains follow the equivalent analog loop for Bₙ·T ≪ 1; the sinusoidal detector is nonlinear and may slip cycles for large steps or a too narrow bandwidth.
+- References: J. G. Proakis, M. Salehi, Digital Communications, 5th ed., McGraw-Hill, 2008. ; S. Haykin, Communication Systems, 5th ed., Wiley, 2009.
+- Options validated: detector ∈ {sine, linear}
+- Checks:
+  - L3 · loop gains from the design formulas · max error 5.23e-13 (atol 0, rtol 1e-8, 2 points)
+  - L2 · final value theorem: type-2 loop has zero steady-state error · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · equivalent noise bandwidth of the closed loop · max error 3.60e-4 (atol 0, rtol 0.04, 1 points)
+  - L3 · overshoot recomputed from the error trajectory · max error 4.24e-4 (atol 0.001, rtol 0, 1 points)
+  - L3 · loop gains from the design formulas · max error 5.23e-13 (atol 0, rtol 1e-8, 2 points)
+  - L1 · scipy lfilter of the closed-loop error transfer function · max error 1.20e-12 (atol 1e-9, rtol 0, 600 points)
+  - L2 · final value theorem: type-2 loop has zero steady-state error · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · equivalent noise bandwidth of the closed loop · max error 3.60e-4 (atol 0, rtol 0.04, 1 points)
+  - L3 · overshoot recomputed from the error trajectory · max error 7.26e-5 (atol 0.001, rtol 0, 1 points)
+  - L3 · loop gains from the design formulas · max error 2.21e-12 (atol 0, rtol 1e-8, 2 points)
+  - L1 · scipy lfilter of the closed-loop error transfer function · max error 2.85e-12 (atol 1e-9, rtol 0, 600 points)
+  - L2 · final value theorem: type-2 loop has zero steady-state error · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · equivalent noise bandwidth of the closed loop · max error 8.36e-3 (atol 0, rtol 0.12000000000000001, 1 points)
+  - L3 · overshoot recomputed from the error trajectory · max error 2.88e-4 (atol 0.001, rtol 0, 1 points)
+  - L3 · loop gains from the design formulas · max error 5.23e-13 (atol 0, rtol 1e-8, 2 points)
+  - L2 · small-error sine detector ≈ linear loop (scipy lfilter) · max error 1.47e-3 (atol 0.02, rtol 0, 600 points)
+  - L2 · final value theorem: type-2 loop has zero steady-state error · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · equivalent noise bandwidth of the closed loop · max error 3.60e-4 (atol 0, rtol 0.04, 1 points)
+  - L3 · overshoot recomputed from the error trajectory · max error 2.56e-4 (atol 0.001, rtol 0, 1 points)
+  - L3 · loop gains from the design formulas · max error 4.20e-13 (atol 0, rtol 1e-8, 2 points)
+  - L2 · equivalent noise bandwidth of the closed loop · max error 5.54e-6 (atol 0, rtol 0.025, 1 points)
+  - L3 · overshoot recomputed from the error trajectory · max error 0.00e+0 (atol 0.001, rtol 0, 1 points)
+
+### cfar
+
+**CA-CFAR detection** — Detect targets in a noisy radar profile with an adaptive constant-false-alarm-rate threshold, and measure Pfa and Pd by simulation.
+
+- Chapter: Detection & estimation; level: Engineer
+- Equations (source notation): `T_i=frac{α}{N} sum{k∈text{apprentissage\|training}}{} x_k ; α=N(P_{fa}^{−1/N}−1) ⇔ P_{fa}=(1+frac{α}{N})^{−N} ; P_d=(1+frac{α}{N(1+text{RSB\|SNR})})^{−N} text{(Swerling 1)\|(Swerling 1)}`
+- Hypotheses and limits: Square-law detector: unit-power complex Gaussian noise, so x is exponentially distributed. The threshold is α times the mean of N training cells on both sides of 2G guard cells; the resulting Pfa does not depend on the noise power. Cells without a complete window are not tested. Point targets at 70, 76 and 180: two close targets mask each other when one falls in the training cells of the other. Pfa measured on 200 noise-only profiles, Pd on 3000 trials.
+- References: M. A. Richards, Fundamentals of Radar Signal Processing, 2nd ed., McGraw-Hill, 2014. ; S. M. Kay, Fundamentals of Statistical Signal Processing, Vol. II: Detection Theory, Prentice Hall, 1998.
+- Options validated: model ∈ {steady, swerling1}
+- Checks:
+  - L2 · Pfa of α: E[exp(−αY/N)], Y ~ Gamma(N), by quadrature · max error 2.67e-14 (atol 0, rtol 0.000001, 1 points)
+  - L3 · cells with a complete training window · max error 0.00e+0 (atol 0, rtol 0, 236 points)
+  - L3 · CA-CFAR threshold recomputed with numpy · max error 2.17e-10 (atol 1e-7, rtol 0, 236 points)
+  - L3 · detections = cells above threshold · max error 0.00e+0 (atol 0, rtol 0, 2 points)
+  - L2 · Monte Carlo false-alarm count inside binomial band · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · Monte Carlo Pd inside binomial band around the quadrature Pd · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · Pfa of α: E[exp(−αY/N)], Y ~ Gamma(N), by quadrature · max error 2.67e-14 (atol 0, rtol 0.000001, 1 points)
+  - L3 · cells with a complete training window · max error 0.00e+0 (atol 0, rtol 0, 236 points)
+  - L3 · CA-CFAR threshold recomputed with numpy · max error 2.17e-10 (atol 1e-7, rtol 0, 236 points)
+  - L3 · detections = cells above threshold · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · Monte Carlo false-alarm count inside binomial band · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · displayed Swerling-1 Pd vs quadrature · max error 4.09e-5 (atol 0.00006, rtol 0, 1 points)
+  - L2 · Monte Carlo Pd inside binomial band around the quadrature Pd · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · Pfa of α: E[exp(−αY/N)], Y ~ Gamma(N), by quadrature · max error 1.03e-12 (atol 0, rtol 0.000001, 1 points)
+  - L3 · cells with a complete training window · max error 0.00e+0 (atol 0, rtol 0, 252 points)
+  - L3 · CA-CFAR threshold recomputed with numpy · max error 1.64e-10 (atol 1e-7, rtol 0, 252 points)
+  - L3 · detections = cells above threshold · max error 0.00e+0 (atol 0, rtol 0, 4 points)
+  - L2 · Monte Carlo false-alarm count inside binomial band · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · displayed Swerling-1 Pd vs quadrature · max error 5.34e-6 (atol 0.00006, rtol 0, 1 points)
+  - L2 · Monte Carlo Pd inside binomial band around the quadrature Pd · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · Pfa of α: E[exp(−αY/N)], Y ~ Gamma(N), by quadrature · max error 2.36e-15 (atol 0, rtol 0.000001, 1 points)
+  - L3 · cells with a complete training window · max error 0.00e+0 (atol 0, rtol 0, 216 points)
+  - L3 · CA-CFAR threshold recomputed with numpy · max error 9.81e-10 (atol 1e-7, rtol 0, 216 points)
+  - L3 · detections = cells above threshold · max error 0.00e+0 (atol 0, rtol 0, 3 points)
+  - L2 · Monte Carlo false-alarm count inside binomial band · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · Monte Carlo Pd inside binomial band around the quadrature Pd · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · Pfa of α: E[exp(−αY/N)], Y ~ Gamma(N), by quadrature · max error 3.13e-14 (atol 0, rtol 0.000001, 1 points)
+  - L3 · cells with a complete training window · max error 0.00e+0 (atol 0, rtol 0, 236 points)
+  - L3 · CA-CFAR threshold recomputed with numpy · max error 2.42e-11 (atol 1e-7, rtol 0, 236 points)
+  - L3 · detections = cells above threshold · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · Monte Carlo false-alarm count inside binomial band · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · Monte Carlo Pd inside binomial band around the quadrature Pd · max error 0.00e+0 (atol 0, rtol 0, 1 points)
 
 ### lpc
 

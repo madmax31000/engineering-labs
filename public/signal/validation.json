@@ -1,12 +1,12 @@
 {
   "numpy": "2.2.4",
   "scipy": "1.15.3",
-  "total_models": 76,
-  "passed_models": 76,
-  "total_cases": 194,
-  "passed_cases": 194,
+  "total_models": 82,
+  "passed_models": 82,
+  "total_cases": 223,
+  "passed_cases": 223,
   "failed": {},
-  "points_checked": 127590,
+  "points_checked": 172569,
   "levels": {
     "L1-external-library": "NumPy/SciPy routine computing the quantity from the inputs",
     "L2-analytic-independent": "closed form, quadrature or theory via a different computational path",
@@ -14,10 +14,10 @@
     "L4-property": "invariant or consistency property only"
   },
   "checks_by_level": {
-    "L1-external-library": 409,
-    "L2-analytic-independent": 412,
-    "L3-reimplementation": 88,
-    "L4-property": 32
+    "L1-external-library": 445,
+    "L2-analytic-independent": 493,
+    "L3-reimplementation": 119,
+    "L4-property": 51
   },
   "models_by_strongest_level": {
     "L1-external-library": [
@@ -34,6 +34,7 @@
       "denoise",
       "dft",
       "envelope",
+      "equalization",
       "eye",
       "filters",
       "fir",
@@ -52,10 +53,13 @@
       "ofdm",
       "pcm",
       "pitch",
+      "pll",
       "pm",
       "polezero",
       "polyphase",
       "psd",
+      "raisedcosine",
+      "rangedoppler",
       "rls",
       "roc",
       "ssb",
@@ -71,7 +75,9 @@
       "adaptive",
       "ask",
       "beamforming",
+      "ber",
       "bpsk",
+      "cfar",
       "complexmix",
       "ctft",
       "dsb",
@@ -3014,6 +3020,1400 @@
         "max_abs_error": 0.0,
         "atol": 1e-08,
         "rtol": 1e-08,
+        "points": 1
+      }
+    ],
+    "ber": [
+      {
+        "what": "theoretical BER = Gaussian integral over Gray decision regions",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 4.0703198367353366e-08,
+        "atol": 1e-06,
+        "rtol": 0,
+        "points": 101
+      },
+      {
+        "what": "every Monte Carlo BER point inside its binomial 4.5\u03c3 band around theory",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed theoretical BER",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.1906718106201595e-10,
+        "atol": 0,
+        "rtol": 2e-06,
+        "points": 1
+      },
+      {
+        "what": "measured point inside binomial band",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed BER = errors / bits",
+        "level": "L4-property",
+        "max_abs_error": 3.95348837209375e-08,
+        "atol": 0,
+        "rtol": 0.0001,
+        "points": 1
+      },
+      {
+        "what": "displayed constellation normalized to Es = 1",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "ber__1": [
+      {
+        "what": "theoretical BER = Gaussian integral over Gray decision regions",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 4.0703198811442576e-08,
+        "atol": 1e-06,
+        "rtol": 0,
+        "points": 101
+      },
+      {
+        "what": "every Monte Carlo BER point inside its binomial 4.5\u03c3 band around theory",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed theoretical BER",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.1906718106201595e-10,
+        "atol": 0,
+        "rtol": 2e-06,
+        "points": 1
+      },
+      {
+        "what": "measured point inside binomial band",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed BER = errors / bits",
+        "level": "L4-property",
+        "max_abs_error": 3.95348837209375e-08,
+        "atol": 0,
+        "rtol": 0.0001,
+        "points": 1
+      },
+      {
+        "what": "displayed constellation normalized to Es = 1",
+        "level": "L4-property",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "ber__2": [
+      {
+        "what": "theoretical BER = Gaussian integral over Gray decision regions",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 4.071481507494923e-08,
+        "atol": 1e-06,
+        "rtol": 0,
+        "points": 121
+      },
+      {
+        "what": "every Monte Carlo BER point inside its binomial 4.5\u03c3 band around theory",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed theoretical BER",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 3.821072891690286e-10,
+        "atol": 0,
+        "rtol": 2e-06,
+        "points": 1
+      },
+      {
+        "what": "measured point inside binomial band",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed BER = errors / bits",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0.0001,
+        "points": 1
+      },
+      {
+        "what": "displayed constellation normalized to Es = 1",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "ber__3": [
+      {
+        "what": "theoretical BER = Gaussian integral over Gray decision regions",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 4.0703198367353366e-08,
+        "atol": 1e-06,
+        "rtol": 0,
+        "points": 41
+      },
+      {
+        "what": "every Monte Carlo BER point inside its binomial 4.5\u03c3 band around theory",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed theoretical BER",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 6.4748574002404524e-09,
+        "atol": 0,
+        "rtol": 2e-06,
+        "points": 1
+      },
+      {
+        "what": "measured point inside binomial band",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed BER = errors / bits",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0.0001,
+        "points": 1
+      },
+      {
+        "what": "displayed constellation normalized to Es = 1",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "raisedcosine": [
+      {
+        "what": "pulse = inverse Fourier transform of its spectrum (quadrature)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 3.3306690738754696e-16,
+        "atol": 1e-08,
+        "rtol": 0,
+        "points": 193
+      },
+      {
+        "what": "displayed ISI of p(kT)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.0353181911930696e-06,
+        "atol": 1e-09,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "numpy FFT of the sampled pulse",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 154
+      },
+      {
+        "what": "spectrum vs analytic P(f) within the truncation bound",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.03042505516120131,
+        "atol": 0.06056840965199696,
+        "rtol": 0,
+        "points": 154
+      },
+      {
+        "what": "numpy convolution p\u2217p",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 193
+      },
+      {
+        "what": "displayed ISI after matched filter",
+        "level": "L1-external-library",
+        "max_abs_error": 5.2914848758115265e-09,
+        "atol": 1e-12,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "out-of-band energy from the numpy FFT",
+        "level": "L1-external-library",
+        "max_abs_error": 2.207867521534807e-06,
+        "atol": 1e-12,
+        "rtol": 0.006,
+        "points": 1
+      }
+    ],
+    "raisedcosine__1": [
+      {
+        "what": "pulse = inverse Fourier transform of its spectrum (quadrature)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 3.885780586188048e-15,
+        "atol": 1e-08,
+        "rtol": 0,
+        "points": 193
+      },
+      {
+        "what": "Nyquist criterion: p(kT) = 0 for k \u2260 0",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed ISI of p(kT)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 7.632230246251565e-17,
+        "atol": 1e-09,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "numpy FFT of the sampled pulse",
+        "level": "L1-external-library",
+        "max_abs_error": 5.551115123125783e-16,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 154
+      },
+      {
+        "what": "spectrum vs analytic P(f) within the truncation bound",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.003965187246955715,
+        "atol": 0.01070021221770091,
+        "rtol": 0,
+        "points": 154
+      },
+      {
+        "what": "numpy convolution p\u2217p",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 193
+      },
+      {
+        "what": "displayed ISI after matched filter",
+        "level": "L1-external-library",
+        "max_abs_error": 1.4055063976281534e-06,
+        "atol": 1e-12,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "out-of-band energy from the numpy FFT",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1289435845621902e-07,
+        "atol": 1e-12,
+        "rtol": 0.006,
+        "points": 1
+      }
+    ],
+    "raisedcosine__2": [
+      {
+        "what": "pulse = inverse Fourier transform of its spectrum (quadrature)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-08,
+        "rtol": 0,
+        "points": 193
+      },
+      {
+        "what": "Nyquist criterion: p(kT) = 0 for k \u2260 0",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed ISI of p(kT)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 3.0653552709880805e-17,
+        "atol": 1e-09,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "numpy FFT of the sampled pulse",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 154
+      },
+      {
+        "what": "numpy convolution p\u2217p",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 193
+      },
+      {
+        "what": "displayed ISI after matched filter",
+        "level": "L1-external-library",
+        "max_abs_error": 5.929459170606055e-07,
+        "atol": 1e-12,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "out-of-band energy from the numpy FFT",
+        "level": "L1-external-library",
+        "max_abs_error": 2.536803165620327e-05,
+        "atol": 1e-12,
+        "rtol": 0.006,
+        "points": 1
+      }
+    ],
+    "raisedcosine__3": [
+      {
+        "what": "pulse = inverse Fourier transform of its spectrum (quadrature)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.5804011705155006e-16,
+        "atol": 1e-08,
+        "rtol": 0,
+        "points": 193
+      },
+      {
+        "what": "displayed ISI of p(kT)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 3.333333333271904e-06,
+        "atol": 1e-09,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "numpy FFT of the sampled pulse",
+        "level": "L1-external-library",
+        "max_abs_error": 3.885780586188048e-16,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 154
+      },
+      {
+        "what": "spectrum vs analytic P(f) within the truncation bound",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.013137360978192418,
+        "atol": 0.02106311792963711,
+        "rtol": 0,
+        "points": 154
+      },
+      {
+        "what": "numpy convolution p\u2217p",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 193
+      },
+      {
+        "what": "displayed ISI after matched filter",
+        "level": "L1-external-library",
+        "max_abs_error": 2.7133071042783133e-08,
+        "atol": 1e-12,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "RRC \u2217 RRC = RC within the truncation bound",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0003757108110228113,
+        "atol": 0.05363524288777891,
+        "rtol": 0,
+        "points": 193
+      },
+      {
+        "what": "out-of-band energy from the numpy FFT",
+        "level": "L1-external-library",
+        "max_abs_error": 2.703724575475741e-07,
+        "atol": 1e-12,
+        "rtol": 0.006,
+        "points": 1
+      }
+    ],
+    "raisedcosine__4": [
+      {
+        "what": "pulse = inverse Fourier transform of its spectrum (quadrature)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 3.378373969464832e-15,
+        "atol": 1e-08,
+        "rtol": 0,
+        "points": 193
+      },
+      {
+        "what": "displayed ISI of p(kT)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 4.981480912869679e-06,
+        "atol": 1e-09,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "numpy FFT of the sampled pulse",
+        "level": "L1-external-library",
+        "max_abs_error": 5.551115123125783e-16,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 154
+      },
+      {
+        "what": "numpy convolution p\u2217p",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 193
+      },
+      {
+        "what": "displayed ISI after matched filter",
+        "level": "L1-external-library",
+        "max_abs_error": 3.897138331473982e-06,
+        "atol": 1e-12,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "out-of-band energy from the numpy FFT",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0003235166139304302,
+        "atol": 1e-12,
+        "rtol": 0.006,
+        "points": 1
+      }
+    ],
+    "equalization": [
+      {
+        "what": "numpy convolution h\u2217w",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 13
+      },
+      {
+        "what": "scipy solve_toeplitz of the normal equations",
+        "level": "L1-external-library",
+        "max_abs_error": 5.551115123125783e-16,
+        "atol": 1e-10,
+        "rtol": 1e-08,
+        "points": 11
+      },
+      {
+        "what": "displayed J(w) recomputed from the taps",
+        "level": "L3-reimplementation",
+        "max_abs_error": 2.1010251916725453e-07,
+        "atol": 0,
+        "rtol": 0.0002,
+        "points": 1
+      },
+      {
+        "what": "measured MSE vs analytic MSE of the frozen filter",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.00154321010251917,
+        "atol": 0.0001,
+        "rtol": 0.12,
+        "points": 1
+      },
+      {
+        "what": "measured MSE without equalizer vs analytic ISI + noise",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0010417231510519986,
+        "atol": 0.0001,
+        "rtol": 0.12,
+        "points": 1
+      },
+      {
+        "what": "Wiener optimality: J(w) \u2265 J(w_MMSE)",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "equalization does not increase the symbol error rate",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "equalization__1": [
+      {
+        "what": "numpy convolution h\u2217w",
+        "level": "L1-external-library",
+        "max_abs_error": 4.163336342344337e-17,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 13
+      },
+      {
+        "what": "scipy solve_toeplitz of the normal equations",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-10,
+        "rtol": 1e-08,
+        "points": 11
+      },
+      {
+        "what": "displayed J(w) recomputed from the taps",
+        "level": "L3-reimplementation",
+        "max_abs_error": 1.6911362660243512e-07,
+        "atol": 0,
+        "rtol": 0.0002,
+        "points": 1
+      },
+      {
+        "what": "measured MSE vs analytic MSE of the frozen filter",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.000734169113626601,
+        "atol": 0.0001,
+        "rtol": 0.12,
+        "points": 1
+      },
+      {
+        "what": "measured MSE without equalizer vs analytic ISI + noise",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0010417231510519986,
+        "atol": 0.0001,
+        "rtol": 0.12,
+        "points": 1
+      },
+      {
+        "what": "Wiener optimality: J(w) \u2265 J(w_MMSE)",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "equalization does not increase the symbol error rate",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "equalization__2": [
+      {
+        "what": "numpy convolution h\u2217w",
+        "level": "L1-external-library",
+        "max_abs_error": 2.7755575615628914e-17,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 13
+      },
+      {
+        "what": "displayed J(w) recomputed from the taps",
+        "level": "L3-reimplementation",
+        "max_abs_error": 1.3319873794215287e-07,
+        "atol": 0,
+        "rtol": 0.0002,
+        "points": 1
+      },
+      {
+        "what": "measured MSE vs analytic MSE of the frozen filter",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.002924133198737945,
+        "atol": 0.0001,
+        "rtol": 0.12,
+        "points": 1
+      },
+      {
+        "what": "measured MSE without equalizer vs analytic ISI + noise",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0010417231510519986,
+        "atol": 0.0001,
+        "rtol": 0.12,
+        "points": 1
+      },
+      {
+        "what": "Wiener optimality: J(w) \u2265 J(w_MMSE)",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "LMS excess MSE within 4\u00d7 the theoretical misadjustment",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "equalization does not increase the symbol error rate",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "equalization__3": [
+      {
+        "what": "numpy convolution h\u2217w",
+        "level": "L1-external-library",
+        "max_abs_error": 2.7755575615628914e-17,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 13
+      },
+      {
+        "what": "scipy solve_toeplitz of the normal equations",
+        "level": "L1-external-library",
+        "max_abs_error": 3.552713678800501e-15,
+        "atol": 1e-10,
+        "rtol": 1e-08,
+        "points": 11
+      },
+      {
+        "what": "displayed J(w) recomputed from the taps",
+        "level": "L3-reimplementation",
+        "max_abs_error": 3.7169099068035116e-07,
+        "atol": 0,
+        "rtol": 0.0002,
+        "points": 1
+      },
+      {
+        "what": "measured MSE vs analytic MSE of the frozen filter",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.00037337169099068215,
+        "atol": 0.0001,
+        "rtol": 0.12,
+        "points": 1
+      },
+      {
+        "what": "measured MSE without equalizer vs analytic ISI + noise",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0005635916208910352,
+        "atol": 0.0001,
+        "rtol": 0.12,
+        "points": 1
+      },
+      {
+        "what": "Wiener optimality: J(w) \u2265 J(w_MMSE)",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "equalization does not increase the symbol error rate",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "equalization__4": [
+      {
+        "what": "numpy convolution h\u2217w",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 5
+      },
+      {
+        "what": "scipy solve_toeplitz of the normal equations",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-10,
+        "rtol": 1e-08,
+        "points": 3
+      },
+      {
+        "what": "displayed J(w) recomputed from the taps",
+        "level": "L3-reimplementation",
+        "max_abs_error": 3.3775817039928546e-07,
+        "atol": 0,
+        "rtol": 0.0002,
+        "points": 1
+      },
+      {
+        "what": "measured MSE vs analytic MSE of the frozen filter",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.00026866224182960086,
+        "atol": 0.0001,
+        "rtol": 0.12,
+        "points": 1
+      },
+      {
+        "what": "measured MSE without equalizer vs analytic ISI + noise",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0003189319246111339,
+        "atol": 0.0001,
+        "rtol": 0.12,
+        "points": 1
+      },
+      {
+        "what": "Wiener optimality: J(w) \u2265 J(w_MMSE)",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "equalization__5": [
+      {
+        "what": "numpy convolution h\u2217w",
+        "level": "L1-external-library",
+        "max_abs_error": 2.7755575615628914e-17,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 23
+      },
+      {
+        "what": "displayed J(w) recomputed from the taps",
+        "level": "L3-reimplementation",
+        "max_abs_error": 4.7144204105009635e-06,
+        "atol": 0,
+        "rtol": 0.0002,
+        "points": 1
+      },
+      {
+        "what": "measured MSE vs analytic MSE of the frozen filter",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.005664714420410499,
+        "atol": 0.0001,
+        "rtol": 0.12,
+        "points": 1
+      },
+      {
+        "what": "measured MSE without equalizer vs analytic ISI + noise",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.004269999999999885,
+        "atol": 0.0001,
+        "rtol": 0.12,
+        "points": 1
+      },
+      {
+        "what": "Wiener optimality: J(w) \u2265 J(w_MMSE)",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "LMS excess MSE within 4\u00d7 the theoretical misadjustment",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "equalization does not increase the symbol error rate",
+        "level": "L4-property",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "pll": [
+      {
+        "what": "loop gains from the design formulas",
+        "level": "L3-reimplementation",
+        "max_abs_error": 5.228595334472175e-13,
+        "atol": 0,
+        "rtol": 1e-08,
+        "points": 2
+      },
+      {
+        "what": "final value theorem: type-2 loop has zero steady-state error",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "equivalent noise bandwidth of the closed loop",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0003603439085539846,
+        "atol": 0,
+        "rtol": 0.04,
+        "points": 1
+      },
+      {
+        "what": "overshoot recomputed from the error trajectory",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0004243221217770099,
+        "atol": 0.001,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "pll__1": [
+      {
+        "what": "loop gains from the design formulas",
+        "level": "L3-reimplementation",
+        "max_abs_error": 5.228595334472175e-13,
+        "atol": 0,
+        "rtol": 1e-08,
+        "points": 2
+      },
+      {
+        "what": "scipy lfilter of the closed-loop error transfer function",
+        "level": "L1-external-library",
+        "max_abs_error": 1.195904486550603e-12,
+        "atol": 1e-09,
+        "rtol": 0,
+        "points": 600
+      },
+      {
+        "what": "final value theorem: type-2 loop has zero steady-state error",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "equivalent noise bandwidth of the closed loop",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0003603439085539846,
+        "atol": 0,
+        "rtol": 0.04,
+        "points": 1
+      },
+      {
+        "what": "overshoot recomputed from the error trajectory",
+        "level": "L3-reimplementation",
+        "max_abs_error": 7.257823920525652e-05,
+        "atol": 0.001,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "pll__2": [
+      {
+        "what": "loop gains from the design formulas",
+        "level": "L3-reimplementation",
+        "max_abs_error": 2.205194360449525e-12,
+        "atol": 0,
+        "rtol": 1e-08,
+        "points": 2
+      },
+      {
+        "what": "scipy lfilter of the closed-loop error transfer function",
+        "level": "L1-external-library",
+        "max_abs_error": 2.8497769956689492e-12,
+        "atol": 1e-09,
+        "rtol": 0,
+        "points": 600
+      },
+      {
+        "what": "final value theorem: type-2 loop has zero steady-state error",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "equivalent noise bandwidth of the closed loop",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.008357927946265137,
+        "atol": 0,
+        "rtol": 0.12000000000000001,
+        "points": 1
+      },
+      {
+        "what": "overshoot recomputed from the error trajectory",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.00028826994677189077,
+        "atol": 0.001,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "pll__3": [
+      {
+        "what": "loop gains from the design formulas",
+        "level": "L3-reimplementation",
+        "max_abs_error": 5.228595334472175e-13,
+        "atol": 0,
+        "rtol": 1e-08,
+        "points": 2
+      },
+      {
+        "what": "small-error sine detector \u2248 linear loop (scipy lfilter)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0014682113820776443,
+        "atol": 0.02,
+        "rtol": 0,
+        "points": 600
+      },
+      {
+        "what": "final value theorem: type-2 loop has zero steady-state error",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "equivalent noise bandwidth of the closed loop",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0003603439085539846,
+        "atol": 0,
+        "rtol": 0.04,
+        "points": 1
+      },
+      {
+        "what": "overshoot recomputed from the error trajectory",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0002563695483281947,
+        "atol": 0.001,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "pll__4": [
+      {
+        "what": "loop gains from the design formulas",
+        "level": "L3-reimplementation",
+        "max_abs_error": 4.202367620553815e-13,
+        "atol": 0,
+        "rtol": 1e-08,
+        "points": 2
+      },
+      {
+        "what": "equivalent noise bandwidth of the closed loop",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 5.537960513014514e-06,
+        "atol": 0,
+        "rtol": 0.025,
+        "points": 1
+      },
+      {
+        "what": "overshoot recomputed from the error trajectory",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0.001,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "rangedoppler": [
+      {
+        "what": "numpy 2-D FFT range-Doppler map (scipy Hann windows)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.3500311979441904e-13,
+        "atol": 0.0001,
+        "rtol": 0,
+        "points": 8192
+      },
+      {
+        "what": "range estimate within half a range bin of the truth",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "velocity estimate within half a Doppler bin of the truth",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "rangedoppler__1": [
+      {
+        "what": "numpy 2-D FFT range-Doppler map (scipy Hann windows)",
+        "level": "L1-external-library",
+        "max_abs_error": 1.2789769243681803e-13,
+        "atol": 0.0001,
+        "rtol": 0,
+        "points": 4096
+      },
+      {
+        "what": "range estimate within half a range bin of the truth",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "velocity estimate within half a Doppler bin of the truth",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "rangedoppler__2": [
+      {
+        "what": "numpy 2-D FFT range-Doppler map (scipy Hann windows)",
+        "level": "L1-external-library",
+        "max_abs_error": 2.1316282072803006e-13,
+        "atol": 0.0001,
+        "rtol": 0,
+        "points": 16384
+      },
+      {
+        "what": "range estimate within half a range bin of the truth",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "velocity estimate within half a Doppler bin of the truth",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "rangedoppler__3": [
+      {
+        "what": "numpy 2-D FFT range-Doppler map (scipy Hann windows)",
+        "level": "L1-external-library",
+        "max_abs_error": 3.907985046680551e-13,
+        "atol": 0.0001,
+        "rtol": 0,
+        "points": 8192
+      },
+      {
+        "what": "range estimate within half a range bin of the truth",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "velocity estimate within half a Doppler bin of the truth",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "cfar": [
+      {
+        "what": "Pfa of \u03b1: E[exp(\u2212\u03b1Y/N)], Y ~ Gamma(N), by quadrature",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.66655458564663e-14,
+        "atol": 0,
+        "rtol": 1e-06,
+        "points": 1
+      },
+      {
+        "what": "cells with a complete training window",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 236
+      },
+      {
+        "what": "CA-CFAR threshold recomputed with numpy",
+        "level": "L3-reimplementation",
+        "max_abs_error": 2.1719870346714742e-10,
+        "atol": 1e-07,
+        "rtol": 0,
+        "points": 236
+      },
+      {
+        "what": "detections = cells above threshold",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 2
+      },
+      {
+        "what": "Monte Carlo false-alarm count inside binomial band",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo Pd inside binomial band around the quadrature Pd",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "cfar__1": [
+      {
+        "what": "Pfa of \u03b1: E[exp(\u2212\u03b1Y/N)], Y ~ Gamma(N), by quadrature",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.66655458564663e-14,
+        "atol": 0,
+        "rtol": 1e-06,
+        "points": 1
+      },
+      {
+        "what": "cells with a complete training window",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 236
+      },
+      {
+        "what": "CA-CFAR threshold recomputed with numpy",
+        "level": "L3-reimplementation",
+        "max_abs_error": 2.1719870346714742e-10,
+        "atol": 1e-07,
+        "rtol": 0,
+        "points": 236
+      },
+      {
+        "what": "detections = cells above threshold",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo false-alarm count inside binomial band",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed Swerling-1 Pd vs quadrature",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 4.088325827833472e-05,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo Pd inside binomial band around the quadrature Pd",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "cfar__2": [
+      {
+        "what": "Pfa of \u03b1: E[exp(\u2212\u03b1Y/N)], Y ~ Gamma(N), by quadrature",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.0324293503449766e-12,
+        "atol": 0,
+        "rtol": 1e-06,
+        "points": 1
+      },
+      {
+        "what": "cells with a complete training window",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 252
+      },
+      {
+        "what": "CA-CFAR threshold recomputed with numpy",
+        "level": "L3-reimplementation",
+        "max_abs_error": 1.6395151902770522e-10,
+        "atol": 1e-07,
+        "rtol": 0,
+        "points": 252
+      },
+      {
+        "what": "detections = cells above threshold",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 4
+      },
+      {
+        "what": "Monte Carlo false-alarm count inside binomial band",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "displayed Swerling-1 Pd vs quadrature",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 5.337907252100926e-06,
+        "atol": 6e-05,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo Pd inside binomial band around the quadrature Pd",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "cfar__3": [
+      {
+        "what": "Pfa of \u03b1: E[exp(\u2212\u03b1Y/N)], Y ~ Gamma(N), by quadrature",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.3646197389607044e-15,
+        "atol": 0,
+        "rtol": 1e-06,
+        "points": 1
+      },
+      {
+        "what": "cells with a complete training window",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 216
+      },
+      {
+        "what": "CA-CFAR threshold recomputed with numpy",
+        "level": "L3-reimplementation",
+        "max_abs_error": 9.812719525825742e-10,
+        "atol": 1e-07,
+        "rtol": 0,
+        "points": 216
+      },
+      {
+        "what": "detections = cells above threshold",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 3
+      },
+      {
+        "what": "Monte Carlo false-alarm count inside binomial band",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo Pd inside binomial band around the quadrature Pd",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "cfar__4": [
+      {
+        "what": "Pfa of \u03b1: E[exp(\u2212\u03b1Y/N)], Y ~ Gamma(N), by quadrature",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 3.126080123927455e-14,
+        "atol": 0,
+        "rtol": 1e-06,
+        "points": 1
+      },
+      {
+        "what": "cells with a complete training window",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 236
+      },
+      {
+        "what": "CA-CFAR threshold recomputed with numpy",
+        "level": "L3-reimplementation",
+        "max_abs_error": 2.4201085579989012e-11,
+        "atol": 1e-07,
+        "rtol": 0,
+        "points": 236
+      },
+      {
+        "what": "detections = cells above threshold",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo false-alarm count inside binomial band",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "Monte Carlo Pd inside binomial band around the quadrature Pd",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
         "points": 1
       }
     ],

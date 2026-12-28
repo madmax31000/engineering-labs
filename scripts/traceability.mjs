@@ -11,7 +11,8 @@ import { bibliography } from '../public/signal/bibliography.js';
 const evidence = JSON.parse(readFileSync('public/signal/validation.json', 'utf8'));
 const tests = readdirSync('tests').map(f => [f, readFileSync('tests/' + f, 'utf8')]);
 const modules = makeModules(a => a).sort(
-  (a, b) => chapters.findIndex(c => c.id === a.chapter) - chapters.findIndex(c => c.id === b.chapter)
+  (a, b) =>
+    chapters.findIndex(c => c.id === a.chapter) - chapters.findIndex(c => c.id === b.chapter)
 );
 const short = l => l.split('-')[0];
 const cell = s => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
@@ -43,11 +44,24 @@ modules.forEach((m, i) => {
       `- Chapter: ${chapters.find(c => c.id === m.chapter)?.name[1]}; level: ${LEVELS[LEVEL_OF[m.id] ?? 2][1]}\n` +
       `- Equations (source notation): \`${cell(plainEquations(m))}\`\n` +
       `- Hypotheses and limits: ${cell(m.theory[1])}\n` +
-      `- References: ${refsFor(m).map(k => bibliography[k]).join(' ; ') || '—'}\n` +
-      `- Options validated: ${m.fields.filter(f => f.options).map(f => `${f.key} ∈ {${f.options.map(o => (Array.isArray(o) ? o[0] : o)).join(', ')}}`).join('; ') || 'continuous parameters only'}\n` +
+      `- References: ${
+        refsFor(m)
+          .map(k => bibliography[k])
+          .join(' ; ') || '—'
+      }\n` +
+      `- Options validated: ${
+        m.fields
+          .filter(f => f.options)
+          .map(f => `${f.key} ∈ {${f.options.map(o => (Array.isArray(o) ? o[0] : o)).join(', ')}}`)
+          .join('; ') || 'continuous parameters only'
+      }\n` +
       `- Checks:\n${checks.map(c => `  - ${short(c.level)} · ${cell(c.what)} · max error ${c.max_abs_error.toExponential(2)} (atol ${c.atol}, rtol ${c.rtol}, ${c.points} points)`).join('\n') || '  - none'}\n`
   );
 });
-md += `\n## Totals\n\n${evidence.passed_models}/${evidence.total_models} models, ${evidence.passed_cases}/${evidence.total_cases} cases, ${evidence.points_checked.toLocaleString('en-US')} numerical observations. Strongest evidence per model: ${Object.entries(evidence.models_by_strongest_level).map(([l, ms]) => `${short(l)} ${ms.length}`).join(', ')}.\n\n## Per-experiment detail\n\n${detail.join('\n')}`;
+md += `\n## Totals\n\n${evidence.passed_models}/${evidence.total_models} models, ${evidence.passed_cases}/${evidence.total_cases} cases, ${evidence.points_checked.toLocaleString('en-US')} numerical observations. Strongest evidence per model: ${Object.entries(
+  evidence.models_by_strongest_level
+)
+  .map(([l, ms]) => `${short(l)} ${ms.length}`)
+  .join(', ')}.\n\n## Per-experiment detail\n\n${detail.join('\n')}`;
 writeFileSync('docs/TRACEABILITY.md', md);
 console.log(`docs/TRACEABILITY.md: ${modules.length} experiments`);
