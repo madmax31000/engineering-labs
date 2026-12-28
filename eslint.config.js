@@ -58,7 +58,9 @@ const browser = Object.fromEntries(
     'alert'
   ].map(k => [k, 'readonly'])
 );
-const node = Object.fromEntries(['process', 'console', 'Buffer'].map(k => [k, 'readonly']));
+const node = Object.fromEntries(
+  ['process', 'console', 'Buffer', 'WebSocket'].map(k => [k, 'readonly'])
+);
 export default [
   { ignores: ['dist/**', 'node_modules/**', '.claude/**'] },
   { rules: recommended },
@@ -71,7 +73,7 @@ export default [
     }
   },
   {
-    files: ['tests/**/*.js', 'scripts/**/*.mjs', 'eslint.config.js'],
+    files: ['tests/**/*.js', 'scripts/**/*.mjs', 'e2e/**/*.mjs', 'eslint.config.js'],
     languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: { ...browser, ...node } },
     rules: { 'no-unused-vars': ['error', { args: 'none', caughtErrors: 'none' }] }
   }

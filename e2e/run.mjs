@@ -24,7 +24,7 @@ const clean = name => {
 const tmp = mkdtempSync(join(tmpdir(), 'signal-lab-e2e-'));
 
 // 1. Every experiment page loads, renders metrics and charts, without errors.
-for (const m of makeModules((a, c) => a)) {
+for (const m of makeModules(a => a)) {
   await b.open(`${BASE}/signal/${m.id}`, 100);
   await b.until(
     "!document.querySelector('.prerender') && document.querySelectorAll('#charts canvas').length"
