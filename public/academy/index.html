@@ -62,17 +62,37 @@
       </h1>
       <p
         class="ac-lead"
-        data-fr="Résolvez huit problèmes courts, vérifiez votre raisonnement dans les simulations et mesurez votre progression."
-        data-en="Solve eight short problems, verify your reasoning in simulations and track your progress."
+        data-fr="Questions rapides puis travaux pratiques réalistes, du niveau découverte au niveau avancé. Chaque réponse se vérifie dans les simulations."
+        data-en="Quick questions, then realistic practical labs from discovery to advanced level. Every answer can be checked in the simulations."
       >
-        Résolvez huit problèmes courts, vérifiez votre raisonnement dans les simulations et mesurez
-        votre progression.
+        Questions rapides puis travaux pratiques réalistes, du niveau découverte au niveau avancé.
+        Chaque réponse se vérifie dans les simulations.
       </p>
+      <h2 class="ac-section" data-fr="Questions rapides" data-en="Quick questions">
+        Questions rapides
+      </h2>
       <div class="ac-progress">
         <strong id="score"></strong><progress id="progress" max="8" value="0"></progress
         ><button id="reset" data-fr="Recommencer" data-en="Start over">Recommencer</button>
       </div>
       <div id="lessons"></div>
+      <section class="ac-labs" aria-labelledby="labs-title">
+        <h2 id="labs-title" class="ac-section" data-fr="Travaux pratiques" data-en="Practical labs">
+          Travaux pratiques
+        </h2>
+        <p
+          class="ac-lead"
+          data-fr="Chaque travail pratique part d’un problème d’ingénierie chiffré, indique l’expérience et les réglages à utiliser, puis propose une correction détaillée. Les valeurs des corrections sont recalculées par les tests automatiques et comparées aux simulations."
+          data-en="Each lab starts from a quantified engineering problem, states the experiment and settings to use, then gives a detailed correction. Correction values are recomputed by the automated tests and compared with the simulations."
+        >
+          Chaque travail pratique part d’un problème d’ingénierie chiffré, indique l’expérience et
+          les réglages à utiliser, puis propose une correction détaillée. Les valeurs des
+          corrections sont recalculées par les tests automatiques et comparées aux simulations.
+        </p>
+        <p class="ac-progress-labs"><strong id="labs-score"></strong></p>
+        <nav id="level-nav" class="ac-level-nav" aria-label="Niveaux"></nav>
+        <div id="labs"></div>
+      </section>
     </main>
     <footer class="sl-footer">
       <span>Signal Lab · Mehdi Abdelhak</span
