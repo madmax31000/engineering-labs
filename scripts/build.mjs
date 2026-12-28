@@ -7,6 +7,7 @@ import { chapters } from '../public/signal/curriculum.js';
 import { mathSource } from '../public/signal/math-source.js';
 import { bibliography } from '../public/signal/bibliography.js';
 import { equations } from '../public/signal/equations.js';
+import { LEVELS, LEVEL_OF, refsFor } from '../public/signal/metadata.js';
 
 export const SITE = 'https://engineering-labs-bay.vercel.app';
 const esc = s =>
@@ -33,10 +34,10 @@ export function experimentPage(template, m, modules) {
     '<link rel="canonical"',
     `<link rel="alternate" hreflang="fr" href="${url}" />\n    <link rel="alternate" hreflang="en" href="${url}?lang=en" />\n    <link rel="alternate" hreflang="x-default" href="${url}" />\n    <link rel="canonical"`
   );
-  const refs = (m.refs || []).filter(k => bibliography[k]);
+  const refs = refsFor(m).filter(k => bibliography[k]);
   const body =
     `<article class="prerender"><p>${esc(chapter?.name[0] ?? '')} · ${index + 1} / ${modules.length}</p>` +
-    `<h1>${esc(m.name[0])}</h1><p>${esc(m.desc[0])}</p>` +
+    `<h1>${esc(m.name[0])}</h1><p>${esc(m.desc[0])}</p><p>Niveau : ${esc((LEVELS[LEVEL_OF[m.id]] || LEVELS[2])[0])}</p>` +
     `<h2>Équations</h2>${m.math ? m.math.map(f => mathSource(f, 'fr')).join('') : equations(m.id)}` +
     `<h2>Hypothèses et limites</h2><p>${esc(m.theory[0])}</p>` +
     (refs.length

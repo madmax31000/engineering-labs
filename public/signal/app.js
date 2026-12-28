@@ -1,5 +1,7 @@
 import { chartSummary, chartTable } from '../core/chart-data.js';
 import { VERSION } from '../core/version.js';
+import { LEVELS, LEVEL_OF, PREREQUISITES, refsFor } from './metadata.js';
+import { bibliography } from './bibliography.js';
 import { plot } from '../core/plot.js';
 import { signalScene } from '../core/scene.js';
 import { makeModules } from './experiments.js';
@@ -304,6 +306,37 @@ function setMeta(title, description, id) {
   const canonical = document.querySelector('link[rel="canonical"]');
   if (canonical && id) canonical.href = canonical.href.replace(/\/signal\/.*$/, '/signal/' + id);
 }
+/** Level and prerequisite links shown under the experiment description. */
+function pathway(m) {
+  const pre = (PREREQUISITES[m.id] || []).map(id => modules.find(x => x.id === id)).filter(Boolean);
+  return (
+    '<p class="pathway"><span>' +
+    tr('Niveau', 'Level') +
+    ' : ' +
+    (LEVELS[LEVEL_OF[m.id]] || LEVELS[2])[lang === 'fr' ? 0 : 1] +
+    '</span>' +
+    (pre.length
+      ? '<span>' +
+        tr('Prérequis', 'Prerequisites') +
+        ' : ' +
+        pre
+          .map(x => '<a href="' + x.id + '" data-id="' + x.id + '">' + label(x) + '</a>')
+          .join(', ') +
+        '</span>'
+      : '') +
+    '</p>'
+  );
+}
+function references(m) {
+  const refs = refsFor(m).filter(k => bibliography[k]);
+  return refs.length
+    ? '<h3>' +
+        tr('Références', 'References') +
+        '</h3><ul class="references">' +
+        refs.map(k => '<li>' + bibliography[k] + '</li>').join('') +
+        '</ul>'
+    : '';
+}
 function render() {
   stopMotion();
   document.documentElement.lang = lang;
@@ -351,7 +384,9 @@ function render() {
     active.name[lang === 'fr' ? 0 : 1] +
     '</h1><p class="intro">' +
     active.desc[lang === 'fr' ? 0 : 1] +
-    '</p></div><div class="lab-progress">' +
+    '</p>' +
+    pathway(active) +
+    '</div><div class="lab-progress">' +
     String(modules.indexOf(active) + 1).padStart(2, '0') +
     ' <span>/ ' +
     modules.length +
@@ -444,11 +479,14 @@ function render() {
     tr('Interprétation et limites', 'Interpretation and limitations') +
     '</h2><p class="note">' +
     active.theory[lang === 'fr' ? 0 : 1] +
-    '</p></div></article></div><footer class="footer">Signal Lab · ' +
+    '</p>' +
+    references(active) +
+    '</div></article></div><footer class="footer">Signal Lab · ' +
     tr('Simulation locale, sans collecte de données', 'Local simulation, no data collection') +
     ' · v' +
     VERSION +
     '</footer>';
+  for (const a of $('app').querySelectorAll('.pathway a')) linkTo(a);
   for (const f of active.fields) {
     $('p-' + f.key).addEventListener('input', e => {
       state[f.key] = f.options ? e.target.value : +e.target.value;
