@@ -38,7 +38,9 @@ function canonicalize() {
 canonicalize();
 const initial = () =>
   modules.find(m => m.id === routeId()) || modules.find(m => m.id === 'fourier');
+let navOpen = false;
 function go(id) {
+  navOpen = false;
   history.pushState(null, '', new URL(id + location.search, location.href));
   route();
 }
@@ -343,8 +345,18 @@ function render() {
   document.documentElement.lang = lang;
   $('fr').classList.toggle('active', lang === 'fr');
   $('en').classList.toggle('active', lang === 'en');
+  // On narrow screens the navigation is folded behind a toggle (hidden by CSS on desktop),
+  // so the experiment is visible first.
   $('nav').innerHTML =
-    '<a class="back" href="../">← ' +
+    '<button id="nav-toggle" class="nav-toggle" type="button" aria-controls="nav-panel" aria-expanded="' +
+    navOpen +
+    '"><span>' +
+    tr('Expériences et menus', 'Experiments and menus') +
+    '</span><span aria-hidden="true">' +
+    (navOpen ? '−' : '+') +
+    '</span></button><div id="nav-panel" class="nav-panel' +
+    (navOpen ? ' open' : '') +
+    '"><a class="back" href="../">← ' +
     tr('Accueil Signal Lab', 'Signal Lab home') +
     '</a><a class="catalog-button" href="#programme">' +
     tr('Programme complet', 'Full curriculum') +
@@ -362,7 +374,13 @@ function render() {
     tr('expériences disponibles', 'experiments available') +
     ' · v' +
     VERSION +
-    '</small></div>';
+    '</small></div></div>';
+  $('nav-toggle').onclick = () => {
+    navOpen = !navOpen;
+    $('nav-toggle').setAttribute('aria-expanded', String(navOpen));
+    $('nav-toggle').lastElementChild.textContent = navOpen ? '−' : '+';
+    $('nav-panel').classList.toggle('open', navOpen);
+  };
   navList();
   $('find').oninput = e => navList(e.target.value);
   if (hasCatalog()) {

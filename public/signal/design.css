@@ -821,3 +821,26 @@ body::before {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Mobile navigation: folded behind a toggle so the experiment comes first. */
+.signal-page .nav-toggle {
+  display: none;
+}
+@media (max-width: 850px) {
+  .signal-page .nav-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 12px 4px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: #965018;
+    font: 600 14px inherit;
+    cursor: pointer;
+  }
+  .signal-page .nav-panel:not(.open) {
+    display: none;
+  }
+}
