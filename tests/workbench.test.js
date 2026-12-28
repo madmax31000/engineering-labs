@@ -12,8 +12,7 @@ import {
   spectrumAt,
   waveEnvelope,
   demo,
-  channelData,
-  MAX_SAMPLES
+  channelData
 } from '../public/workbench/engine.js';
 const close = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, `${a} vs ${b}`);
 const arr = (n, fn) => Float64Array.from({ length: n }, (_, i) => fn(i));
@@ -30,10 +29,6 @@ const ref = arr(
 );
 for (const delimiter of [',', ';', '\t'])
   test('CSV time/value ' + JSON.stringify(delimiter), () => {
-    const text = [
-      'time' + delimiter + 'value',
-      ...Array.from(ref.slice(0, 20)).map((v, i) => v)
-    ].join('\n');
     const actual = [
       'time' + delimiter + 'value',
       ...Array.from(ref.slice(0, 20), (v, i) => [i / 1000, v].join(delimiter))

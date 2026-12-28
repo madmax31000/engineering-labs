@@ -115,7 +115,7 @@ export function readCsv(text, manualFs) {
   let hasHeader = false;
   // Accept a single header row only when all fields are explicit identifiers.
   // Letters may be accented (temps, durée) and units may use µ, °, %.
-  if (header.every(s => /^[\s"]*[\p{L}_][\p{L}\p{N}_ ()/\[\] .°%µ-]*[\s"]*$/u.test(s)))
+  if (header.every(s => /^[\s"]*[\p{L}_][\p{L}\p{N}_ ()/[\] .°%µ-]*[\s"]*$/u.test(s)))
     hasHeader = true;
   const cols = header.length;
   const n = lines.length - Number(hasHeader);

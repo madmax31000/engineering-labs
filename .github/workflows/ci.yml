@@ -13,6 +13,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run format:check
+      - run: npm run lint
   science:
     # Recompute every model and compare it with NumPy/SciPy and analytical references.
     # --check: fail on any mismatch or untested option, without rewriting the published evidence.
@@ -25,7 +26,8 @@ jobs:
       - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - run: ruff check --select F,E9 scripts
       - run: python scripts/validate-science.py --check
       - run: python scripts/validate-workbench.py --check
       - run: python scripts/validate-advanced.py --check

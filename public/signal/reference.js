@@ -18,23 +18,18 @@ const r = (key, fr, en, min, max, step, value, unit = '') => ({
 const ch = (key, fr, en, options, value) => ({ key, fr, en, options, value });
 const real = (s, fs = 512, duration = 1) => d.samples(s, fs, Math.round(fs * duration));
 const P = m.power;
-const clamp = (v, l, h) => Math.max(l, Math.min(h, v));
 const sin = d.sine,
   cos = (f, t) => Math.cos(d.TAU * f * t);
-const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 const complex = (r, i = 0) => ({ r, i }),
-  mul = (a, b) => complex(a.r * b.r - a.i * b.i, a.r * b.i + a.i * b.r),
   div = (a, b) => {
     const z = b.r * b.r + b.i * b.i;
     return complex((a.r * b.r + a.i * b.i) / z, (a.i * b.r - a.r * b.i) / z);
   };
-const expj = a => complex(Math.cos(a), Math.sin(a));
 const cabs = z => Math.hypot(z.r, z.i);
 export const chart = (title, legend, series, opts = {}) => ({ title, legend, series, opts });
 function result(metrics, ...plots) {
   return { metrics, plots };
 }
-const lowSignal = fs => real(t => sin(6, t) + 0.45 * sin(65, t), fs);
 const genBits = n => Array.from({ length: n }, (_, i) => [1, 0, 1, 1, 0, 0, 1, 0][i % 8]);
 const stem = (x, color = C) => line(xy(x), color, 'stems');
 export function referenceModules(tr) {

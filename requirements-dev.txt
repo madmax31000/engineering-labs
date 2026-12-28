@@ -1,0 +1,2 @@
+# Development tools for CI (static analysis of the Python validators).
+ruff==0.8.4

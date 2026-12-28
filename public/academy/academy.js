@@ -113,7 +113,9 @@ let lang = localStorage.getItem('signal-language') === 'en' ? 'en' : 'fr';
 let answers = {};
 try {
   answers = JSON.parse(localStorage.getItem('signal-academy-v1') || '{}') || {};
-} catch {}
+} catch {
+  answers = {}; // unreadable saved progress: start fresh
+}
 const tr = (a, b) => (lang === 'en' ? b : a),
   $ = id => document.getElementById(id);
 function render() {

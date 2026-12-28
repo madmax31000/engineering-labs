@@ -535,7 +535,7 @@ export function extraModules(tr) {
         'Cosine carrier demonstration with unit symbols, no cyclic prefix or complex QAM modulation. Spacing and duration guarantee orthogonality over the observation interval.'
       ],
       s => {
-        const { time, carrier, sum } = m.ofdmSymbol(s.n, s.df),
+        const { carrier, sum } = m.ofdmSymbol(s.n, s.df),
           fs = 256 * s.df;
         return {
           metrics: [

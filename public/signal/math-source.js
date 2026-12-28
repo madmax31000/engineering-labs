@@ -80,7 +80,7 @@ function parse(src, lang) {
       return node('mn', s);
     }
     pos++;
-    if (/[=+−\-×⋅/<>≤≥≈⊕∞()\[\]|,:⇒∓±→≠]/.test(c)) return node('mo', escape(c));
+    if (/[=+−\-×⋅/<>≤≥≈⊕∞()[\]|,:⇒∓±→≠]/.test(c)) return node('mo', escape(c));
     if (/\s/.test(c)) return '<mspace width="0.14em"/>';
     return node('mi', escape(c));
   }
