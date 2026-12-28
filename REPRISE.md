@@ -18,8 +18,25 @@ python3 scripts/validate-advanced.py --check
 node scripts/serve.mjs                     # http://127.0.0.1:4173 avec les en-têtes de prod
 ```
 
-## État
-Voir la section « Journal » ci-dessous (le plus récent en haut).
+## État (mis à jour au commit courant, voir `git log -1`)
+- 82 expériences (70 d'origine + 12 nouvelles : rls, bilinear, polyphase, lpc, goertzel, roc, ber, raisedcosine, equalization, pll, rangedoppler, cfar).
+- Validation science : 82/82 modèles, 223/223 cas, 172 569 observations ; niveau le plus fort L1 49, L2 22, L3 9, L4 2. Atelier 34 scénarios, avancée 19. Total 276 scénarios.
+- Tests JS : 332/332 ; ESLint et ruff propres ; Prettier propre ; e2e Chromium : tout passe (82 pages + routage + atelier).
+- axe-core WCAG 2.2 A/AA : 0 violation sur 87 pages. Firefox 153 ESR (BiDi) : 83 pages sans erreur JS.
+- Lighthouse mobile (labo, build local) : accueil perf 99-100, LCP 1,5 s, TBT 60-90 ms, CLS 0.
+- URL indexables /signal/<id>, sitemap, 404, ?lang=en. Atelier : restauration de session JSON. Parcours : 16 TP vérifiés.
+- Docs : README, ARCHITECTURE, USER_GUIDE, DEVELOPMENT, VALIDATION, LIMITATIONS, EXPERT-REVIEW, REFERENCES, TRACEABILITY, CHANGELOG, CONTRIBUTING, SECURITY.
+
+## Anomalies ouvertes
+- Push impossible depuis la session (pas d'identifiants GitHub) : la CI GitHub n'a pas encore tourné.
+- Safari non testable sur cette machine (Linux) ; pas de lecteur d'écran réel testé.
+- 9 modèles L3 et 2 L4 sans référence externe.
+- Licence : décision du propriétaire.
+
+## Prochaine action prioritaire
+1. Le propriétaire pousse la branche : `git push -u origin signal-lab-v2`, puis vérifier GitHub Actions (jobs tests, science, e2e).
+2. Contre-audit externe, puis tag v1.0.0 et déploiement (hors session).
 
 ## Journal
+- rc.1 — 12 expériences, URL indexables, lint, e2e, a11y, perf, docs, TP, mobile (voir CHANGELOG.md).
 - rc.1 en cours — numérotation 1.0.0-rc.1 ; lots A et B terminés (voir `git log main..signal-lab-v2`).
