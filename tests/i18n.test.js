@@ -72,7 +72,7 @@ test('English formulas contain no French keywords; French ones keep them', () =>
       const e = mathSource(f, 'en').replace(/<[^>]+>/g, ' ');
       assert.ok(!/\b(si|sinon|cas complexe)\b/.test(e), m.id + ': ' + f);
     }
-  assert.match(mathSource('x=1 si u<0.5', 'fr'), /> si </);
+  assert.match(mathSource('x=1 si u<0.5', 'fr'), /<mtext>si<\/mtext>/);
 });
 test('French descriptions use the formal imperative (vous)', () => {
   const tu =

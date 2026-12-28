@@ -38,6 +38,10 @@ export function mathSource(src, lang = 'fr') {
 function parse(src, lang) {
   const en = lang === 'en';
   let pos = 0;
+  // Words in formulas: MathML renderers trim spaces inside <mtext>, so the
+  // spacing around "si", "if", "otherwise"… is given by explicit <mspace>.
+  const word = w =>
+    '<mspace width="0.4em"/>' + node('mtext', escape(w.trim())) + '<mspace width="0.4em"/>';
   function group() {
     if (src[pos] === '{') {
       pos++;
@@ -54,7 +58,7 @@ function parse(src, lang) {
       const end = closing(src, pos + 4, '{', '}'),
         [fr, english = fr] = src.slice(pos + 5, end).split('|');
       pos = end + 1;
-      return node('mtext', escape(' ' + (en ? english : fr) + ' '));
+      return word(en ? english : fr);
     }
     if (src.startsWith('abs(', pos)) {
       const end = closing(src, pos + 3, '(', ')'),
@@ -68,10 +72,14 @@ function parse(src, lang) {
         if (name === 'frac') return node('mfrac', group(), group());
         if (name === 'sqrt') return node('msqrt', group());
         if (name === 'sum') return node('munderover', node('mo', '∑'), group(), group());
-        if (name === 'si' || name === 'sinon')
-          return node('mtext', escape(' ' + WORDS[name][en ? 1 : 0] + ' '));
+        if (name === 'si' || name === 'sinon') return word(WORDS[name][en ? 1 : 0]);
         return node('mi', escape(name));
       }
+    }
+    // \{ and \} are literal braces (e.g. the Hilbert operator H\{x\}).
+    if (c === '\\' && (src[pos + 1] === '{' || src[pos + 1] === '}')) {
+      pos += 2;
+      return node('mo', src[pos - 1]);
     }
     if (c === '{') return group();
     if (/[0-9]/.test(c)) {

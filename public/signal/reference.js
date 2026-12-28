@@ -1112,7 +1112,7 @@ export function referenceModules(tr) {
         'cos'
       )
     ],
-    ['z[n]=x[n]+j H{x}[n]', 'Z[k]=2X[k] si 0<k<N/2', 'Z[k]=0 si k>N/2'],
+    ['z[n]=x[n]+j ℋ\\{x\\}[n]', 'Z[k]=2X[k] si 0<k<N/2', 'Z[k]=0 si k>N/2'],
     [
       'H{x} est calculé par FFT : les fréquences positives sont doublées, les négatives annulées (même définition que scipy.signal.hilbert). Le bloc de 512 échantillons est traité comme une période ; un nombre entier de cycles évite les effets de bord. Le déphasage est mesuré sur le bin de la porteuse.',
       'H{x} is computed by FFT: positive frequencies are doubled and negative ones zeroed (same definition as scipy.signal.hilbert). The 512-sample block is treated as one period; an integer number of cycles avoids edge effects. Phase shift is measured on the carrier bin.'
@@ -1222,7 +1222,7 @@ export function referenceModules(tr) {
         'usb'
       )
     ],
-    ['x(t)=m(t) cos(ω_c t) ∓ H{m}(t) sin(ω_c t)', 'm(t)=a cos(ω_m t)'],
+    ['x(t)=m(t) cos(ω_c t) ∓ ℋ\\{m\\}(t) sin(ω_c t)', 'm(t)=a cos(ω_m t)'],
     [
       'Méthode de déphasage : H{m} est calculé par FFT, puis combiné en quadrature avec la porteuse 80 Hz (signe − : bande supérieure, + : bande inférieure). La réjection de la bande opposée est mesurée sur le spectre ; elle n’est limitée ici que par l’arrondi numérique, car le Hilbert est idéal. Un Hilbert FIR réel la limiterait.',
       'Phasing method: H{m} is computed by FFT and combined in quadrature with the 80 Hz carrier (− sign: upper sideband, +: lower). Opposite-sideband rejection is measured on the spectrum; here only floating-point rounding limits it, because the Hilbert transform is ideal. A practical FIR Hilbert would limit it.'
@@ -1280,7 +1280,7 @@ export function referenceModules(tr) {
     [
       'x(t)=[1+μ cos(ω_m t)] cos(ω_c t)',
       'v[n]=max(x[n], v[n−1] e^{−T_s/τ})',
-      'E[n]=abs(x[n]+j H{x}[n])'
+      'E[n]=abs(x[n]+j ℋ\\{x\\}[n])'
     ],
     [
       'Détecteur crête idéal : la diode charge instantanément, puis le condensateur se décharge avec τ = RC. τ trop petit : ondulation à la porteuse ; τ trop grand : écrêtage diagonal. L’enveloppe de Hilbert donne |1+μ cos|, si bien que la surmodulation (μ > 1) déforme le message quel que soit le détecteur. Porteuse 80 Hz, fₛ = 1024 Hz.',
