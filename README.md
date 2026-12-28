@@ -3,7 +3,7 @@ A standalone bilingual interactive mathematics and signal processing laboratory.
 
 ## Reproduce the results
 ```bash
-npm test                       # 172 JS regression and parameter tests
+npm test                       # 232 JS regression and parameter tests
 npm run build
 npm run dev                    # http://127.0.0.1:4173/
 python3 -m pip install numpy scipy
@@ -28,3 +28,16 @@ Open `/workbench/` to load a WAV or CSV measurement and apply a reorderable, byp
 WAV: PCM 8/16/24/32-bit or IEEE float32, mono/stereo; selected channel or average. CSV: value-only (enter sample rate before import), uniform time_s/value (comma, semicolon, tab; period decimal), or an exported time_s/input/output file. Time interval tolerance is 0.1%; irregular inputs are rejected rather than silently resampled. Maximum 524,288 samples/channel, 32 MiB/file. WAV export requires an integer sample rate. The demo is synthetic, not a sensor recording.
 
 `npm run validate:workbench`: 33 reference scenarios and 256,644 numerical observations compared against SciPy/NumPy. See [workbench evidence](public/workbench/validation.json) and [validation scope](docs/VALIDATION.md). These do not replace physical calibration or independent scientific review.
+
+## Advanced workbench and learning (v1.3)
+- Select any DSP graph node to analyze/export that prefix of the chain; drag to reorder or use accessible arrow buttons.
+- Four synthetic generators (sine, two-tone, linear chirp, impulse) with deterministic uniform noise.
+- One-sided power-density spectrogram and block-averaged Welch-type PSD; periodic Hann, no detrending, explicit hop, up to 160 blocks. For long records the blocks may be spaced with gaps; the visualization is a sampled representation, not a complete time-frequency record. PSD units are input-unit²/Hz.
+- Crest factor, absolute-threshold fraction, sign crossings; these are descriptive features, not a validated defect detector.
+- Python/SciPy and MATLAB/Octave function exports use the selected chain's coefficients and zero initial conditions. Python is numerically tested. MATLAB/Octave output is generated but has not been executed in this environment.
+- Print-ready report; choose Save as PDF in the browser. Eight bilingual learning problems with local progress at `/academy/`.
+- Optional Web Serial capture (115200 baud, one numeric value per line, up to 10,000 samples) with an Arduino Uno example. Explicit user permission is required and support depends on browser/platform. Nominal sample rate; uncalibrated ADC codes; physical timing, jitter and acquisition have not been verified on hardware.
+
+`npm run validate:advanced`: 19 independent scenarios, 78,160 observations, SciPy spectrogram/Welch and executed Python export. [Evidence](public/workbench/advanced-validation.json). Total: 164 numerical scenarios, 385,011 observations across all three independent validation suites. These are comparisons against numerical references, not independent peer review or instrument calibration.
+
+References: [SciPy Welch](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html), [SciPy spectrogram](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.spectrogram.html), [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API).

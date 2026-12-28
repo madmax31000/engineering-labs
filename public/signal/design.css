@@ -30,3 +30,4 @@ body,body.signal-page{background:var(--bg);color:var(--ink)}body::before{display
 .signal-page .chapter-nav .nav{border:0;border-bottom:1px solid #d6d0c520;border-radius:0;text-align:left}.signal-page .chapter-nav .nav:hover,.signal-page .chapter-nav .nav.active{border:0;border-radius:0}.signal-page .back,.signal-page .mobile-back{color:#965018}
 
 .wb-home-link{border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:25px;padding:8px 0 30px;margin-bottom:32px}.wb-home-link h2{font:400 clamp(27px,3vw,42px)/1.1 Georgia,serif;letter-spacing:-.045em}.wb-home-link p{color:var(--muted);margin:8px 0 0}.wb-home-link .sl-enter{flex:none}@media(max-width:620px){.wb-home-link{align-items:flex-start;flex-direction:column}}
+@media(max-width:680px){.sl-header nav{flex-wrap:wrap;row-gap:7px!important}.sl-header nav a{white-space:nowrap}}

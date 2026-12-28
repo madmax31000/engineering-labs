@@ -1,0 +1,103 @@
+{
+  "scope": "synthetic numerical verification; no hardware calibration or external certification",
+  "reference": "NumPy 2.3.5; SciPy 1.17.0",
+  "cases": 19,
+  "observations": 78160,
+  "results": [
+    {
+      "case": "tone-1000-256",
+      "observations": 4128,
+      "max_abs_error": 4.163336342344337e-17
+    },
+    {
+      "case": "chirp-1000-256",
+      "observations": 4128,
+      "max_abs_error": 4.163336342344337e-17
+    },
+    {
+      "case": "noise-1000-256",
+      "observations": 4128,
+      "max_abs_error": 1.0408340855860843e-17
+    },
+    {
+      "case": "tone-1000-512",
+      "observations": 4112,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "chirp-1000-512",
+      "observations": 4112,
+      "max_abs_error": 3.469446951953614e-17
+    },
+    {
+      "case": "noise-1000-512",
+      "observations": 4112,
+      "max_abs_error": 2.42861286636753e-17
+    },
+    {
+      "case": "tone-1000-1024",
+      "observations": 4104,
+      "max_abs_error": 2.220446049250313e-16
+    },
+    {
+      "case": "chirp-1000-1024",
+      "observations": 4104,
+      "max_abs_error": 2.0816681711721685e-17
+    },
+    {
+      "case": "noise-1000-1024",
+      "observations": 4104,
+      "max_abs_error": 1.3877787807814457e-17
+    },
+    {
+      "case": "tone-48000-256",
+      "observations": 4128,
+      "max_abs_error": 8.673617379884035e-19
+    },
+    {
+      "case": "chirp-48000-256",
+      "observations": 4128,
+      "max_abs_error": 6.505213034913027e-19
+    },
+    {
+      "case": "noise-48000-256",
+      "observations": 4128,
+      "max_abs_error": 2.168404344971009e-19
+    },
+    {
+      "case": "tone-48000-512",
+      "observations": 4112,
+      "max_abs_error": 3.903127820947816e-18
+    },
+    {
+      "case": "chirp-48000-512",
+      "observations": 4112,
+      "max_abs_error": 7.589415207398531e-19
+    },
+    {
+      "case": "noise-48000-512",
+      "observations": 4112,
+      "max_abs_error": 4.336808689942018e-19
+    },
+    {
+      "case": "tone-48000-1024",
+      "observations": 4104,
+      "max_abs_error": 7.806255641895632e-18
+    },
+    {
+      "case": "chirp-48000-1024",
+      "observations": 4104,
+      "max_abs_error": 3.7947076036992655e-19
+    },
+    {
+      "case": "noise-48000-1024",
+      "observations": 4104,
+      "max_abs_error": 2.981555974335137e-19
+    },
+    {
+      "case": "export-python-all-stages",
+      "observations": 4096,
+      "max_abs_error": 1.0380585280245214e-14
+    }
+  ]
+}
