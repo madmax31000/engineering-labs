@@ -101,3 +101,98 @@ body {
     padding-top: 25px;
   }
 }
+.ac-section {
+  font:
+    400 34px Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  margin: 48px 0 6px;
+}
+.ac-labs {
+  margin-top: 30px;
+}
+.ac-progress-labs {
+  border-block: 1px solid #17232b;
+  padding: 14px 0;
+  margin: 24px 0 0;
+}
+.ac-level-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  padding: 14px 0;
+  font: 12px monospace;
+}
+.ac-level-nav a,
+.ac-lab a {
+  color: #965018;
+  text-underline-offset: 3px;
+}
+.ac-level {
+  font: 600 12px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #965018;
+  margin: 36px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #17232b;
+}
+.ac-lab {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 6px 32px;
+  border-bottom: 1px solid #c8c4ba;
+  padding: 26px 0;
+}
+.ac-lab > h3,
+.ac-lab > .ac-lab-links,
+.ac-lab > .ac-correction,
+.ac-lab > .ac-done {
+  grid-column: 1 / -1;
+}
+.ac-lab > h3 {
+  font:
+    400 26px Georgia,
+    serif;
+  margin: 0;
+}
+.ac-lab-links {
+  font-size: 13px;
+  color: #535d63;
+  margin: 0 0 6px;
+}
+.ac-lab-block h4 {
+  font: 600 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #586067;
+  margin: 12px 0 4px;
+}
+.ac-lab-block p,
+.ac-lab-block li,
+.ac-correction p {
+  line-height: 1.55;
+  margin: 0 0 4px;
+}
+.ac-lab-block ul,
+.ac-lab-block ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.ac-correction {
+  border-left: 2px solid #965018;
+  padding: 4px 0 4px 16px;
+  margin: 12px 0 4px;
+}
+.ac-correction summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #965018;
+}
+.ac-correction[open] summary {
+  margin-bottom: 8px;
+}
+.ac-done {
+  font-size: 13px;
+  color: #535d63;
+}
