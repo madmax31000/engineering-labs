@@ -96,7 +96,7 @@ test('QAM fixed seed reproducible; high SNR lower SER', () => {
 });
 
 import { niceTicks, tickLabel } from '../public/core/plot.js';
-test('axis ticks are round 1-2-5 values inside the limits (v2)', () => {
+test('axis ticks are round 1-2-5 values inside the limits', () => {
   for (const [a, b, n] of [
     [0, 0.16, 5],
     [-1.2, 1.3, 4],
