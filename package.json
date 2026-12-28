@@ -9,7 +9,9 @@
     "dev": "node scripts/serve.mjs",
     "validate:science": "python3 scripts/validate-science.py",
     "validate:workbench": "python3 scripts/validate-workbench.py",
-    "validate:advanced": "python3 scripts/validate-advanced.py"
+    "validate:advanced": "python3 scripts/validate-advanced.py",
+    "format": "npx --yes prettier@3.4.2 --write \"public/**/*.{js,css,html}\" \"tests/**/*.js\" \"scripts/**/*.mjs\"",
+    "format:check": "npx --yes prettier@3.4.2 --check \"public/**/*.{js,css,html}\" \"tests/**/*.js\" \"scripts/**/*.mjs\""
   },
   "engines": {
     "node": ">=20"

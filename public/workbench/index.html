@@ -1,16 +1,446 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Traitement de signaux WAV et CSV directement dans votre navigateur."><title>Signal Lab — Atelier de traitement</title><link rel="stylesheet" href="../core/style.css"><link rel="stylesheet" href="../signal/design.css"><link rel="stylesheet" href="./workbench.css"></head>
-<body class="workbench"><header class="sl-header"><a class="sl-wordmark" href="../"><span class="sl-mark" aria-hidden="true">∿</span> signal<span>lab</span></a><nav><a href="../signal/#programme" data-fr="Expériences" data-en="Experiments">Expériences</a><a href="./" aria-current="page" data-fr="Atelier" data-en="Workbench">Atelier</a><a href="../signal/#methodologie" data-fr="Méthodologie" data-en="Methodology">Méthodologie</a><a href="../academy/" data-fr="Parcours" data-en="Learning">Parcours</a></nav><div class="sl-languages" aria-label="Language"><button id="fr" aria-pressed="true">FR</button><button id="en" aria-pressed="false">EN</button></div></header>
-<main class="wb-main">
- <div class="wb-intro"><div><p class="wb-eyebrow" data-fr="Traitement de données" data-en="Data processing">Traitement de données</p><h1 data-fr="Atelier de signal" data-en="Signal workbench">Atelier de signal</h1><p data-fr="Importez vos mesures. Construisez votre chaîne de traitement. Analysez le résultat." data-en="Import your measurements. Build your processing chain. Analyze the result.">Importez vos mesures. Construisez votre chaîne de traitement. Analysez le résultat.</p></div><div class="wb-privacy"><span class="privacy-dot"></span><span data-fr="Calcul local · aucun envoi de fichier" data-en="Local processing · no file upload">Calcul local · aucun envoi de fichier</span></div></div>
- <section class="wb-source" aria-labelledby="source-heading"><div class="source-heading"><h2 id="source-heading" data-fr="Signal d’entrée" data-en="Input signal">Signal d’entrée</h2><div class="source-actions"><button class="wb-button secondary" id="demo" data-fr="Signal de démonstration" data-en="Demo signal">Signal de démonstration</button><label class="wb-button primary" for="file" id="file-label"><span data-fr="Importer WAV / CSV" data-en="Import WAV / CSV">Importer WAV / CSV</span> <span aria-hidden="true">↑</span></label><input id="file" type="file" accept=".wav,.csv,.txt,text/csv,audio/wav" class="sr-only"></div></div>
- <div class="source-info"><div><strong id="source-name">—</strong><small id="source-format">—</small></div><div><span data-fr="Fréquence" data-en="Sampling rate">Fréquence</span><strong id="sample-rate">—</strong></div><div><span data-fr="Échantillons" data-en="Samples">Échantillons</span><strong id="sample-count">—</strong></div><div><span data-fr="Durée" data-en="Duration">Durée</span><strong id="source-duration">—</strong></div><div id="channel-wrap" hidden><label for="channel" data-fr="Canal" data-en="Channel">Canal</label><select id="channel"></select></div><div><label for="csv-rate" data-fr="Fs CSV sans temps (Hz)" data-en="CSV rate without time (Hz)">Fs CSV sans temps (Hz)</label><input id="csv-rate" type="number" step="any" min=".01" max="10000000" value="1000"></div></div>
- <div class="wb-tools"><details><summary><span data-fr="Générateur de signaux" data-en="Signal generator">Générateur de signaux</span></summary><div class="tool-fields"><label><span data-fr="Forme" data-en="Waveform">Forme</span><select id="gen-kind"><option value="sine">Sinus / Sine</option><option value="chirp">Chirp</option><option value="dual">Deux tons / Two tones</option><option value="impulse">Impulsion / Impulse</option></select></label><label><span data-fr="Fs (Hz)" data-en="Fs (Hz)">Fs (Hz)</span><input id="gen-fs" type="number" value="2048" step="any"></label><label><span data-fr="Durée (s)" data-en="Duration (s)">Durée (s)</span><input id="gen-duration" type="number" value="4" step="any"></label><label><span data-fr="f₀ (Hz)" data-en="f₀ (Hz)">f₀ (Hz)</span><input id="gen-f0" type="number" value="30" step="any"></label><label><span data-fr="f₁ (Hz)" data-en="f₁ (Hz)">f₁ (Hz)</span><input id="gen-f1" type="number" value="400" step="any"></label><label><span data-fr="Amplitude" data-en="Amplitude">Amplitude</span><input id="gen-amp" type="number" value="1" step="any"></label><label><span data-fr="Bruit uniforme" data-en="Uniform noise">Bruit uniforme</span><input id="gen-noise" type="number" value="0.05" step="any"></label><button id="generate" class="wb-button primary"><span data-fr="Générer" data-en="Generate">Générer</span></button></div><p class="wb-hint"><span data-fr="Bruit à graine fixe (42). f₁ utilisée pour le chirp et les deux tons." data-en="Fixed-seed noise (42). f₁ used for chirp and two tones.">Bruit à graine fixe (42). f₁ utilisée pour le chirp et les deux tons.</span></p></details><details><summary><span data-fr="Acquisition USB / série" data-en="USB / serial acquisition">Acquisition USB / série</span></summary><div class="tool-fields"><label><span data-fr="Fs nominale (Hz)" data-en="Nominal Fs (Hz)">Fs nominale (Hz)</span><input id="serial-fs" type="number" value="200" step="any"></label><label><span data-fr="Échantillons" data-en="Samples">Échantillons</span><input id="serial-count" type="number" value="1000" step="1"></label><button id="serial-start" class="wb-button primary"><span data-fr="Connecter et acquérir" data-en="Connect and acquire">Connecter et acquérir</span></button><button id="serial-stop" class="wb-button secondary" disabled><span data-fr="Annuler" data-en="Cancel">Annuler</span></button><a href="./serial-acquisition.ino" download>Arduino Uno ↓</a></div><p id="serial-state" role="status" class="wb-hint"></p><p class="wb-hint"><span data-fr="115200 bauds, une valeur numérique par ligne. Fs nominale : ni horodatage ni calibration garantis. Navigateur compatible nécessaire." data-en="115200 baud, one numeric value per line. Nominal Fs: neither timing nor calibration guaranteed. Compatible browser required.">115200 bauds, une valeur numérique par ligne. Fs nominale : ni horodatage ni calibration garantis. Navigateur compatible nécessaire.</span></p></details></div><p class="wb-hint" data-fr="CSV : valeur seule ou temps (s), valeur ; pas d’irrégularité temporelle supérieure à 0,1 %. WAV PCM/float mono ou stéréo. CSV exporté réimportable. Limite : 524 288 échantillons par canal, 32 Mo." data-en="CSV: value only or time (s), value; time-step variation ≤ 0.1%. Mono or stereo PCM/float WAV. Exported CSV can be re-imported. Limit: 524,288 samples per channel, 32 MB."></p><p id="file-error" class="wb-error" role="alert" hidden></p></section>
- <section class="wb-flow"><div class="section-head"><h2><span data-fr="Flux de traitement" data-en="Processing flow">Flux de traitement</span></h2><span class="wb-hint"><span data-fr="Sélectionnez un nœud : analyse et export à cette étape." data-en="Select a node: analyze and export at that stage.">Sélectionnez un nœud : analyse et export à cette étape.</span></span></div><div id="flow-nodes" class="flow-nodes" aria-label="DSP"></div></section><div class="wb-workspace"><section class="wb-chain" aria-labelledby="chain-heading"><div class="section-head"><h2 id="chain-heading" data-fr="Chaîne de traitement" data-en="Processing chain">Chaîne de traitement</h2><button id="clear" class="text-btn" data-fr="Tout effacer" data-en="Clear all">Tout effacer</button></div><div class="chain-terminal"><span class="chain-node">●</span><span data-fr="Entrée x[n]" data-en="Input x[n]">Entrée x[n]</span></div><div id="stages"></div><div class="chain-add"><select id="stage-select" aria-label="Type de traitement"></select><button id="add" class="wb-button primary" data-fr="Ajouter" data-en="Add">Ajouter</button></div><div class="chain-terminal output"><span class="chain-node">●</span><span data-fr="Sortie y[n]" data-en="Output y[n]">Sortie y[n]</span></div><p class="wb-hint" data-fr="Les opérations s’appliquent dans l’ordre. Les filtres sont causaux, état initial nul ; les transitoires sont conservés." data-en="Operations execute in order. Filters are causal, zero initial state; startup transients are retained."></p><p id="process-error" class="wb-error" role="alert" hidden></p></section>
- <section class="wb-display" aria-labelledby="analysis-heading"><div class="display-head"><h2 id="analysis-heading" data-fr="Analyse avant / après" data-en="Before / after analysis">Analyse avant / après</h2><div class="wb-legend"><span><i class="input-color"></i><span data-fr="Entrée" data-en="Input">Entrée</span></span><span><i class="output-color"></i><span data-fr="Sortie" data-en="Output">Sortie</span></span></div></div>
- <div class="wb-stats" id="stats"></div><div class="wb-chart"><div class="wb-chart-head"><h3 data-fr="Domaine temporel" data-en="Time domain">Domaine temporel</h3><div class="view-controls"><label for="view" data-fr="Fenêtre" data-en="View">Fenêtre</label><select id="view"><option value="all" data-fr="Signal entier" data-en="Entire signal">Signal entier</option><option value="1">1 s</option><option value=".1" selected>100 ms</option><option value=".02">20 ms</option></select></div></div><canvas id="wave" role="img" aria-label="Signal temporel avant et après"></canvas><div class="wb-scrub"><label for="position" data-fr="Position" data-en="Position">Position</label><input id="position" type="range" min="0" max="1000" value="0" step="1"><output id="position-text">—</output></div></div>
- <div class="wb-chart"><div class="wb-chart-head"><h3 data-fr="Spectre unilatéral" data-en="One-sided spectrum">Spectre unilatéral</h3><div class="view-controls"><label for="fft-size">FFT</label><select id="fft-size"><option>1024</option><option>4096</option><option selected>16384</option><option>32768</option></select><select id="window" aria-label="Fenêtre FFT"><option value="hann">Hann</option><option value="rect" data-fr="Rectangulaire" data-en="Rectangular">Rectangulaire</option></select><select id="freq-zoom" aria-label="Étendue fréquentielle"><option value="1" data-fr="Nyquist" data-en="Nyquist">Nyquist</option><option value=".5">½ Nyquist</option><option value=".25">¼ Nyquist</option><option value=".1">⅒ Nyquist</option></select><select id="db-span" aria-label="Dynamique affichée"><option value="60">60 dB</option><option value="100" selected>100 dB</option><option value="160">160 dB</option><option value="240">240 dB</option></select></div></div><canvas id="spectrum" role="img" aria-label="Spectre avant et après"></canvas><div id="fft-info" class="wb-fft-info"></div></div>
- <div class="wb-chart"><div class="wb-chart-head"><h3><span data-fr="Spectrogramme · sortie sélectionnée" data-en="Spectrogram · selected output">Spectrogramme · sortie sélectionnée</span></h3><div class="view-controls"><label for="tf-size">N</label><select id="tf-size"><option>256</option><option selected>512</option><option>1024</option><option>2048</option></select></div></div><canvas id="spectrogram" role="img" aria-label="Spectrogram"></canvas><div id="tf-info" class="wb-fft-info"></div></div><div class="wb-chart"><div class="wb-chart-head"><h3><span data-fr="Densité spectrale de puissance · Welch" data-en="Power spectral density · Welch">Densité spectrale de puissance · Welch</span></h3></div><canvas id="psd" role="img" aria-label="Power spectral density"></canvas><p class="wb-fft-info"><span data-fr="Hann périodique, sans retrait de moyenne, unités²/Hz ; moyenne des périodogrammes." data-en="Periodic Hann, no detrending, units²/Hz; averaged periodograms.">Hann périodique, sans retrait de moyenne, unités²/Hz ; moyenne des périodogrammes.</span></p></div><div class="wb-chart"><div class="wb-chart-head"><h3><span data-fr="Indicateurs de signal" data-en="Signal indicators">Indicateurs de signal</span></h3><label class="threshold"><span data-fr="Seuil absolu" data-en="Absolute threshold">Seuil absolu</span><input id="threshold" type="number" min="0.000000000001" step="any" value="1"></label></div><div id="diagnostics" class="wb-fft-info"></div><p class="wb-fft-info"><span data-fr="Indicateurs descriptifs : ils ne constituent pas une classification de défauts." data-en="Descriptive indicators: not a fault classifier.">Indicateurs descriptifs : ils ne constituent pas une classification de défauts.</span></p></div><div class="display-foot"><span id="status" role="status" aria-live="polite"></span><span data-fr="Calcul local · unités explicites" data-en="Local calculation · explicit units">Calcul local · unités explicites</span></div></section></div>
- <section class="wb-export"><div><h2 data-fr="Exporter le résultat" data-en="Export the result">Exporter le résultat</h2><p data-fr="CSV avec temps, entrée et sortie ; WAV mono float32 sans écrêtage implicite ; JSON de la chaîne et des paramètres." data-en="CSV with time, input and output; mono float32 WAV without implicit clipping; JSON pipeline and parameters."></p></div><div class="wb-export-buttons"><button id="export-csv" class="wb-button secondary">CSV ↓</button><button id="export-wav" class="wb-button secondary">WAV ↓</button><button id="export-json" class="wb-button secondary">JSON ↓</button><button id="export-python" class="wb-button secondary">Python ↓</button><button id="export-matlab" class="wb-button secondary">MATLAB / Octave ↓</button><button id="print" class="wb-button secondary"><span data-fr="Rapport PDF / impression" data-en="PDF report / print">Rapport PDF / impression</span></button></div></section>
- <div id="report" class="wb-report"></div><details class="wb-method"><summary data-fr="Hypothèses, définitions et limites" data-en="Assumptions, definitions and limitations">Hypothèses, définitions et limites</summary><p data-fr="Les amplitudes WAV sont rapportées à la pleine échelle (FS) ; les amplitudes CSV gardent leur unité d’origine. Les filtres IIR sont des sections biquadratiques numériques (Q réglable), aucun traitement zéro-phase. La moyenne glissante est causale avec prolongement nul. Le spectre est calculé sur un bloc effectivement observé, normalisé par la somme de la fenêtre ; les bins DC et Nyquist ne sont pas doublés. Le pic fréquentiel exclut DC et n’est pas un estimateur universel de fondamentale. Aucune mesure importée n’est automatiquement certifiée." data-en="WAV amplitudes are relative to full scale (FS); CSV amplitudes retain their original unit. IIR filters are digital biquads (adjustable Q), not zero-phase. Moving average is causal with zero padding. Spectrum uses an actually observed block, normalized by window sum; DC and Nyquist are not doubled. The peak frequency excludes DC and is not a universal fundamental estimator. Imported measurements are not automatically certified."></p><p data-fr="Vérification numérique de l’atelier : 33 scénarios indépendants, 256 644 valeurs comparées. Références NumPy / SciPy ; données de calibration synthétiques." data-en="Workbench numerical verification: 33 independent scenarios, 256,644 observations compared. NumPy / SciPy references; synthetic calibration data."></p><a href="./validation.json" data-fr="Résultats de validation de l’atelier (JSON) ↗" data-en="Workbench validation results (JSON) ↗">Résultats de validation de l’atelier (JSON) ↗</a><br><br><a href="./advanced-validation.json">STFT / Welch / Python — JSON ↗</a><br><br><a href="../signal/#methodologie" data-fr="Méthodologie générale ↗" data-en="General methodology ↗">Méthodologie générale ↗</a></details>
-</main><footer class="sl-footer"><span>Signal Lab · Mehdi Abdelhak</span><a href="https://github.com/madmax31000/engineering-labs">GitHub ↗</a></footer>
-<script type="module" src="./app.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Traitement de signaux WAV et CSV directement dans votre navigateur."
+    />
+    <title>Signal Lab — Atelier de traitement</title>
+    <link rel="stylesheet" href="../core/style.css" />
+    <link rel="stylesheet" href="../signal/design.css" />
+    <link rel="stylesheet" href="./workbench.css" />
+  </head>
+  <body class="workbench">
+    <header class="sl-header">
+      <a class="sl-wordmark" href="../"
+        ><span class="sl-mark" aria-hidden="true">∿</span> signal<span>lab</span></a
+      >
+      <nav>
+        <a href="../signal/#programme" data-fr="Expériences" data-en="Experiments">Expériences</a
+        ><a href="./" aria-current="page" data-fr="Atelier" data-en="Workbench">Atelier</a
+        ><a href="../signal/#methodologie" data-fr="Méthodologie" data-en="Methodology"
+          >Méthodologie</a
+        ><a href="../academy/" data-fr="Parcours" data-en="Learning">Parcours</a>
+      </nav>
+      <div class="sl-languages" aria-label="Language">
+        <button id="fr" aria-pressed="true">FR</button
+        ><button id="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+    <main class="wb-main">
+      <div class="wb-intro">
+        <div>
+          <p class="wb-eyebrow" data-fr="Traitement de données" data-en="Data processing">
+            Traitement de données
+          </p>
+          <h1 data-fr="Atelier de signal" data-en="Signal workbench">Atelier de signal</h1>
+          <p
+            data-fr="Importez vos mesures. Construisez votre chaîne de traitement. Analysez le résultat."
+            data-en="Import your measurements. Build your processing chain. Analyze the result."
+          >
+            Importez vos mesures. Construisez votre chaîne de traitement. Analysez le résultat.
+          </p>
+        </div>
+        <div class="wb-privacy">
+          <span class="privacy-dot"></span
+          ><span
+            data-fr="Calcul local · aucun envoi de fichier"
+            data-en="Local processing · no file upload"
+            >Calcul local · aucun envoi de fichier</span
+          >
+        </div>
+      </div>
+      <section class="wb-source" aria-labelledby="source-heading">
+        <div class="source-heading">
+          <h2 id="source-heading" data-fr="Signal d’entrée" data-en="Input signal">
+            Signal d’entrée
+          </h2>
+          <div class="source-actions">
+            <button
+              class="wb-button secondary"
+              id="demo"
+              data-fr="Signal de démonstration"
+              data-en="Demo signal"
+            >
+              Signal de démonstration</button
+            ><label class="wb-button primary" for="file" id="file-label"
+              ><span data-fr="Importer WAV / CSV" data-en="Import WAV / CSV"
+                >Importer WAV / CSV</span
+              >
+              <span aria-hidden="true">↑</span></label
+            ><input
+              id="file"
+              type="file"
+              accept=".wav,.csv,.txt,text/csv,audio/wav"
+              class="sr-only"
+            />
+          </div>
+        </div>
+        <div class="source-info">
+          <div><strong id="source-name">—</strong><small id="source-format">—</small></div>
+          <div>
+            <span data-fr="Fréquence" data-en="Sampling rate">Fréquence</span
+            ><strong id="sample-rate">—</strong>
+          </div>
+          <div>
+            <span data-fr="Échantillons" data-en="Samples">Échantillons</span
+            ><strong id="sample-count">—</strong>
+          </div>
+          <div>
+            <span data-fr="Durée" data-en="Duration">Durée</span
+            ><strong id="source-duration">—</strong>
+          </div>
+          <div id="channel-wrap" hidden>
+            <label for="channel" data-fr="Canal" data-en="Channel">Canal</label
+            ><select id="channel"></select>
+          </div>
+          <div>
+            <label
+              for="csv-rate"
+              data-fr="Fs CSV sans temps (Hz)"
+              data-en="CSV rate without time (Hz)"
+              >Fs CSV sans temps (Hz)</label
+            ><input id="csv-rate" type="number" step="any" min=".01" max="10000000" value="1000" />
+          </div>
+        </div>
+        <div class="wb-tools">
+          <details>
+            <summary>
+              <span data-fr="Générateur de signaux" data-en="Signal generator"
+                >Générateur de signaux</span
+              >
+            </summary>
+            <div class="tool-fields">
+              <label
+                ><span data-fr="Forme" data-en="Waveform">Forme</span
+                ><select id="gen-kind">
+                  <option value="sine">Sinus / Sine</option>
+                  <option value="chirp">Chirp</option>
+                  <option value="dual">Deux tons / Two tones</option>
+                  <option value="impulse">Impulsion / Impulse</option>
+                </select></label
+              ><label
+                ><span data-fr="Fs (Hz)" data-en="Fs (Hz)">Fs (Hz)</span
+                ><input id="gen-fs" type="number" value="2048" step="any" /></label
+              ><label
+                ><span data-fr="Durée (s)" data-en="Duration (s)">Durée (s)</span
+                ><input id="gen-duration" type="number" value="4" step="any" /></label
+              ><label
+                ><span data-fr="f₀ (Hz)" data-en="f₀ (Hz)">f₀ (Hz)</span
+                ><input id="gen-f0" type="number" value="30" step="any" /></label
+              ><label
+                ><span data-fr="f₁ (Hz)" data-en="f₁ (Hz)">f₁ (Hz)</span
+                ><input id="gen-f1" type="number" value="400" step="any" /></label
+              ><label
+                ><span data-fr="Amplitude" data-en="Amplitude">Amplitude</span
+                ><input id="gen-amp" type="number" value="1" step="any" /></label
+              ><label
+                ><span data-fr="Bruit uniforme" data-en="Uniform noise">Bruit uniforme</span
+                ><input id="gen-noise" type="number" value="0.05" step="any" /></label
+              ><button id="generate" class="wb-button primary">
+                <span data-fr="Générer" data-en="Generate">Générer</span>
+              </button>
+            </div>
+            <p class="wb-hint">
+              <span
+                data-fr="Bruit à graine fixe (42). f₁ utilisée pour le chirp et les deux tons."
+                data-en="Fixed-seed noise (42). f₁ used for chirp and two tones."
+                >Bruit à graine fixe (42). f₁ utilisée pour le chirp et les deux tons.</span
+              >
+            </p>
+          </details>
+          <details>
+            <summary>
+              <span data-fr="Acquisition USB / série" data-en="USB / serial acquisition"
+                >Acquisition USB / série</span
+              >
+            </summary>
+            <div class="tool-fields">
+              <label
+                ><span data-fr="Fs nominale (Hz)" data-en="Nominal Fs (Hz)">Fs nominale (Hz)</span
+                ><input id="serial-fs" type="number" value="200" step="any" /></label
+              ><label
+                ><span data-fr="Échantillons" data-en="Samples">Échantillons</span
+                ><input id="serial-count" type="number" value="1000" step="1" /></label
+              ><button id="serial-start" class="wb-button primary">
+                <span data-fr="Connecter et acquérir" data-en="Connect and acquire"
+                  >Connecter et acquérir</span
+                ></button
+              ><button id="serial-stop" class="wb-button secondary" disabled>
+                <span data-fr="Annuler" data-en="Cancel">Annuler</span></button
+              ><a href="./serial-acquisition.ino" download>Arduino Uno ↓</a>
+            </div>
+            <p id="serial-state" role="status" class="wb-hint"></p>
+            <p class="wb-hint">
+              <span
+                data-fr="115200 bauds, une valeur numérique par ligne. Fs nominale : ni horodatage ni calibration garantis. Navigateur compatible nécessaire."
+                data-en="115200 baud, one numeric value per line. Nominal Fs: neither timing nor calibration guaranteed. Compatible browser required."
+                >115200 bauds, une valeur numérique par ligne. Fs nominale : ni horodatage ni
+                calibration garantis. Navigateur compatible nécessaire.</span
+              >
+            </p>
+          </details>
+        </div>
+        <p
+          class="wb-hint"
+          data-fr="CSV : valeur seule ou temps (s), valeur ; pas d’irrégularité temporelle supérieure à 0,1 %. WAV PCM/float mono ou stéréo. CSV exporté réimportable. Limite : 524 288 échantillons par canal, 32 Mo."
+          data-en="CSV: value only or time (s), value; time-step variation ≤ 0.1%. Mono or stereo PCM/float WAV. Exported CSV can be re-imported. Limit: 524,288 samples per channel, 32 MB."
+        ></p>
+        <p id="file-error" class="wb-error" role="alert" hidden></p>
+      </section>
+      <section class="wb-flow">
+        <div class="section-head">
+          <h2>
+            <span data-fr="Flux de traitement" data-en="Processing flow">Flux de traitement</span>
+          </h2>
+          <span class="wb-hint"
+            ><span
+              data-fr="Sélectionnez un nœud : analyse et export à cette étape."
+              data-en="Select a node: analyze and export at that stage."
+              >Sélectionnez un nœud : analyse et export à cette étape.</span
+            ></span
+          >
+        </div>
+        <div id="flow-nodes" class="flow-nodes" aria-label="DSP"></div>
+      </section>
+      <div class="wb-workspace">
+        <section class="wb-chain" aria-labelledby="chain-heading">
+          <div class="section-head">
+            <h2 id="chain-heading" data-fr="Chaîne de traitement" data-en="Processing chain">
+              Chaîne de traitement
+            </h2>
+            <button id="clear" class="text-btn" data-fr="Tout effacer" data-en="Clear all">
+              Tout effacer
+            </button>
+          </div>
+          <div class="chain-terminal">
+            <span class="chain-node">●</span
+            ><span data-fr="Entrée x[n]" data-en="Input x[n]">Entrée x[n]</span>
+          </div>
+          <div id="stages"></div>
+          <div class="chain-add">
+            <select id="stage-select" aria-label="Type de traitement"></select
+            ><button id="add" class="wb-button primary" data-fr="Ajouter" data-en="Add">
+              Ajouter
+            </button>
+          </div>
+          <div class="chain-terminal output">
+            <span class="chain-node">●</span
+            ><span data-fr="Sortie y[n]" data-en="Output y[n]">Sortie y[n]</span>
+          </div>
+          <p
+            class="wb-hint"
+            data-fr="Les opérations s’appliquent dans l’ordre. Les filtres sont causaux, état initial nul ; les transitoires sont conservés."
+            data-en="Operations execute in order. Filters are causal, zero initial state; startup transients are retained."
+          ></p>
+          <p id="process-error" class="wb-error" role="alert" hidden></p>
+        </section>
+        <section class="wb-display" aria-labelledby="analysis-heading">
+          <div class="display-head">
+            <h2
+              id="analysis-heading"
+              data-fr="Analyse avant / après"
+              data-en="Before / after analysis"
+            >
+              Analyse avant / après
+            </h2>
+            <div class="wb-legend">
+              <span
+                ><i class="input-color"></i
+                ><span data-fr="Entrée" data-en="Input">Entrée</span></span
+              ><span
+                ><i class="output-color"></i
+                ><span data-fr="Sortie" data-en="Output">Sortie</span></span
+              >
+            </div>
+          </div>
+          <div class="wb-stats" id="stats"></div>
+          <div class="wb-chart">
+            <div class="wb-chart-head">
+              <h3 data-fr="Domaine temporel" data-en="Time domain">Domaine temporel</h3>
+              <div class="view-controls">
+                <label for="view" data-fr="Fenêtre" data-en="View">Fenêtre</label
+                ><select id="view">
+                  <option value="all" data-fr="Signal entier" data-en="Entire signal">
+                    Signal entier
+                  </option>
+                  <option value="1">1 s</option>
+                  <option value=".1" selected>100 ms</option>
+                  <option value=".02">20 ms</option>
+                </select>
+              </div>
+            </div>
+            <canvas id="wave" role="img" aria-label="Signal temporel avant et après"></canvas>
+            <div class="wb-scrub">
+              <label for="position" data-fr="Position" data-en="Position">Position</label
+              ><input id="position" type="range" min="0" max="1000" value="0" step="1" /><output
+                id="position-text"
+                >—</output
+              >
+            </div>
+          </div>
+          <div class="wb-chart">
+            <div class="wb-chart-head">
+              <h3 data-fr="Spectre unilatéral" data-en="One-sided spectrum">Spectre unilatéral</h3>
+              <div class="view-controls">
+                <label for="fft-size">FFT</label
+                ><select id="fft-size">
+                  <option>1024</option>
+                  <option>4096</option>
+                  <option selected>16384</option>
+                  <option>32768</option></select
+                ><select id="window" aria-label="Fenêtre FFT">
+                  <option value="hann">Hann</option>
+                  <option value="rect" data-fr="Rectangulaire" data-en="Rectangular">
+                    Rectangulaire
+                  </option></select
+                ><select id="freq-zoom" aria-label="Étendue fréquentielle">
+                  <option value="1" data-fr="Nyquist" data-en="Nyquist">Nyquist</option>
+                  <option value=".5">½ Nyquist</option>
+                  <option value=".25">¼ Nyquist</option>
+                  <option value=".1">⅒ Nyquist</option></select
+                ><select id="db-span" aria-label="Dynamique affichée">
+                  <option value="60">60 dB</option>
+                  <option value="100" selected>100 dB</option>
+                  <option value="160">160 dB</option>
+                  <option value="240">240 dB</option>
+                </select>
+              </div>
+            </div>
+            <canvas id="spectrum" role="img" aria-label="Spectre avant et après"></canvas>
+            <div id="fft-info" class="wb-fft-info"></div>
+          </div>
+          <div class="wb-chart">
+            <div class="wb-chart-head">
+              <h3>
+                <span
+                  data-fr="Spectrogramme · sortie sélectionnée"
+                  data-en="Spectrogram · selected output"
+                  >Spectrogramme · sortie sélectionnée</span
+                >
+              </h3>
+              <div class="view-controls">
+                <label for="tf-size">N</label
+                ><select id="tf-size">
+                  <option>256</option>
+                  <option selected>512</option>
+                  <option>1024</option>
+                  <option>2048</option>
+                </select>
+              </div>
+            </div>
+            <canvas id="spectrogram" role="img" aria-label="Spectrogram"></canvas>
+            <div id="tf-info" class="wb-fft-info"></div>
+          </div>
+          <div class="wb-chart">
+            <div class="wb-chart-head">
+              <h3>
+                <span
+                  data-fr="Densité spectrale de puissance · Welch"
+                  data-en="Power spectral density · Welch"
+                  >Densité spectrale de puissance · Welch</span
+                >
+              </h3>
+            </div>
+            <canvas id="psd" role="img" aria-label="Power spectral density"></canvas>
+            <p class="wb-fft-info">
+              <span
+                data-fr="Hann périodique, sans retrait de moyenne, unités²/Hz ; moyenne des périodogrammes."
+                data-en="Periodic Hann, no detrending, units²/Hz; averaged periodograms."
+                >Hann périodique, sans retrait de moyenne, unités²/Hz ; moyenne des
+                périodogrammes.</span
+              >
+            </p>
+          </div>
+          <div class="wb-chart">
+            <div class="wb-chart-head">
+              <h3>
+                <span data-fr="Indicateurs de signal" data-en="Signal indicators"
+                  >Indicateurs de signal</span
+                >
+              </h3>
+              <label class="threshold"
+                ><span data-fr="Seuil absolu" data-en="Absolute threshold">Seuil absolu</span
+                ><input id="threshold" type="number" min="0.000000000001" step="any" value="1"
+              /></label>
+            </div>
+            <div id="diagnostics" class="wb-fft-info"></div>
+            <p class="wb-fft-info">
+              <span
+                data-fr="Indicateurs descriptifs : ils ne constituent pas une classification de défauts."
+                data-en="Descriptive indicators: not a fault classifier."
+                >Indicateurs descriptifs : ils ne constituent pas une classification de
+                défauts.</span
+              >
+            </p>
+          </div>
+          <div class="display-foot">
+            <span id="status" role="status" aria-live="polite"></span
+            ><span
+              data-fr="Calcul local · unités explicites"
+              data-en="Local calculation · explicit units"
+              >Calcul local · unités explicites</span
+            >
+          </div>
+        </section>
+      </div>
+      <section class="wb-export">
+        <div>
+          <h2 data-fr="Exporter le résultat" data-en="Export the result">Exporter le résultat</h2>
+          <p
+            data-fr="CSV avec temps, entrée et sortie ; WAV mono float32 sans écrêtage implicite ; JSON de la chaîne et des paramètres."
+            data-en="CSV with time, input and output; mono float32 WAV without implicit clipping; JSON pipeline and parameters."
+          ></p>
+        </div>
+        <div class="wb-export-buttons">
+          <button id="export-csv" class="wb-button secondary">CSV ↓</button
+          ><button id="export-wav" class="wb-button secondary">WAV ↓</button
+          ><button id="export-json" class="wb-button secondary">JSON ↓</button
+          ><button id="export-python" class="wb-button secondary">Python ↓</button
+          ><button id="export-matlab" class="wb-button secondary">MATLAB / Octave ↓</button
+          ><button id="print" class="wb-button secondary">
+            <span data-fr="Rapport PDF / impression" data-en="PDF report / print"
+              >Rapport PDF / impression</span
+            >
+          </button>
+        </div>
+      </section>
+      <div id="report" class="wb-report"></div>
+      <details class="wb-method">
+        <summary
+          data-fr="Hypothèses, définitions et limites"
+          data-en="Assumptions, definitions and limitations"
+        >
+          Hypothèses, définitions et limites
+        </summary>
+        <p
+          data-fr="Les amplitudes WAV sont rapportées à la pleine échelle (FS) ; les amplitudes CSV gardent leur unité d’origine. Les filtres IIR sont des sections biquadratiques numériques (Q réglable), aucun traitement zéro-phase. La moyenne glissante est causale avec prolongement nul. Le spectre est calculé sur un bloc effectivement observé, normalisé par la somme de la fenêtre ; les bins DC et Nyquist ne sont pas doublés. Le pic fréquentiel exclut DC et n’est pas un estimateur universel de fondamentale. Aucune mesure importée n’est automatiquement certifiée."
+          data-en="WAV amplitudes are relative to full scale (FS); CSV amplitudes retain their original unit. IIR filters are digital biquads (adjustable Q), not zero-phase. Moving average is causal with zero padding. Spectrum uses an actually observed block, normalized by window sum; DC and Nyquist are not doubled. The peak frequency excludes DC and is not a universal fundamental estimator. Imported measurements are not automatically certified."
+        ></p>
+        <p
+          data-fr="Vérification numérique de l’atelier : 33 scénarios indépendants, 256 644 valeurs comparées. Références NumPy / SciPy ; données de calibration synthétiques."
+          data-en="Workbench numerical verification: 33 independent scenarios, 256,644 observations compared. NumPy / SciPy references; synthetic calibration data."
+        ></p>
+        <a
+          href="./validation.json"
+          data-fr="Résultats de validation de l’atelier (JSON) ↗"
+          data-en="Workbench validation results (JSON) ↗"
+          >Résultats de validation de l’atelier (JSON) ↗</a
+        ><br /><br /><a href="./advanced-validation.json">STFT / Welch / Python — JSON ↗</a
+        ><br /><br /><a
+          href="../signal/#methodologie"
+          data-fr="Méthodologie générale ↗"
+          data-en="General methodology ↗"
+          >Méthodologie générale ↗</a
+        >
+      </details>
+    </main>
+    <footer class="sl-footer">
+      <span>Signal Lab · Mehdi Abdelhak</span
+      ><a href="https://github.com/madmax31000/engineering-labs">GitHub ↗</a>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
