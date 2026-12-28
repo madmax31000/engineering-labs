@@ -1,6 +1,6 @@
 export function plot(canvas,series,{xlim,ylim,xlabel='t (s)',ylabel='',scatter=false}={}){
  const width=canvas.clientWidth,height=canvas.clientHeight;if(!width||!height)return;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=width*dpr;canvas.height=height*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
- let l=48,r=13,t=12,b=39,w=width-l-r,h=height-t-b;if(scatter){const side=Math.min(w,h);l+=(w-side)/2;t+=(h-side)/2;w=h=side;}
+ let l=45,r=25,t=12,b=39,w=width-l-r,h=height-t-b;if(scatter){const side=Math.min(w,h);l+=(w-side)/2;t+=(h-side)/2;w=h=side;}
  const all=series.flatMap(s=>s.data);let minX=xlim?.[0]??Math.min(...all.map(p=>p.x)),maxX=xlim?.[1]??Math.max(...all.map(p=>p.x)),minY=ylim?.[0]??Math.min(0,...all.map(p=>p.y)),maxY=ylim?.[1]??Math.max(0,...all.map(p=>p.y));if(maxX===minX)maxX++;if(maxY===minY)maxY++;
  const X=x=>l+(x-minX)/(maxX-minX)*w,Y=y=>t+(maxY-y)/(maxY-minY)*h;
  ctx.font='11px ui-monospace, monospace';ctx.fillStyle='#a2b1ad';ctx.strokeStyle='#334141';ctx.lineWidth=1;const fmt=x=>Math.abs(x)<.00001?'0':Number(x.toPrecision(3)).toString();

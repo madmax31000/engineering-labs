@@ -137,3 +137,12 @@ select{width:100%;margin-top:8px;font-weight:600;background:#eff1ea;border-color
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 /* Pair related plots when there is enough room; keep one large plot for sampling/QAM. */
 @media(min-width:1250px){#charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#charts .chart-card+.chart-card{border-top:0;border-left:1px solid var(--dark-line)}#charts .chart-card:only-child{grid-column:1/-1}}
+/* Refinements from live desktop and compact mobile inspection. */
+@media(min-width:851px){.hero{padding-top:clamp(35px,4vw,60px);padding-bottom:45px}.hero h1{font-size:clamp(44px,4.85vw,78px)}#hero{height:clamp(280px,28vw,390px)}}
+@media(min-width:1450px){.hero{min-height:0}}
+.theory summary{cursor:pointer;font-size:13px;font-weight:700;color:#354b3e;padding:3px 0}
+.theory summary:hover{color:#245d4e}
+.theory:not([open]){padding-bottom:6px}
+.intro-text,.controls{min-width:0}
+@media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.lab-progress{display:none}.lab-intro{display:block}.lab-intro h1{font-size:clamp(30px,8.5vw,39px);overflow-wrap:anywhere}#nav{max-width:100%}.controls .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{min-width:0}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.chart-head{flex-wrap:wrap;gap:4px}.chart-head span{text-align:left}.scene-wrap{padding-bottom:9px}.theory{padding:10px 0 4px}.next{margin-top:5px}}
