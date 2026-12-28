@@ -812,3 +812,12 @@ body::before {
   line-height: 1.5;
   color: #535d63;
 }
+
+/* WCAG 2.2 AA fixes (axe-core audit): contrast of the header path, links in text. */
+.signal-page .header-center span {
+  color: #4a6a73;
+}
+.signal-page .pathway a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

@@ -474,7 +474,10 @@ function render() {
     motionButton() +
     '</div><article class="math-panel"><div><h2>' +
     tr('Modèle mathématique', 'Mathematical model') +
-    '</h2><div class="equation-sheet">' +
+    // Focusable region: long equations scroll horizontally and must be reachable by keyboard.
+    '</h2><div class="equation-sheet" tabindex="0" role="region" aria-label="' +
+    tr('Équations', 'Equations') +
+    '">' +
     (active.math ? active.math.map(f => mathSource(f, lang)).join('') : equations(active.id)) +
     '</div></div><div><h2>' +
     tr('Interprétation et limites', 'Interpretation and limitations') +

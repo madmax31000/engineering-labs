@@ -865,3 +865,9 @@ body.wb-computing .display-foot #status::before {
   outline: 2px solid #965018;
   outline-offset: 2px;
 }
+
+/* WCAG 2.5.8 target size: step actions at least 24 × 24 px. */
+.stage-actions button {
+  min-width: 24px;
+  min-height: 24px;
+}
