@@ -1,0 +1,57 @@
+# Changelog
+
+All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+versions follow [Semantic Versioning](https://semver.org/). The first public release will be **1.0.0**.
+Labels used earlier in the Git history (v0.1.0 … v1.3, 2.0) are internal development stages.
+
+## [1.0.0-rc.1] — unreleased (branch `signal-lab-v2`)
+
+### Added
+- Twelve experiments with independent benchmarks: BER vs Eb/N₀ (BPSK, QPSK, 16-QAM), raised-cosine and
+  root-raised-cosine pulses, channel equalization (ZF, MMSE, LMS), second-order PLL, FMCW range–Doppler map,
+  cell-averaging CFAR, RLS vs LMS, Butterworth design by bilinear transform, polyphase rational resampling,
+  linear prediction (Levinson–Durbin), DTMF detection with Goertzel, detection and ROC curves. Two chapters:
+  *Channel, BER & equalization* and *Detection & estimation* (82 experiments in total).
+- One indexable URL per experiment, `/signal/<id>`, generated at build with its own title, description,
+  canonical URL, `hreflang` alternates and pre-rendered content; generated `sitemap.xml`; 404 page;
+  `?lang=en|fr` URL parameter. Legacy `/signal/#<id>` links are rewritten.
+- Pedagogical metadata: five levels, prerequisite links and references for every experiment; bibliography
+  of published works.
+- Traceability matrix (`docs/TRACEABILITY.md`) and references list (`docs/REFERENCES.md`), both generated.
+- Evidence levels L1–L4 for every validation check; the validators fail on any UI option value without a case.
+- Workbench: restore a session (chain, settings, generator) from its JSON report, with strict parsing;
+  incremental computation in the Web Worker (moving the analysis block: 19 ms instead of 418 ms for
+  524,288 samples, measured in Node); worker restart after a crash; loading state; French CSV import
+  (decimal comma with `;` or tab separators).
+- Text alternatives for every chart (summary and sampled data table).
+- Strict security headers (CSP without `unsafe-inline`, `frame-ancestors 'none'`, Permissions-Policy, COOP),
+  replayed by the local server; favicon, Open Graph metadata, `robots.txt`.
+- CI: NumPy/SciPy validations with pinned versions (`--check`), Prettier, ESLint, ruff, end-to-end suite in
+  headless Chrome; actions pinned by SHA.
+- Documentation: user guide, architecture, development guide, limitations, expert review dossier,
+  contributing and security policies, issue templates.
+
+### Changed
+- Models that displayed predetermined results now compute them (Hilbert transform, SSB, envelope detector,
+  equalizer, pole–zero stability, LMS stability bound, BIBO stability); circular validation checks replaced
+  by independent references.
+- Analysis windows are periodic (SciPy convention) in experiments, STFT, Welch and workbench FFT.
+- Round 1-2-5 axis ticks; French decimal comma in metrics, axes and answers; translations completed (formal
+  “vous”, *if/otherwise* in English formulas).
+- FFT sizes longer than the signal are disabled (2048 and 8192 added so the effective size is unchanged).
+- Version numbering: 1.0.0-rc.1.
+
+### Fixed
+- Float WAV export now writes the 18-byte `fmt` chunk with `cbSize = 0`; Python/MATLAB export writes the
+  moving-average length as a number.
+- Overlapping time labels in the landing animation; formula rendering of `abs(…)`; Doppler convention
+  (closing velocity); dead code and lint findings.
+
+## Internal development stages (before 1.0.0-rc.1)
+
+All dated 2026-12-28 on `main`:
+- *v0.1.0–v0.3.0*: bilingual DSP experiments, scientific workspace, curriculum and MathML.
+- *v1.0.0 (internal)*: 70 live experiments.
+- *Validation stage*: 112 scientific benchmark cases against NumPy/SciPy.
+- *v1.2–v1.3*: real-signal WAV/CSV workbench, numerical validation, advanced analysis, serial acquisition,
+  academy problems.

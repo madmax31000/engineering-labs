@@ -1,43 +1,110 @@
-# Signal Lab — Mehdi Abdelhak
-A standalone bilingual interactive mathematics and signal processing laboratory. Explore 70 computational models across 11 subject areas, including Fourier analysis, sampling, filtering, modulation, estimation and radar. No account, external runtime API or paid dependency.
+# Signal Lab
 
-## Reproduce the results
+Signal Lab is an independent, bilingual (French / English) interactive laboratory for signal processing,
+telecommunications and radar, by Mehdi Abdelhak. It runs entirely in the browser: no account, no tracking,
+no server-side computation, no paid dependency. Version: **1.0.0-rc.1** (release candidate for the first
+public release, v1.0.0).
+
+> **En bref (FR)** — Laboratoire interactif de traitement du signal : 82 expériences en 13 chapitres, du
+> niveau découverte au niveau avancé, et un atelier qui traite vos fichiers WAV/CSV localement. Chaque
+> résultat affiché est recalculé et comparé à NumPy/SciPy ou à une solution analytique ; les preuves sont
+> publiées. Voir le [guide utilisateur](docs/USER_GUIDE.md).
+
+## What it contains
+
+**82 experiments** in 13 chapters, each with live parameters, computed metrics, charts with a text
+alternative, semantic MathML equations, stated hypotheses and limits, a level, prerequisite links and
+references. Each experiment has its own URL, `/signal/<id>`.
+
+| Chapter | Experiments |
+|---|---|
+| Fundamentals (8) | sine, phasor, energy, standard, step, symmetry, exponential, complexmix |
+| Frequency analysis (8) | fourier, series, window, ctft, stft, epicycles, dft, zeropad |
+| Digitization (7) | sampling, quantization, pcm, reconstruct, upsample, decimation, polyphase |
+| Filtering (10) | filters, fir, bandpass, notch, butterworth, chebyshev, adaptive, movingavg, rls, bilinear |
+| Linear systems (5) | convolution, stepresponse, stability, invariance, superposition |
+| Advanced transforms (5) | polezero, laplace, ztransform, haar, hilbert |
+| Analog modulation (5) | modulation, pm, dsb, ssb, envelope |
+| Digital modulation (8) | qam, ofdm, ask, fsk, bpsk, qam256, eye, hamming |
+| Noise & estimation (7) | correlation, noise, autocorrelation, wiener, kalman, psd, montecarlo |
+| Audio DSP (6) | equalizer, denoise, pitch, compressor, audiofft, goertzel |
+| Radar & radio (6) | doppler, chirp, fmcw, beamforming, matched, rangedoppler |
+| Channel, BER & equalization (4) | ber, raisedcosine, equalization, pll |
+| Detection & estimation (3) | cfar, lpc, roc |
+
+Levels: Discovery 9, Fundamentals 17, Intermediate 34, Engineer 19, Advanced 3 (`public/signal/metadata.js`).
+
+**Workbench** (`/workbench/`): import WAV (PCM 8/16/24/32-bit, float32, mono/stereo) or CSV (value-only,
+time/value with `,` `;` or tab separators, decimal comma with `;` or tab), or generate a reproducible
+synthetic signal (fixed seed); build a reorderable chain of up to 12 stages (low-/high-/band-pass, notch,
+moving average, gain, DC removal, peak normalization); inspect any node; time view, FFT, spectrogram,
+Welch-type PSD, statistics and descriptive diagnostics; export CSV, float32 WAV, JSON, Python/SciPy and
+MATLAB/Octave code; restore a session from its JSON report; print a report; optional Web Serial capture.
+Limits: 524,288 samples per channel, 32 MiB per file. Nothing leaves the browser.
+
+**Academy** (`/academy/`): eight bilingual problems linked to the experiments, progress stored locally.
+
+## Evidence (numerical verification)
+
+Figures from the published evidence files at the current commit:
+
+| Suite | Scope | Result |
+|---|---|---|
+| `scripts/validate-science.py` → [`public/signal/validation.json`](public/signal/validation.json) | every experiment, defaults, stress cases and every UI option value | 82/82 models, 223/223 cases, 172,569 observations |
+| `scripts/validate-workbench.py` → [`public/workbench/validation.json`](public/workbench/validation.json) | filters, spectra, file interchange (WAV, CSV incl. French CSV) | 34/34 scenarios, 261,256 observations |
+| `scripts/validate-advanced.py` → [`public/workbench/advanced-validation.json`](public/workbench/advanced-validation.json) | spectrogram, Welch, executed Python export | 19/19 scenarios, 78,160 observations |
+| **Total** | | **276 scenarios, 511,985 observations** (NumPy 2.2.4, SciPy 1.15.3) |
+
+Every check carries an evidence level: **L1** a NumPy/SciPy routine computes the quantity from the inputs;
+**L2** closed form, quadrature or theory reached by a different computational path; **L3** the same
+published algorithm re-coded in Python (detects coding errors, not modelling errors); **L4** property only.
+Checks by level: L1 445, L2 493, L3 119, L4 51. Strongest level per model: L1 49, L2 22, L3 9, L4 2.
+Per-experiment detail: [traceability matrix](docs/TRACEABILITY.md).
+
+This is numerical verification of idealized educational models. It is **not** experimental validation,
+instrument calibration, certification or peer review. No person or institution has reviewed or endorsed
+the project so far; independent review is invited ([expert review dossier](docs/EXPERT-REVIEW.md)).
+
+## Reproduce
+
 ```bash
-npm test                       # JS regression, exactness and smoke tests
-npm run build
-npm run dev                    # http://127.0.0.1:4173/
-python3 -m pip install numpy scipy
-npm run validate:science       # independent NumPy/SciPy/analytical benchmarks
+npm test                                   # JavaScript unit, regression and integration tests (node --test)
+npm run lint && npm run format:check       # ESLint (recommended rules) and Prettier
+npm run build                              # static site in dist/, one page per experiment, sitemap
+python3 -m pip install -r requirements.txt # numpy==2.2.4, scipy==1.15.3
+python3 scripts/validate-science.py --check
+python3 scripts/validate-workbench.py --check
+python3 scripts/validate-advanced.py --check
+node scripts/serve.mjs --dist &            # http://127.0.0.1:4173 with the production headers
+npm run e2e                                # headless Chrome/Chromium end-to-end checks
 ```
-Node.js 20+; Python and scientific packages are required only for the validation script, not the static website.
 
-**Numerical verification:** 70/70 models, 147/147 scenarios, 94,624 scalar numerical checks, including every option value offered by the interface. Each check is tagged with an evidence level — L1 external NumPy/SciPy routine, L2 independent analytic result (closed form, quadrature, theory), L3 independent re-implementation of the same algorithm, L4 property only. Strongest level per model: L1 39, L2 20, L3 9, L4 2. The [scientific evidence](public/signal/validation.json) includes observed errors, tolerances, levels and library versions. See [methodology and limitations](docs/VALIDATION.md). These are idealized educational simulations: numerical verification only, no experimental validation, no external peer review.
+Node.js ≥ 20 (Node 20 needs `node --experimental-websocket e2e/run.mjs` for the end-to-end suite; Node 22
+has `WebSocket` built in). `--check` verifies without rewriting the published evidence; without it the
+validators regenerate the JSON files. GitHub Actions runs all of the above (`.github/workflows/ci.yml`).
 
 ## Architecture
-- `public/index.html`: standalone landing page and animated signal.
-- `public/signal/`: bilingual experiments, MathML, curriculum, validation evidence and responsive UI.
-- `public/core/`: calculation and plotting functions.
-- `scripts/validate-science.py`: independent numerical benchmarks.
-- `tests/`: automated JS regressions.
 
-Static output: `dist/`. Deploy with the included Vercel configuration, on a free plan if eligible. The site has no tracking. The project is AI-assisted; authorship, models and assumptions should be reviewed before professional presentation.
+Static ES modules, no runtime dependency. `public/core/` (DSP, plotting, chart text alternatives),
+`public/signal/` (experiment models, routing, curriculum, metadata, bibliography), `public/workbench/`
+(file engine, memoised computation in a Web Worker, configuration, exports, serial), `scripts/`
+(build, local server, model export, Python validators), `tests/`, `e2e/`. Details:
+[ARCHITECTURE](docs/ARCHITECTURE.md). Security: strict Content-Security-Policy and related headers in
+`vercel.json` ([SECURITY](SECURITY.md)).
 
-## Real-signal workbench
-Open `/workbench/` to load a WAV or CSV measurement and apply a reorderable, bypassable chain of up to 12 stages: low-pass, high-pass, band-pass, notch, moving average, gain, DC removal, peak normalization. A Web Worker computes the results locally. Time views preserve narrow peaks with min/max decimation. FFT block and window are selectable. Export a comparison CSV, mono float32 WAV, or JSON processing metadata. No file leaves the browser.
+## Documentation
 
-WAV: PCM 8/16/24/32-bit or IEEE float32, mono/stereo; selected channel or average. CSV: value-only (enter sample rate before import), uniform time_s/value (comma, semicolon or tab separators; decimal comma accepted with semicolon or tab, as in French spreadsheet exports; a comma-separated file always treats the comma as the column separator), or an exported time_s/input/output file. Time interval tolerance is 0.1%; irregular inputs are rejected rather than silently resampled. Maximum 524,288 samples/channel, 32 MiB/file. WAV export requires an integer sample rate. The demo is synthetic, not a sensor recording.
+[User guide](docs/USER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) ·
+[Validation methodology](docs/VALIDATION.md) · [Traceability matrix](docs/TRACEABILITY.md) ·
+[References](docs/REFERENCES.md) · [Limitations](docs/LIMITATIONS.md) · [Expert review](docs/EXPERT-REVIEW.md) ·
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-`npm run validate:workbench`: 34 reference scenarios (including a French decimal-comma CSV written by Python) and 261,256 numerical observations compared against SciPy/NumPy. See [workbench evidence](public/workbench/validation.json) and [validation scope](docs/VALIDATION.md). These do not replace physical calibration or independent scientific review.
+## Development note
 
-## Advanced workbench and learning
-- Select any DSP graph node to analyze/export that prefix of the chain; drag to reorder or use accessible arrow buttons.
-- Four synthetic generators (sine, two-tone, linear chirp, impulse) with deterministic uniform noise.
-- One-sided power-density spectrogram and block-averaged Welch-type PSD; periodic Hann, no detrending, explicit hop, up to 160 blocks. For long records the blocks may be spaced with gaps; the visualization is a sampled representation, not a complete time-frequency record. PSD units are input-unit²/Hz.
-- Crest factor, absolute-threshold fraction, sign crossings; these are descriptive features, not a validated defect detector.
-- Python/SciPy and MATLAB/Octave function exports use the selected chain's coefficients and zero initial conditions. Python is numerically tested. MATLAB/Octave output is generated but has not been executed in this environment.
-- Print-ready report; choose Save as PDF in the browser. Eight bilingual learning problems with local progress at `/academy/`.
-- Optional Web Serial capture (115200 baud, one numeric value per line, up to 10,000 samples) with an Arduino Uno example. Explicit user permission is required and support depends on browser/platform. Nominal sample rate; uncalibrated ADC codes; physical timing, jitter and acquisition have not been verified on hardware.
+Development used AI coding assistants. Every displayed result is checked by the automated suites described
+above, and the limits of that checking are documented in [LIMITATIONS](docs/LIMITATIONS.md). Independent
+expert review is invited: see [EXPERT-REVIEW](docs/EXPERT-REVIEW.md).
 
-`npm run validate:advanced`: 19 independent scenarios, 78,160 observations, SciPy spectrogram/Welch and executed Python export. [Evidence](public/workbench/advanced-validation.json). Total: 200 numerical scenarios, 434,040 observations across the three validation suites. These are comparisons against numerical references, not independent peer review or instrument calibration.
+## Licence
 
-References: [SciPy Welch](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html), [SciPy spectrogram](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.spectrogram.html), [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API).
+Licence: to be decided by the owner. No licence file is published yet.

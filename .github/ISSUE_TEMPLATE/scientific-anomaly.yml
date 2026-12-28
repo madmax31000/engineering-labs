@@ -1,0 +1,48 @@
+name: Scientific anomaly
+description: An equation, convention, result, hypothesis, reference or validation that seems wrong.
+labels: [scientific-anomaly]
+body:
+  - type: input
+    id: experiment
+    attributes:
+      label: Experiment id or page URL
+      placeholder: e.g. cfar or https://engineering-labs-bay.vercel.app/signal/cfar
+    validations:
+      required: true
+  - type: dropdown
+    id: item
+    attributes:
+      label: What is affected
+      options: [Equations, Conventions or units, Hypotheses or limits, Numerical result, Validation method or tolerance, References, Pedagogical text, Translation]
+    validations:
+      required: true
+  - type: textarea
+    id: parameters
+    attributes:
+      label: Parameters used
+      description: Values of the sliders and choices (defaults if unchanged).
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed vs expected
+      description: What Signal Lab shows and what you expected, with numbers if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference
+      description: Book, article or derivation supporting the expected result.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity (see docs/EXPERT-REVIEW.md)
+      options: [Critical, Major, Minor, Suggestion]
+    validations:
+      required: true
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: I agree to be credited by name for this report.
