@@ -196,3 +196,12 @@ body {
   font-size: 13px;
   color: #535d63;
 }
+
+/* WCAG 1.4.1: links inside running text are underlined, not distinguished by colour alone. */
+.ac-lesson p a,
+.ac-lesson li a,
+.ac-lab p a,
+.ac-lab li a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
