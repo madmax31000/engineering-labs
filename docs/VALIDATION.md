@@ -69,3 +69,9 @@ Changes from 1.x:
 - **Mutation check of the validator**: six deliberate faults (Hilbert sign, SSB sideband sign, equalizer Q, Kalman gain, symmetric window, RC detector rectification) were each injected in a scratch copy; every one made the validation fail.
 
 Still not claimed: experimental validation on hardware, external peer review, certification. L3/L4 models remain the weakest evidence and are listed above.
+
+### 2.0 — Workbench, interchange and CI
+
+- Workbench suite: **34 scenarios, 261,256 numerical observations** (one new: a French spreadsheet CSV — `;` columns, decimal comma, accented header — written by Python and parsed by the JavaScript importer). Advanced suite unchanged: 19 scenarios, 78,160 observations. Total across the three suites: **200 scenarios, 434,040 observations**.
+- GitHub Actions runs the three suites with pinned `numpy==2.2.4` and `scipy==1.15.3` (`requirements.txt`) in `--check` mode: any mismatch, or any model option without a validation case, fails the build. An injected window fault in each engine was confirmed to fail its job.
+- Scope is unchanged: these are comparisons against independent numerical and analytical references, not peer review or physical instrument calibration.
