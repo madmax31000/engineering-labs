@@ -66,10 +66,10 @@ TBT de l'accueil 2,8 s ; doc périmée (« 8 problèmes », « Chromium seul »)
 
 ## 5. Limitations restantes (non bloquantes, documentées)
 
-1. **CI GitHub non exécutée** : la session n'a pas d'identifiants GitHub ; le push doit être fait par le propriétaire.
+1. CI GitHub : verte sur les 3 jobs (voir §7).
 2. En-têtes de sécurité vérifiés localement seulement (à confirmer après déploiement par `curl -I`).
 3. Safari/WebKit, appareils mobiles réels et lecteurs d'écran non testés ; pas d'audit WCAG indépendant.
-4. Pages d'expérience : TBT mobile ~900 ms (tous les modèles sont analysés au chargement).
+4. Pages d'expérience : TBT mobile 630–930 ms (premier calcul de mise en page, analysé dans `docs/QUALITY.md`).
 5. 5 modèles ont pour preuve la plus forte une réimplémentation (L3) : compressor, epicycles, quantization,
    reconstruct, step.
 6. Pas de revue scientifique ni pédagogique externe ; traductions non relues par un locuteur natif.
@@ -91,22 +91,32 @@ TBT de l'accueil 2,8 s ; doc périmée (« 8 problèmes », « Chromium seul »)
 | 9 | Animations | 7 | 7 | inchangé (couche statique mise en cache) |
 | 10 | Architecture | 6 | 7,5 | modules de recherche en greffons, catalogue et pages générés ; `reference.js` monolithique |
 | 11 | Qualité du code | 6 | 8 | ESLint, ruff, Prettier, mutation, e2e ; pas de types |
-| 12 | Performances | 8 | 8 | accueil 99–100 ; pages d'expérience TBT ~900 ms |
+| 12 | Performances | 8 | 8 | accueil 99–100 ; pages d'expérience 78–84, TBT 630–930 ms |
 | 13 | Sécurité | 8 | 8 | CSP stricte, 0 violation locale ; prod non vérifiée |
 | 14 | Accessibilité | 6 | 8 | axe 0/87 ; pas de lecteur d'écran ni d'audit indépendant |
 | 15 | Mobile / navigateurs | 6 | 7 | Firefox 83 pages ; Safari et appareils réels non testés |
 | 16 | Documentation | 7 | 9 | 14 documents dont 2 générés ; licence absente |
 | 17 | Traductions | 8 | 8 | garde-fou automatique ; pas de relecture native |
 | 18 | Originalité | 6 | 7 | preuve et traçabilité visibles par expérience |
-| 19 | Reproductibilité | 9 | 9 | versions épinglées, `--check` ; CI pas encore exécutée sur GitHub |
+| 19 | Reproductibilité | 9 | 9,5 | versions épinglées, `--check`, CI verte sur GitHub (Node 22, Python 3.12) ; pas de build reproductible au bit près |
 | 20 | Valeur recruteurs | 6 | 7 | site complet et documenté ; licence absente |
-| | **Moyenne** | **6,9** | **7,9** | |
+| | **Moyenne** | **6,9** | **7,9** (7,925) | |
 
 ## 7. Dernier commit et GitHub Actions
 
-Voir `git log -1` sur `signal-lab-v2` (le commit qui ajoute ce rapport). **GitHub Actions n'a pas été
-exécuté** : `git push` échoue dans cette session (« could not read Username »). Aucun résultat de CI n'est
-donc revendiqué.
+Branche poussée par le propriétaire le 29/12/2026. Historique des exécutions GitHub Actions (workflow
+« Validate », jobs `tests`, `science`, `e2e`) :
+
+| Exécution | Commit | Résultat | Cause / correction |
+|---|---|---|---|
+| 52417743514 | `95c4d1b` | échec (`tests`) | Node 22 : `node --test tests/` résout `tests` comme un module → motif `tests/*.test.js` |
+| 52418219405 | `48e4d85` | succès (3/3) | avertissement : actions en Node 20 dépréciées |
+| 52418503388 | `e87f7aa` | succès (3/3) | actions passées en checkout v7.0.1, setup-node v7.2.0, setup-python v7.1.0 (épinglées par SHA) |
+| 52420014757 | `e343a30` | succès (3/3) | — |
+
+Le résultat du dernier commit (celui qui ajoute cette section) est visible dans l'onglet Actions.
+Vercel a construit une prévisualisation de la branche (statut « success ») ; elle est protégée par
+l'authentification Vercel, donc ses en-têtes n'ont pas pu être vérifiés depuis la session.
 
 ## 8. Procédure de publication (décisions du propriétaire)
 

@@ -30,17 +30,17 @@ node scripts/serve.mjs                     # http://127.0.0.1:4173 avec les en-t
 - Docs : README, ARCHITECTURE, USER_GUIDE, DEVELOPMENT, VALIDATION, LIMITATIONS, EXPERT-REVIEW, REFERENCES, TRACEABILITY, CHANGELOG, CONTRIBUTING, SECURITY, QUALITY, RELEASE-REPORT-1.0.0-rc.1 (rapport final et grille des 20 critères).
 
 ## Anomalies ouvertes
-- Push impossible depuis la session (pas d'identifiants GitHub) : la CI GitHub n'a pas encore tourné.
 - Safari non testable sur cette machine (Linux) ; pas de lecteur d'écran réel testé.
 - 5 modèles dont la preuve la plus forte est L3 (réimplémentation) : compressor, epicycles, quantization, reconstruct, step.
 - Licence : décision du propriétaire.
 - TBT des pages d'expérience (~900 ms mobile) : tous les modèles sont analysés au chargement (piste : chargement par chapitre).
 
 ## Prochaine action prioritaire
-1. Le propriétaire pousse la branche : `git push -u origin signal-lab-v2`, puis vérifier GitHub Actions (jobs tests, science, e2e).
+1. Branche poussée ; CI verte (run 52420014757 sur e343a30, jobs tests/science/e2e). Prévisualisation Vercel construite (protégée par SSO : vérifier les en-têtes connecté).
 2. Contre-audit externe, puis tag v1.0.0 et déploiement (hors session).
 
 ## Journal
+- rc.1 en CI — correctif `node --test` (Node 22), actions Node 24 épinglées, analyse TBT documentée.
 - rc.1 finalisée — en-tête commun, 256-QAM mesurée, Haar (PyWavelets), chemins indépendants sine/phasor/exponential/doppler, mutation, rapport final.
 - rc.1 — 12 expériences, URL indexables, lint, e2e, a11y, perf, docs, TP, mobile (voir CHANGELOG.md).
 - rc.1 en cours — numérotation 1.0.0-rc.1 ; lots A et B terminés (voir `git log main..signal-lab-v2`).
