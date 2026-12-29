@@ -13,7 +13,7 @@
 | `npm run dev` | Serve `public/` on http://127.0.0.1:4173 with the production headers |
 | `npm run build` | Build `dist/` (82 experiment pages, catalogue, sitemap) |
 | `npm run serve:dist` | Serve `dist/` like Vercel (`cleanUrls`, 404 page) |
-| `npm test` | `node --test tests/` |
+| `npm test` | `node --test tests/*.test.js` (portable Node 20 → 22+) |
 | `npm run lint` / `npm run format:check` / `npm run format` | ESLint / Prettier |
 | `npm run e2e` | End-to-end checks against a running server (`BASE`, default http://127.0.0.1:4173) |
 | `python3 scripts/validate-science.py [--check]` | Experiment validation (writes `public/signal/validation.json` unless `--check`) |
