@@ -1,10 +1,18 @@
 export function plot(
   canvas,
   series,
-  { xlim, ylim, xlabel = 't (s)', ylabel = '', scatter = false, equal = false, decimal = '.' } = {}
+  {
+    xlim,
+    ylim,
+    xlabel = 't (s)',
+    ylabel = '',
+    scatter = false,
+    equal = false,
+    decimal = '.',
+    size // optional [width, height] already measured by the caller (avoids a forced layout)
+  } = {}
 ) {
-  const width = canvas.clientWidth,
-    height = canvas.clientHeight;
+  const [width, height] = size || [canvas.clientWidth, canvas.clientHeight];
   if (!width || !height) return;
   const dpr = Math.min(devicePixelRatio || 1, 2);
   canvas.width = width * dpr;

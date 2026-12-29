@@ -28,9 +28,14 @@ measurements** on one Linux machine, not field data (the site collects no analyt
 | `/workbench/` | 86 | 2.3 s | 470 ms | 0 |
 | `/academy/` | 91 | 2.0 s | 320 ms | 0 |
 
-The experiment pages were measured while two other heavy processes ran (TBT inflated); the lab still
-parses every model on load, which is the main remaining TBT cost. LCP ≤ 2.5 s and CLS ≤ 0.1 hold on
-all measured pages.
+Re-measured on an idle machine: `/signal/fourier` 82–84 (TBT 630–680 ms), `/signal/rangedoppler` 78
+(TBT 920–930 ms). Analysis (Chrome CPU profile and `Performance.getMetrics`, CPU ×4): script evaluation
+of all models is small (≈ 50 ms); the cost is the first style/layout pass (≈ 1 s at ×4 for ~780 elements)
+and the hero scene drawing (≈ 250 ms at ×4). Hiding MathML, the navigation, the hidden data tables, the
+scene or the charts one at a time does not change the layout cost beyond run-to-run noise: it is a
+distributed first-layout cost, partly environmental (headless Linux font resolution), with no single
+fix. Chart sizes are now read in one pass before drawing (one layout per update instead of one per
+chart); no measurable TBT change. LCP ≤ 2.5 s and CLS ≤ 0.1 hold on all measured pages.
 
 **Interaction latency (proxy for INP):** for each of the 81 experiments with a slider, time from the
 `input` event to the next frame (median of 5), desktop CPU without throttling: median 49 ms, maximum

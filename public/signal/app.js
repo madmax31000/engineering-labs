@@ -575,10 +575,16 @@ function update() {
       )
       .join('');
   }
+  // Read every canvas size in one layout pass, then draw, then write the DOM: interleaving
+  // reads and writes forced one synchronous layout per chart.
+  const canvases = r.plots.map((_, i) => $('chart-' + i)),
+    sizes = canvases.map(c => [c.clientWidth, c.clientHeight]);
+  r.plots.forEach((p, i) =>
+    plot(canvases[i], p.series, { ...p.opts, decimal: lang === 'fr' ? ',' : '.', size: sizes[i] })
+  );
   r.plots.forEach((p, i) => {
-    plot($('chart-' + i), p.series, { ...p.opts, decimal: lang === 'fr' ? ',' : '.' });
     // Text alternative: summary on the canvas, sampled values in a hidden table.
-    $('chart-' + i).setAttribute('aria-label', chartSummary(p, lang));
+    canvases[i].setAttribute('aria-label', chartSummary(p, lang));
     $('chart-data-' + i).innerHTML = chartTable(p, lang);
   });
   drawScene();

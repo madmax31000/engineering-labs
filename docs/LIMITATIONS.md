@@ -41,8 +41,8 @@ This list is kept deliberately explicit. Numbers refer to the evidence published
   are not tested. Web Serial is available in Chromium-based browsers only. See `docs/QUALITY.md`.
 - Accessibility: axe-core (WCAG 2.2 A/AA rule sets) reports no violation on 87 pages, but no test with a
   real screen reader and no independent WCAG conformance audit has been performed.
-- Performance: experiment pages parse every model on load (Lighthouse mobile TBT up to ~900 ms measured
-  under load); four experiments take 100–140 ms per interaction on desktop.
+- Performance: experiment pages have a Lighthouse mobile TBT of 630–930 ms (first style/layout pass,
+  analysed in `docs/QUALITY.md`); four experiments take 100–140 ms per interaction on desktop.
 - Core Web Vitals have not been measured on real users (no analytics by design).
 
 ## Project
