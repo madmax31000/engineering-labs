@@ -2,6 +2,7 @@
 // experiment (dist/signal/<id>.html, served as /signal/<id> with cleanUrls),
 // with its own title, description, canonical URL and pre-rendered content.
 import { cp, rm, readFile, writeFile } from 'node:fs/promises';
+import { quizHTML, scoreText } from '../public/academy/quiz.js';
 import { makeModules } from '../public/signal/experiments.js';
 import { navHTML, experimentHTML, viewKey, ordered } from '../public/signal/views.js';
 
@@ -63,6 +64,16 @@ export function indexPrerender(template, modules) {
   );
 }
 
+export function academyPage(template) {
+  const lessons = '<div id="lessons"></div>',
+    score = '<strong id="score"></strong>';
+  if (!template.includes(lessons) || !template.includes(score))
+    throw Error('Missing academy quiz slots');
+  return template
+    .replace(score, () => '<strong id="score">' + scoreText(0, 'fr') + '</strong>')
+    .replace(lessons, () => '<div id="lessons" data-lang="fr">' + quizHTML('fr') + '</div>');
+}
+
 export function sitemap(modules) {
   const urls = [
     '/',
@@ -81,6 +92,10 @@ export function sitemap(modules) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   await rm('dist', { recursive: true, force: true });
   await cp('public', 'dist', { recursive: true });
+  await writeFile(
+    'dist/academy/index.html',
+    academyPage(await readFile('public/academy/index.html', 'utf8'))
+  );
   const modules = ordered(makeModules((a, b) => a));
   const template = await readFile('public/signal/index.html', 'utf8');
   const ids = new Set();

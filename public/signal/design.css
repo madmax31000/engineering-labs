@@ -757,6 +757,9 @@ body::before {
     row-gap: 7px !important;
   }
   .sl-header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     white-space: nowrap;
   }
 }

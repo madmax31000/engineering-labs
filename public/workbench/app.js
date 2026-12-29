@@ -1,5 +1,5 @@
 import { VERSION } from '../core/version.js';
-import { plot } from '../core/plot.js';
+import { plotSteps } from '../core/plot.js';
 import {
   MAX_FILE,
   MAX_STAGES,
@@ -592,7 +592,7 @@ function renderResult(r) {
   while (!steps.next().done);
 }
 let renderToken = 0;
-/** First drawing of a worker result: one chart per task, so no single task blocks input for long. */
+/** First drawing of a worker result: yield between series, so no single task blocks input for long. */
 function renderProgressively(r) {
   const mine = ++renderToken,
     steps = renderSteps(r);
@@ -627,6 +627,7 @@ function* renderSteps(r) {
     div.append(span, strong, small);
     $('stats').append(div);
   }
+  yield;
   const colors = ['#84b1cc', '#f9ba76'];
   const series = r.waves.map((data, i) => ({
     data,
@@ -634,7 +635,7 @@ function* renderSteps(r) {
     width: i === 0 ? 1 : 1.55,
     alpha: i === 0 ? 0.8 : 1
   }));
-  plot($('wave'), series, {
+  yield* plotSteps($('wave'), series, {
     decimal: lang === 'fr' ? ',' : '.',
     xlabel: 't (s)',
     ylabel: u
@@ -654,7 +655,7 @@ function* renderSteps(r) {
   let peakDb = -240;
   for (const c of curves) for (const p of c.data) if (p.x <= fmax) peakDb = Math.max(peakDb, p.y);
   const top = Math.ceil(peakDb / 10) * 10;
-  plot($('spectrum'), curves, {
+  yield* plotSteps($('spectrum'), curves, {
     decimal: lang === 'fr' ? ',' : '.',
     xlim: [0, fmax],
     ylim: [top - span, top],
@@ -793,7 +794,8 @@ function* advancedSteps(r) {
   img.height = a.bins;
   const ic = img.getContext('2d'),
     pixels = ic.createImageData(a.frames, a.bins);
-  for (let j = 0; j < a.frames; j++)
+  for (let j = 0; j < a.frames; j++) {
+    if (j && j % 16 === 0) yield;
     for (let k = 0; k < a.bins; k++) {
       const v = Math.max(
         0,
@@ -805,6 +807,7 @@ function* advancedSteps(r) {
       pixels.data[p + 2] = Math.round(50 + 65 * Math.sin(Math.PI * v));
       pixels.data[p + 3] = 255;
     }
+  }
   ic.putImageData(pixels, 0, 0);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(img, left, top, cw, ch);
@@ -854,7 +857,7 @@ function* advancedSteps(r) {
   let pmax = -2400;
   for (const c of curves) for (const p of c.data) pmax = Math.max(pmax, p.y);
   const hi = Math.ceil(pmax / 10) * 10;
-  plot($('psd'), curves, {
+  yield* plotSteps($('psd'), curves, {
     decimal: lang === 'fr' ? ',' : '.',
     xlim: [0, source.fs / 2],
     ylim: [hi - 120, hi],
