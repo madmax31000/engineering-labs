@@ -51,7 +51,7 @@
           >Méthodologie</a
         ><a href="../academy/" data-fr="Parcours" data-en="Learning">Parcours</a>
       </nav>
-      <div class="sl-languages" aria-label="Language">
+      <div class="sl-languages" aria-label="Langue" data-label-fr="Langue" data-label-en="Language">
         <button id="fr" aria-pressed="true">FR</button
         ><button id="en" aria-pressed="false">EN</button>
       </div>
@@ -360,7 +360,13 @@
                 </select>
               </div>
             </div>
-            <canvas id="spectrogram" role="img" aria-label="Spectrogram"></canvas>
+            <canvas
+              id="spectrogram"
+              role="img"
+              aria-label="Spectrogramme"
+              data-label-fr="Spectrogramme"
+              data-label-en="Spectrogram"
+            ></canvas>
             <div id="tf-info" class="wb-fft-info"></div>
           </div>
           <div class="wb-chart">
@@ -373,7 +379,13 @@
                 >
               </h3>
             </div>
-            <canvas id="psd" role="img" aria-label="Power spectral density"></canvas>
+            <canvas
+              id="psd"
+              role="img"
+              aria-label="Densité spectrale de puissance"
+              data-label-fr="Densité spectrale de puissance"
+              data-label-en="Power spectral density"
+            ></canvas>
             <p class="wb-fft-info">
               <span
                 data-fr="Hann périodique, sans retrait de moyenne, unités²/Hz ; moyenne des périodogrammes."

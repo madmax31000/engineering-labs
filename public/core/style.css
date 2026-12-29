@@ -498,8 +498,13 @@ input[type='range'] {
 .back {
   font-size: 12px;
   color: #596b62;
-  margin: 0 8px 19px;
+  margin: -4px 8px 15px; /* same text position as before the 24 px minimum height */
   font-weight: 650;
+  /* WCAG 2.2 target size: at least 24 px tall */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  align-self: flex-start;
 }
 .side-label {
   font:

@@ -206,6 +206,9 @@ function showError(id, code) {
 function updateLabels() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-fr]').forEach(e => (e.textContent = e.dataset[lang]));
+  document
+    .querySelectorAll('[data-label-fr]')
+    .forEach(e => e.setAttribute('aria-label', e.dataset[lang === 'fr' ? 'labelFr' : 'labelEn']));
   for (const l of ['fr', 'en']) $(l).setAttribute('aria-pressed', String(l === lang));
   $('file').setAttribute(
     'aria-label',
@@ -562,6 +565,7 @@ function receive(e) {
   workerFailures = 0;
   setBusy(false);
   if (r.error) {
+    renderToken++; // a drawing of the previous result must not resume
     result = null;
     processError = r.error;
     showError('process-error', processError);
@@ -578,10 +582,24 @@ function receive(e) {
     return;
   }
   result = r;
-  renderResult(r);
+  renderProgressively(r);
   setExport(true);
 }
+/** Draws a result synchronously (language change, resize, chain edits). */
 function renderResult(r) {
+  renderToken++; // cancels a progressive drawing still in flight
+  const steps = renderSteps(r);
+  while (!steps.next().done);
+}
+let renderToken = 0;
+/** First drawing of a worker result: one chart per task, so no single task blocks input for long. */
+function renderProgressively(r) {
+  const mine = ++renderToken,
+    steps = renderSteps(r);
+  const next = () => mine === renderToken && !steps.next().done && setTimeout(next, 0);
+  next();
+}
+function* renderSteps(r) {
   const names = [
       tr('Moyenne', 'Mean'),
       'RMS',
@@ -621,6 +639,7 @@ function renderResult(r) {
     xlabel: 't (s)',
     ylabel: u
   });
+  yield;
   const curves = r.spectra.map((s, i) => ({
     data: Array.from(s.amplitude, (v, k) => ({
       x: k * s.df,
@@ -656,12 +675,14 @@ function renderResult(r) {
     fmt(source.origin + (a.start + a.n) / source.fs, 6) +
     ' s · ' +
     ($('window').value === 'hann' ? 'Hann' : tr('Rectangulaire', 'Rectangular'));
+  yield;
+  yield* advancedSteps(r);
+  // Last, so "complete" means every chart and text of this result is drawn.
   $('status').textContent =
     tr('Calcul terminé · ', 'Processing complete · ') +
     activeStages().filter(s => !s.bypass).length +
     ' ' +
     tr('opération(s)', 'operation(s)');
-  renderAdvanced(r);
 }
 function download(data, type, ext, name) {
   const blob = new Blob([data], { type }),
@@ -749,7 +770,7 @@ $('export-json').onclick = () => {
     'json'
   );
 };
-function renderAdvanced(r) {
+function* advancedSteps(r) {
   const a = r.tf[1],
     canvas = $('spectrogram'),
     dpr = Math.min(devicePixelRatio || 1, 2),
@@ -824,6 +845,7 @@ function renderAdvanced(r) {
       'couleur : −80 à 0 dB relatifs au maximum de densité',
       'color: −80 to 0 dB relative to maximum density'
     );
+  yield;
   const curves = r.tf.map((v, i) => ({
     data: Array.from(v.psd, (p, k) => ({ x: k * v.df, y: 10 * Math.log10(Math.max(1e-240, p)) })),
     color: ['#84b1cc', '#f9ba76'][i],

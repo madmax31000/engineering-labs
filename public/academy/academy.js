@@ -1,7 +1,7 @@
 import { labs, fill } from './labs.js';
 import { LEVELS } from '../signal/metadata.js';
 import { bibliography } from '../signal/bibliography.js';
-import { makeModules } from '../signal/experiments.js';
+import { catalog } from '../signal/catalog.js'; // names only: the models are not needed here
 const questions = [
   [
     'sampling',
@@ -126,6 +126,9 @@ function render() {
   const l = lang === 'fr' ? 0 : 1;
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-fr]').forEach(e => (e.textContent = e.dataset[lang]));
+  document
+    .querySelectorAll('[data-label-fr]')
+    .forEach(e => e.setAttribute('aria-label', e.dataset[lang === 'fr' ? 'labelFr' : 'labelEn']));
   for (const x of ['fr', 'en']) $(x).setAttribute('aria-pressed', String(x === lang));
   const count = questions.filter((q, i) => answers[i] === q[4]).length;
   $('score').textContent =
@@ -206,9 +209,7 @@ const block = (title, ...content) => {
 /** Practical labs grouped by level; texts in the page language. */
 function renderLabs() {
   const l = lang === 'fr' ? 0 : 1,
-    names = Object.fromEntries(
-      makeModules((a, b) => (lang === 'fr' ? a : b)).map(m => [m.id, m.name[l]])
-    );
+    names = Object.fromEntries(catalog.map(m => [m.id, m.name[l]]));
   const count = labs.filter(x => done[x.id]).length;
   $('labs-score').textContent =
     count + ' / ' + labs.length + ' ' + tr('travaux pratiques terminés', 'labs completed');

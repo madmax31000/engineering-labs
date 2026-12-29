@@ -82,3 +82,32 @@ test('French descriptions use the formal imperative (vous)', () => {
     []
   );
 });
+
+test('static accessible names are French by default and carry their English variant', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const f of [
+    'index.html',
+    'signal/index.html',
+    'workbench/index.html',
+    'academy/index.html'
+  ]) {
+    const html = readFileSync(new URL('../public/' + f, import.meta.url), 'utf8').replace(
+      /\s+/g,
+      ' '
+    );
+    for (const [, attrs] of html.matchAll(/<[a-z]+ ([^>]*aria-label="[^"]*"[^>]*)>/g)) {
+      const get = k => attrs.match(new RegExp(`(?:^| )${k}="([^"]*)"`))?.[1];
+      // A label the page script never rewrites must be French; a translated one names both.
+      if (get('data-label-fr') !== undefined) {
+        assert.equal(get('aria-label'), get('data-label-fr'), f + ': ' + attrs);
+        assert.ok(get('data-label-en'), f + ': missing data-label-en: ' + attrs);
+      }
+      assert.ok(
+        !['Language', 'Experiments', 'Spectrogram', 'Power spectral density'].includes(
+          get('aria-label')
+        ),
+        f + ': English accessible name on a French page: ' + attrs
+      );
+    }
+  }
+});

@@ -123,6 +123,12 @@ body {
   padding: 14px 0;
   font: 12px monospace;
 }
+.ac-level-nav a {
+  /* WCAG 2.2 target size: at least 24 px tall */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
 .ac-level-nav a,
 .ac-lab a {
   color: #965018;
