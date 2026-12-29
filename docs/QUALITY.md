@@ -12,7 +12,7 @@ measurements** on one Linux machine, not field data (the site collects no analyt
 | Static analysis JS (ESLint 10, recommended rules + eqeqeq) | `npm run lint` | 0 finding |
 | Static analysis Python (ruff, pyflakes rules) | `ruff check --select F,E9 scripts` | 0 finding |
 | Formatting (Prettier 3.4.2) | `npm run format:check` | clean |
-| Scientific validation | `python3 scripts/validate-science.py --check` | 82/82 models, 226/226 cases, 173,735 observations |
+| Scientific validation | `python3 scripts/validate-science.py --check` | 82/82 models, 226/226 cases, 175,662 observations |
 | Workbench / advanced validation | `validate-workbench.py`, `validate-advanced.py` | 34 and 19 scenarios pass |
 | Targeted mutation testing | `npm run mutation` | 7/7 injected faults detected |
 | End-to-end (headless Chrome, CDP) | `npm run e2e` | all checks pass: 82 experiment pages, routing, academy, workbench import/export/restore; 0 CSP violation, 0 console error |

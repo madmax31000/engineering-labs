@@ -60,9 +60,9 @@ Every comparison is tagged with an evidence level, recorded per check in [valida
 
 | Level | Meaning | Models whose strongest check is at this level |
 |---|---|---|
-| L1 external library | NumPy/SciPy/PyWavelets routine computing the quantity from the inputs | 51 |
-| L2 analytic, independent | closed form, quadrature or theory reached by a different computational path | 22 |
-| L3 re-implementation | the same published algorithm re-coded in Python: detects coding errors, **not** modelling errors | 9: compressor, doppler, epicycles, exponential, phasor, quantization, reconstruct, sine, step |
+| L1 external library | NumPy/SciPy/PyWavelets routine computing the quantity from the inputs | 52 |
+| L2 analytic, independent | closed form, quadrature or theory reached by a different computational path | 25 |
+| L3 re-implementation | the same published algorithm re-coded in Python: detects coding errors, **not** modelling errors | 5: compressor, epicycles, quantization, reconstruct, step (sine, exponential, phasor and doppler gained ODE / matrix-exponential / exact-geometry checks in rc.1) |
 | L4 property only | invariants (perfect reconstruction, energy, uniqueness) | 0 (haar and qam256 were raised to L1 in rc.1) |
 
 Changes from the internal development stages:
@@ -83,13 +83,13 @@ Still not claimed: experimental validation on hardware, external peer review, ce
 
 | Suite | Result |
 |---|---|
-| Experiments (`validate-science.py`) | 82/82 models, 226/226 cases, 173,735 numerical observations, every UI option value covered |
+| Experiments (`validate-science.py`) | 82/82 models, 226/226 cases, 175,662 numerical observations, every UI option value covered |
 | Workbench (`validate-workbench.py`) | 34/34 scenarios, 261,256 observations |
 | Advanced workbench (`validate-advanced.py`) | 19/19 scenarios, 78,160 observations |
-| Total | 279 scenarios, 513,151 observations (NumPy 2.2.4, SciPy 1.15.3, PyWavelets 1.8.0) |
+| Total | 279 scenarios, 515,078 observations (NumPy 2.2.4, SciPy 1.15.3, PyWavelets 1.8.0) |
 
-Checks by level: L1 453, L2 505, L3 119, L4 53. Strongest level per model: L1 51, L2 22, L3 9
-(compressor, doppler, epicycles, exponential, phasor, quantization, reconstruct, sine, step), L4 0. Per-experiment checks, errors and tolerances: [TRACEABILITY.md](TRACEABILITY.md).
+Checks by level: L1 454, L2 509, L3 119, L4 53. Strongest level per model: L1 52, L2 25, L3 5
+(compressor, epicycles, quantization, reconstruct, step), L4 0. Per-experiment checks, errors and tolerances: [TRACEABILITY.md](TRACEABILITY.md).
 
 **Twelve experiments added for 1.0.0** (`public/signal/research/`, validators in `scripts/science/`). Each
 was mutation-checked: one injected fault per model made the validator exit with code 1.

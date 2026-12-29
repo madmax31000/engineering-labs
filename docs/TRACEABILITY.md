@@ -10,13 +10,13 @@ This is numerical verification of the displayed observables, not experimental va
 
 | # | Experiment | Level | Validation cases | Checks (L1/L2/L3/L4) | Strongest | Worst abs. error | Unit-test files |
 |---|---|---|---|---|---|---|---|
-| 1 | [Sinusoidal signal](#sine) (`sine`) | Discovery | 1 | 0/0/1/0 | L3 | 1.1e-16 | advanced.test.js, config.test.js, research-comms.test.js, research-estimation.test.js |
-| 2 | [Complex phasor](#phasor) (`phasor`) | Discovery | 1 | 0/0/1/0 | L3 | 0.0e+0 | — |
+| 1 | [Sinusoidal signal](#sine) (`sine`) | Discovery | 1 | 0/1/1/0 | L2 | 1.9e-11 | advanced.test.js, config.test.js, research-comms.test.js, research-estimation.test.js |
+| 2 | [Complex phasor](#phasor) (`phasor`) | Discovery | 1 | 1/0/1/0 | L1 | 0.0e+0 | — |
 | 3 | [Energy & power](#energy) (`energy`) | Discovery | 1 | 0/1/1/0 | L2 | 4.4e-16 | — |
 | 4 | [Standard waveforms](#standard) (`standard`) | Fundamentals | 3 | 6/3/0/0 | L1 | 2.2e-15 | — |
 | 5 | [Step and impulse](#step) (`step`) | Discovery | 1 | 0/0/2/0 | L3 | 0.0e+0 | — |
 | 6 | [Parity and symmetry](#symmetry) (`symmetry`) | Discovery | 1 | 0/2/0/0 | L2 | 1.1e-16 | — |
-| 7 | [Damped exponential](#exponential) (`exponential`) | Discovery | 1 | 0/0/2/0 | L3 | 1.1e-16 | — |
+| 7 | [Damped exponential](#exponential) (`exponential`) | Discovery | 1 | 0/2/2/0 | L2 | 8.2e-12 | — |
 | 8 | [Interference & beats](#complexmix) (`complexmix`) | Fundamentals | 1 | 0/1/0/0 | L2 | 5.5e-14 | — |
 | 9 | [Fourier analysis](#fourier) (`fourier`) | Discovery | 3 | 3/3/0/0 | L1 | 4.4e-16 | — |
 | 10 | [Fourier series](#series) (`series`) | Fundamentals | 1 | 0/1/1/0 | L2 | 5.0e-16 | — |
@@ -79,7 +79,7 @@ This is numerical verification of the displayed observables, not experimental va
 | 67 | [Dynamic range compression](#compressor) (`compressor`) | Intermediate | 1 | 0/0/1/1 | L3 | 0.0e+0 | — |
 | 68 | [Multitone audio analysis](#audiofft) (`audiofft`) | Intermediate | 1 | 1/0/0/0 | L1 | 2.2e-16 | — |
 | 69 | [DTMF detection (Goertzel)](#goertzel) (`goertzel`) | Intermediate | 15 | 75/45/0/0 | L1 | 5.0e-3 | academy.test.js, research-estimation.test.js |
-| 70 | [Radar Doppler effect](#doppler) (`doppler`) | Fundamentals | 1 | 0/0/2/0 | L3 | 1.1e-16 | academy.test.js |
+| 70 | [Radar Doppler effect](#doppler) (`doppler`) | Fundamentals | 1 | 0/1/2/0 | L2 | 1.1e-5 | academy.test.js |
 | 71 | [Linear chirp](#chirp) (`chirp`) | Fundamentals | 2 | 2/0/0/0 | L1 | 1.1e-16 | advanced.test.js, config.test.js |
 | 72 | [FMCW radar](#fmcw) (`fmcw`) | Intermediate | 3 | 3/3/3/0 | L1 | 4.8e-3 | academy.test.js |
 | 73 | [Array beamforming](#beamforming) (`beamforming`) | Engineer | 3 | 0/3/0/0 | L2 | 1.3e-15 | models.test.js |
@@ -95,7 +95,7 @@ This is numerical verification of the displayed observables, not experimental va
 
 ## Totals
 
-82/82 models, 226/226 cases, 173,735 numerical observations. Strongest evidence per model: L1 51, L2 22, L3 9, L4 0.
+82/82 models, 226/226 cases, 175,662 numerical observations. Strongest evidence per model: L1 52, L2 25, L3 5, L4 0.
 
 ## Per-experiment detail
 
@@ -110,6 +110,7 @@ This is numerical verification of the displayed observables, not experimental va
 - Options validated: continuous parameters only
 - Checks:
   - L3 · waveform · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 501 points)
+  - L2 · solve_ivp of the harmonic oscillator · max error 1.86e-11 (atol 0.000001, rtol 0, 501 points)
 
 ### phasor
 
@@ -122,6 +123,7 @@ This is numerical verification of the displayed observables, not experimental va
 - Options validated: continuous parameters only
 - Checks:
   - L3 · phasor · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 2 points)
+  - L1 · scipy.linalg.expm rotation · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 2 points)
 
 ### energy
 
@@ -194,6 +196,8 @@ This is numerical verification of the displayed observables, not experimental va
 - Checks:
   - L3 · waveform · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 512 points)
   - L3 · envelope · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 512 points)
+  - L2 · solve_ivp of the damped oscillator · max error 8.24e-12 (atol 0.000001, rtol 0, 512 points)
+  - L2 · solve_ivp of the first-order decay · max error 2.41e-12 (atol 1e-7, rtol 0, 512 points)
 
 ### complexmix
 
@@ -1610,6 +1614,7 @@ This is numerical verification of the displayed observables, not experimental va
 - Checks:
   - L3 · I component · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 400 points)
   - L3 · Q component · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 400 points)
+  - L2 · echo phase from exact round-trip delay · max error 1.08e-5 (atol 0.000011158614428828907, rtol 0, 400 points)
 
 ### chirp
 
