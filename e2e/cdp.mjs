@@ -90,6 +90,12 @@ export async function launch() {
     source:
       "window.__csp=[];document.addEventListener('securitypolicyviolation',e=>__csp.push(e.violatedDirective+' '+e.blockedURI))"
   });
+  // Records, from before parsing, whether the content of #app is ever replaced (a hydrated page never
+  // removes its pre-rendered children; a full render does).
+  await send('Page.addScriptToEvaluateOnNewDocument', {
+    source:
+      "window.__appReplaced=false;new MutationObserver(ms=>{for(const m of ms)if(m.target.id==='app'&&m.removedNodes.length)window.__appReplaced=true}).observe(document,{childList:true,subtree:true})"
+  });
   const open = async (url, wait = 1200) => {
     await send('Page.navigate', { url });
     await sleep(wait);

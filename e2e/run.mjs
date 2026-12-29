@@ -37,7 +37,6 @@ const hydration = { worker: 0, identical: 0, kept: 0, pages: 0 };
 for (const m of makeModules(a => a)) {
   const workersBefore = b.workers.length;
   await b.open(`${BASE}/signal/${m.id}`, 100);
-  await b.evaluate("window.__h1 = document.querySelector('#app h1')");
   const hydrated = await b.until(
     "document.getElementById('app').hasAttribute('data-drawn')",
     15000
@@ -58,9 +57,11 @@ for (const m of makeModules(a => a)) {
     JSON.stringify({ ...r, expected })
   );
   // Hydration contract: the first drawing came from the Web Worker, the pre-rendered DOM was
-  // kept (same h1 node), and it equals a full main-thread redraw of the same state.
+  // kept (its children are never replaced), and it equals a full main-thread redraw of the same state.
   const hydratedView = await b.evaluate(snapshot),
-    kept = await b.evaluate("window.__h1 === document.querySelector('#app h1')");
+    kept = await b.evaluate(
+      `location.pathname === '/signal/${m.id}' && window.__appReplaced === false`
+    );
   await b.evaluate(
     "document.querySelector('.controls [id^=\"p-\"]').dispatchEvent(new Event('input'))"
   );
@@ -69,6 +70,7 @@ for (const m of makeModules(a => a)) {
   hydration.pages++;
   hydration.worker += b.workers.length > workersBefore;
   hydration.kept += kept;
+  if (!kept) console.log('  DOM replaced or wrong page on', m.id);
   hydration.identical += hydratedView === redrawn;
   if (hydratedView !== redrawn) console.log('  hydration differs on', m.id);
 }
@@ -78,6 +80,13 @@ check(
     hydration.kept === hydration.pages &&
     hydration.identical === hydration.pages,
   JSON.stringify(hydration)
+);
+// The DOM-kept check is not vacuous: an English page is rendered in the browser, which replaces #app.
+await b.open(`${BASE}/signal/fourier?lang=en`, 100);
+await b.until("document.getElementById('app').hasAttribute('data-drawn')", 15000);
+check(
+  'a browser-rendered page (English) is detected as replaced',
+  await b.evaluate('window.__appReplaced === true')
 );
 check('no worker fallback warning', b.warnings.length === 0, b.warnings.slice(0, 3).join(' | '));
 clean('experiments');
