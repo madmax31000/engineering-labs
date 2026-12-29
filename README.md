@@ -42,7 +42,7 @@ Welch-type PSD, statistics and descriptive diagnostics; export CSV, float32 WAV,
 MATLAB/Octave code; restore a session from its JSON report; print a report; optional Web Serial capture.
 Limits: 524,288 samples per channel, 32 MiB per file. Nothing leaves the browser.
 
-**Academy** (`/academy/`): eight bilingual problems linked to the experiments, progress stored locally.
+**Academy** (`/academy/`): 16 practical labs (TP) over five levels — statement, steps in the experiments, predict-then-verify, detailed correction, frequent mistakes, references; every number in a correction is recomputed by the test suite — plus eight quick questions; progress stored locally.
 
 ## Evidence (numerical verification)
 
@@ -96,7 +96,7 @@ Static ES modules, no runtime dependency. `public/core/` (DSP, plotting, chart t
 
 [User guide](docs/USER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) ·
 [Validation methodology](docs/VALIDATION.md) · [Traceability matrix](docs/TRACEABILITY.md) ·
-[References](docs/REFERENCES.md) · [Limitations](docs/LIMITATIONS.md) · [Expert review](docs/EXPERT-REVIEW.md) ·
+[References](docs/REFERENCES.md) · [Limitations](docs/LIMITATIONS.md) · [Quality measurements](docs/QUALITY.md) · [Expert review](docs/EXPERT-REVIEW.md) ·
 [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Development note

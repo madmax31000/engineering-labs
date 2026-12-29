@@ -76,7 +76,7 @@ assumptions of every experiment (which numerical checks cannot validate), and th
 ## 6. Known limitations
 
 See [LIMITATIONS.md](LIMITATIONS.md): numerical verification only, idealized models, bounded Monte Carlo
-precision, no hardware calibration, automated browser checks in Chromium only, no external review yet.
+precision, no hardware calibration, automated browser checks in Chromium (full suite) and Firefox (page rendering), no external review yet.
 
 ## 7. Review grid
 

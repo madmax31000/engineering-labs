@@ -24,6 +24,17 @@ Labels used earlier in the Git history (v0.1.0 … v1.3, 2.0) are internal devel
   524,288 samples, measured in Node); worker restart after a crash; loading state; French CSV import
   (decimal comma with `;` or tab separators).
 - Text alternatives for every chart (summary and sampled data table).
+- Academy: 16 practical labs over five levels with verified corrections.
+- Targeted mutation testing of the validators (`npm run mutation`, in CI); quality report `docs/QUALITY.md`.
+
+### Changed
+- Lab page uses the shared site header; mobile navigation folded behind a toggle.
+- Landing page: lightweight generated catalogue and cached animation layer (Lighthouse mobile performance
+  63 → 99, TBT 2,760 → 60–90 ms).
+- Formula typography: literal braces, calligraphic Hilbert operator ℋ{x}, spacing around words.
+
+### Fixed
+- axe-core WCAG 2.2 A/AA findings (contrast, links in text, keyboard-scrollable equations, target size).
 - Strict security headers (CSP without `unsafe-inline`, `frame-ancestors 'none'`, Permissions-Policy, COOP),
   replayed by the local server; favicon, Open Graph metadata, `robots.txt`.
 - CI: NumPy/SciPy validations with pinned versions (`--check`), Prettier, ESLint, ruff, end-to-end suite in

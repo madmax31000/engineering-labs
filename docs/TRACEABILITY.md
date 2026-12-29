@@ -25,9 +25,9 @@ This is numerical verification of the displayed observables, not experimental va
 | 13 | [STFT spectrogram](#stft) (`stft`) | Engineer | 3 | 3/3/0/0 | L1 | 7.2e-12 | models.test.js |
 | 14 | [Fourier epicycles](#epicycles) (`epicycles`) | Discovery | 1 | 0/0/1/0 | L3 | 0.0e+0 | — |
 | 15 | [DFT & frequency bins](#dft) (`dft`) | Fundamentals | 1 | 2/0/0/0 | L1 | 3.3e-14 | — |
-| 16 | [Zero padding & resolution](#zeropad) (`zeropad`) | Intermediate | 4 | 4/0/0/0 | L1 | 2.5e-16 | — |
-| 17 | [Sampling & aliasing](#sampling) (`sampling`) | Discovery | 3 | 0/9/0/0 | L2 | 1.7e-13 | — |
-| 18 | [Quantization](#quantization) (`quantization`) | Fundamentals | 1 | 0/0/1/1 | L3 | 0.0e+0 | — |
+| 16 | [Zero padding & resolution](#zeropad) (`zeropad`) | Intermediate | 4 | 4/0/0/0 | L1 | 2.5e-16 | academy.test.js |
+| 17 | [Sampling & aliasing](#sampling) (`sampling`) | Discovery | 3 | 0/9/0/0 | L2 | 1.7e-13 | academy.test.js |
+| 18 | [Quantization](#quantization) (`quantization`) | Fundamentals | 1 | 0/0/1/1 | L3 | 0.0e+0 | academy.test.js |
 | 19 | [PCM encoding](#pcm) (`pcm`) | Intermediate | 3 | 3/0/3/0 | L1 | 3.9e-5 | — |
 | 20 | [Sinc reconstruction](#reconstruct) (`reconstruct`) | Fundamentals | 1 | 0/0/1/0 | L3 | 2.2e-16 | — |
 | 21 | [Upsampling](#upsample) (`upsample`) | Intermediate | 3 | 3/0/3/0 | L1 | 1.1e-16 | — |
@@ -36,13 +36,13 @@ This is numerical verification of the displayed observables, not experimental va
 | 24 | [Digital filters](#filters) (`filters`) | Fundamentals | 3 | 6/0/0/0 | L1 | 3.3e-12 | — |
 | 25 | [FIR filter](#fir) (`fir`) | Intermediate | 3 | 6/0/0/0 | L1 | 3.3e-15 | — |
 | 26 | [Band-pass](#bandpass) (`bandpass`) | Intermediate | 1 | 1/0/0/0 | L1 | 3.3e-16 | workbench.test.js |
-| 27 | [Notch](#notch) (`notch`) | Intermediate | 1 | 1/0/0/0 | L1 | 5.4e-16 | compute.test.js, workbench.test.js |
+| 27 | [Notch](#notch) (`notch`) | Intermediate | 1 | 1/0/0/0 | L1 | 5.4e-16 | academy.test.js, compute.test.js, workbench.test.js |
 | 28 | [Butterworth](#butterworth) (`butterworth`) | Intermediate | 3 | 3/0/0/0 | L1 | 3.2e-15 | models.test.js |
 | 29 | [Chebyshev I](#chebyshev) (`chebyshev`) | Intermediate | 3 | 3/0/0/0 | L1 | 6.5e-14 | — |
-| 30 | [LMS adaptive filter](#adaptive) (`adaptive`) | Engineer | 4 | 0/12/0/0 | L2 | 5.6e-4 | models.test.js |
+| 30 | [LMS adaptive filter](#adaptive) (`adaptive`) | Engineer | 4 | 0/12/0/0 | L2 | 5.6e-4 | academy.test.js, models.test.js |
 | 31 | [Moving average](#movingavg) (`movingavg`) | Fundamentals | 1 | 1/0/0/0 | L1 | 0.0e+0 | — |
-| 32 | [RLS vs LMS](#rls) (`rls`) | Advanced | 6 | 24/132/18/0 | L1 | 4.9e-3 | research-estimation.test.js |
-| 33 | [Bilinear transform](#bilinear) (`bilinear`) | Engineer | 7 | 49/7/0/0 | L1 | 3.5e-3 | research-estimation.test.js |
+| 32 | [RLS vs LMS](#rls) (`rls`) | Advanced | 6 | 24/132/18/0 | L1 | 4.9e-3 | academy.test.js, research-estimation.test.js |
+| 33 | [Bilinear transform](#bilinear) (`bilinear`) | Engineer | 7 | 49/7/0/0 | L1 | 3.5e-3 | academy.test.js, research-estimation.test.js |
 | 34 | [Convolution](#convolution) (`convolution`) | Fundamentals | 2 | 2/0/0/0 | L1 | 0.0e+0 | — |
 | 35 | [Step response](#stepresponse) (`stepresponse`) | Fundamentals | 3 | 3/0/0/0 | L1 | 2.1e-14 | — |
 | 36 | [Causality & stability](#stability) (`stability`) | Intermediate | 3 | 3/0/0/0 | L1 | 8.5e-14 | models.test.js |
@@ -58,11 +58,11 @@ This is numerical verification of the displayed observables, not experimental va
 | 46 | [DSB-SC](#dsb) (`dsb`) | Intermediate | 2 | 0/2/0/0 | L2 | 2.1e-15 | — |
 | 47 | [Single-sideband modulation](#ssb) (`ssb`) | Engineer | 4 | 4/4/0/0 | L1 | 1.1e-14 | models.test.js |
 | 48 | [AM envelope detection](#envelope) (`envelope`) | Engineer | 6 | 2/14/4/4 | L1 | 9.1e-14 | models.test.js |
-| 49 | [QAM constellation](#qam) (`qam`) | Engineer | 3 | 0/3/3/3 | L2 | 3.9e-3 | — |
-| 50 | [OFDM orthogonality](#ofdm) (`ofdm`) | Engineer | 1 | 1/0/1/1 | L1 | 3.3e-16 | — |
+| 49 | [QAM constellation](#qam) (`qam`) | Engineer | 3 | 0/3/3/3 | L2 | 3.9e-3 | academy.test.js |
+| 50 | [OFDM orthogonality](#ofdm) (`ofdm`) | Engineer | 1 | 1/0/1/1 | L1 | 3.3e-16 | academy.test.js |
 | 51 | [ASK](#ask) (`ask`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | — |
 | 52 | [FSK](#fsk) (`fsk`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | — |
-| 53 | [BPSK](#bpsk) (`bpsk`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | research-comms.test.js |
+| 53 | [BPSK](#bpsk) (`bpsk`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | academy.test.js, research-comms.test.js |
 | 54 | [256-QAM](#qam256) (`qam256`) | Engineer | 1 | 0/0/0/2 | L4 | 2.2e-16 | — |
 | 55 | [Eye diagram](#eye) (`eye`) | Intermediate | 1 | 1/0/0/0 | L1 | 4.4e-16 | — |
 | 56 | [Hamming (7,4) code](#hamming) (`hamming`) | Intermediate | 3 | 0/9/0/0 | L2 | 0.0e+0 | models.test.js, research-estimation.test.js |
@@ -70,7 +70,7 @@ This is numerical verification of the displayed observables, not experimental va
 | 58 | [Gaussian noise & SNR](#noise) (`noise`) | Fundamentals | 1 | 1/0/1/0 | L1 | 3.0e-3 | — |
 | 59 | [Autocorrelation](#autocorrelation) (`autocorrelation`) | Intermediate | 1 | 1/0/0/0 | L1 | 2.2e-16 | — |
 | 60 | [Scalar Wiener filter](#wiener) (`wiener`) | Engineer | 3 | 0/6/3/3 | L2 | 9.6e-2 | — |
-| 61 | [Kalman filter](#kalman) (`kalman`) | Engineer | 3 | 0/3/3/0 | L2 | 4.9e-4 | — |
+| 61 | [Kalman filter](#kalman) (`kalman`) | Engineer | 3 | 0/3/3/0 | L2 | 4.9e-4 | academy.test.js |
 | 62 | [Power spectral density](#psd) (`psd`) | Intermediate | 3 | 3/0/0/0 | L1 | 7.1e-15 | — |
 | 63 | [Noise distribution](#montecarlo) (`montecarlo`) | Intermediate | 1 | 2/0/2/0 | L1 | 1.4e-4 | — |
 | 64 | [Three-band equalizer](#equalizer) (`equalizer`) | Intermediate | 3 | 0/9/9/0 | L2 | 4.6e-3 | models.test.js |
@@ -78,18 +78,18 @@ This is numerical verification of the displayed observables, not experimental va
 | 66 | [Pitch estimation](#pitch) (`pitch`) | Intermediate | 2 | 4/0/0/0 | L1 | 2.2e-16 | — |
 | 67 | [Dynamic range compression](#compressor) (`compressor`) | Intermediate | 1 | 0/0/1/1 | L3 | 0.0e+0 | — |
 | 68 | [Multitone audio analysis](#audiofft) (`audiofft`) | Intermediate | 1 | 1/0/0/0 | L1 | 2.2e-16 | — |
-| 69 | [DTMF detection (Goertzel)](#goertzel) (`goertzel`) | Intermediate | 15 | 75/45/0/0 | L1 | 5.0e-3 | research-estimation.test.js |
-| 70 | [Radar Doppler effect](#doppler) (`doppler`) | Fundamentals | 1 | 0/0/2/0 | L3 | 1.1e-16 | — |
+| 69 | [DTMF detection (Goertzel)](#goertzel) (`goertzel`) | Intermediate | 15 | 75/45/0/0 | L1 | 5.0e-3 | academy.test.js, research-estimation.test.js |
+| 70 | [Radar Doppler effect](#doppler) (`doppler`) | Fundamentals | 1 | 0/0/2/0 | L3 | 1.1e-16 | academy.test.js |
 | 71 | [Linear chirp](#chirp) (`chirp`) | Fundamentals | 2 | 2/0/0/0 | L1 | 1.1e-16 | advanced.test.js, config.test.js |
-| 72 | [FMCW radar](#fmcw) (`fmcw`) | Intermediate | 3 | 3/3/3/0 | L1 | 4.8e-3 | — |
+| 72 | [FMCW radar](#fmcw) (`fmcw`) | Intermediate | 3 | 3/3/3/0 | L1 | 4.8e-3 | academy.test.js |
 | 73 | [Array beamforming](#beamforming) (`beamforming`) | Engineer | 3 | 0/3/0/0 | L2 | 1.3e-15 | models.test.js |
 | 74 | [Matched filtering](#matched) (`matched`) | Intermediate | 2 | 4/2/0/0 | L1 | 0.0e+0 | models.test.js |
-| 75 | [Range-Doppler map](#rangedoppler) (`rangedoppler`) | Advanced | 4 | 4/8/0/0 | L1 | 3.9e-13 | research-comms.test.js |
-| 76 | [BER versus Eb/N₀](#ber) (`ber`) | Engineer | 4 | 0/16/0/8 | L2 | 4.1e-8 | research-comms.test.js |
+| 75 | [Range-Doppler map](#rangedoppler) (`rangedoppler`) | Advanced | 4 | 4/8/0/0 | L1 | 3.9e-13 | academy.test.js, research-comms.test.js |
+| 76 | [BER versus Eb/N₀](#ber) (`ber`) | Engineer | 4 | 0/16/0/8 | L2 | 4.1e-8 | academy.test.js, research-comms.test.js |
 | 77 | [Raised cosine](#raisedcosine) (`raisedcosine`) | Engineer | 5 | 20/16/0/0 | L1 | 3.0e-2 | research-comms.test.js |
 | 78 | [Channel equalization](#equalization) (`equalization`) | Engineer | 6 | 10/14/6/11 | L1 | 5.7e-3 | research-comms.test.js |
-| 79 | [Phase-locked loop](#pll) (`pll`) | Advanced | 5 | 2/10/10/0 | L1 | 8.4e-3 | research-comms.test.js |
-| 80 | [CA-CFAR detection](#cfar) (`cfar`) | Engineer | 5 | 0/17/15/0 | L2 | 4.1e-5 | research-comms.test.js |
+| 79 | [Phase-locked loop](#pll) (`pll`) | Advanced | 5 | 2/10/10/0 | L1 | 8.4e-3 | academy.test.js, research-comms.test.js |
+| 80 | [CA-CFAR detection](#cfar) (`cfar`) | Engineer | 5 | 0/17/15/0 | L2 | 4.1e-5 | academy.test.js, research-comms.test.js |
 | 81 | [Linear prediction (LPC)](#lpc) (`lpc`) | Engineer | 6 | 42/27/0/0 | L1 | 4.6e-3 | research-estimation.test.js |
 | 82 | [Detection and ROC curve](#roc) (`roc`) | Engineer | 6 | 66/60/0/6 | L1 | 5.0e-5 | research-estimation.test.js |
 
@@ -1011,7 +1011,7 @@ This is numerical verification of the displayed observables, not experimental va
 **Hilbert transform** — Relate a cosine, its quadrature and analytic envelope.
 
 - Chapter: Advanced transforms; level: Engineer
-- Equations (source notation): `z[n]=x[n]+j H{x}[n] ; Z[k]=2X[k] si 0<k<N/2 ; Z[k]=0 si k>N/2`
+- Equations (source notation): `z[n]=x[n]+j ℋ\{x\}[n] ; Z[k]=2X[k] si 0<k<N/2 ; Z[k]=0 si k>N/2`
 - Hypotheses and limits: H{x} is computed by FFT: positive frequencies are doubled and negative ones zeroed (same definition as scipy.signal.hilbert). The 512-sample block is treated as one period; an integer number of cycles avoids edge effects. Phase shift is measured on the carrier bin.
 - References: A. V. Oppenheim, R. W. Schafer, Discrete-Time Signal Processing, 3rd ed., Pearson, 2010.
 - Options validated: kind ∈ {cos, am}
@@ -1085,7 +1085,7 @@ This is numerical verification of the displayed observables, not experimental va
 **Single-sideband modulation** — Suppress one sideband with the phasing method (Hilbert transform of the message).
 
 - Chapter: Analog modulation; level: Engineer
-- Equations (source notation): `x(t)=m(t) cos(ω_c t) ∓ H{m}(t) sin(ω_c t) ; m(t)=a cos(ω_m t)`
+- Equations (source notation): `x(t)=m(t) cos(ω_c t) ∓ ℋ\{m\}(t) sin(ω_c t) ; m(t)=a cos(ω_m t)`
 - Hypotheses and limits: Phasing method: H{m} is computed by FFT and combined in quadrature with the 80 Hz carrier (− sign: upper sideband, +: lower). Opposite-sideband rejection is measured on the spectrum; here only floating-point rounding limits it, because the Hilbert transform is ideal. A practical FIR Hilbert would limit it.
 - References: S. Haykin, Communication Systems, 5th ed., Wiley, 2009.
 - Options validated: side ∈ {usb, lsb}
@@ -1104,7 +1104,7 @@ This is numerical verification of the displayed observables, not experimental va
 **AM envelope detection** — Compare a diode-RC peak detector with the Hilbert envelope and the expected message.
 
 - Chapter: Analog modulation; level: Engineer
-- Equations (source notation): `x(t)=[1+μ cos(ω_m t)] cos(ω_c t) ; v[n]=max(x[n], v[n−1] e^{−T_s/τ}) ; E[n]=abs(x[n]+j H{x}[n])`
+- Equations (source notation): `x(t)=[1+μ cos(ω_m t)] cos(ω_c t) ; v[n]=max(x[n], v[n−1] e^{−T_s/τ}) ; E[n]=abs(x[n]+j ℋ\{x\}[n])`
 - Hypotheses and limits: Ideal peak detector: the diode charges instantly, then the capacitor discharges with τ = RC. Too small τ: carrier ripple; too large τ: diagonal clipping. The Hilbert envelope is \|1+μ cos\|, so overmodulation (μ > 1) distorts the message whatever the detector. 80 Hz carrier, fₛ = 1024 Hz.
 - References: S. Haykin, Communication Systems, 5th ed., Wiley, 2009.
 - Options validated: detector ∈ {rc, hilbert}

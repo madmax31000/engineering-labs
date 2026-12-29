@@ -37,11 +37,13 @@ This list is kept deliberately explicit. Numbers refer to the evidence published
 
 ## Software and platforms
 
-- Browsers: automated end-to-end checks run in headless Chromium/Chrome only. Firefox, Safari and real
-  mobile devices have not been verified by the automated suite (status will be updated by the main
-  release audit). Web Serial is available in Chromium-based browsers only.
-- Accessibility: charts have text alternatives and controls are keyboard-focusable, but no audit with a
-  screen reader or a WCAG conformance audit has been performed by an independent party.
+- Browsers: the end-to-end suite runs in headless Chromium/Chrome; Firefox 153 ESR was checked on every
+  page (no JavaScript error) but not with the full interactive suite; Safari/WebKit and real mobile devices
+  are not tested. Web Serial is available in Chromium-based browsers only. See `docs/QUALITY.md`.
+- Accessibility: axe-core (WCAG 2.2 A/AA rule sets) reports no violation on 87 pages, but no test with a
+  real screen reader and no independent WCAG conformance audit has been performed.
+- Performance: experiment pages parse every model on load (Lighthouse mobile TBT up to ~900 ms measured
+  under load); four experiments take 100–140 ms per interaction on desktop.
 - Core Web Vitals have not been measured on real users (no analytics by design).
 
 ## Project
