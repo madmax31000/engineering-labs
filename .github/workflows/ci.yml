@@ -31,6 +31,8 @@ jobs:
       - run: python scripts/validate-science.py --check
       - run: python scripts/validate-workbench.py --check
       - run: python scripts/validate-advanced.py --check
+      # Each injected physical fault must make a validator fail (targeted mutation testing).
+      - run: node scripts/mutation.mjs
   e2e:
     # Built site served with the production headers, driven in headless Chrome:
     # every experiment page, routing, CSP, workbench import/export/restore.

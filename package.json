@@ -14,7 +14,8 @@
     "format:check": "npx --yes prettier@3.4.2 --check \"public/**/*.{js,css,html}\" \"tests/**/*.js\" \"scripts/**/*.mjs\"",
     "lint": "npx --yes eslint@10.17.0 .",
     "e2e": "node e2e/run.mjs",
-    "serve:dist": "node scripts/serve.mjs --dist"
+    "serve:dist": "node scripts/serve.mjs --dist",
+    "mutation": "node scripts/mutation.mjs"
   },
   "engines": {
     "node": ">=20"
