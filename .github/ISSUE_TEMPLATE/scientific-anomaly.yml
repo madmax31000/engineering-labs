@@ -13,7 +13,17 @@ body:
     id: item
     attributes:
       label: What is affected
-      options: [Equations, Conventions or units, Hypotheses or limits, Numerical result, Validation method or tolerance, References, Pedagogical text, Translation]
+      options:
+        [
+          Equations,
+          Conventions or units,
+          Hypotheses or limits,
+          Numerical result,
+          Validation method or tolerance,
+          References,
+          Pedagogical text,
+          Translation
+        ]
     validations:
       required: true
   - type: textarea
