@@ -50,15 +50,15 @@ Figures from the published evidence files at the current commit:
 
 | Suite | Scope | Result |
 |---|---|---|
-| `scripts/validate-science.py` → [`public/signal/validation.json`](public/signal/validation.json) | every experiment, defaults, stress cases and every UI option value | 82/82 models, 223/223 cases, 172,569 observations |
+| `scripts/validate-science.py` → [`public/signal/validation.json`](public/signal/validation.json) | every experiment, defaults, stress cases and every UI option value | 82/82 models, 226/226 cases, 173,735 observations |
 | `scripts/validate-workbench.py` → [`public/workbench/validation.json`](public/workbench/validation.json) | filters, spectra, file interchange (WAV, CSV incl. French CSV) | 34/34 scenarios, 261,256 observations |
 | `scripts/validate-advanced.py` → [`public/workbench/advanced-validation.json`](public/workbench/advanced-validation.json) | spectrogram, Welch, executed Python export | 19/19 scenarios, 78,160 observations |
-| **Total** | | **276 scenarios, 511,985 observations** (NumPy 2.2.4, SciPy 1.15.3) |
+| **Total** | | **279 scenarios, 513,151 observations** (NumPy 2.2.4, SciPy 1.15.3, PyWavelets 1.8.0) |
 
 Every check carries an evidence level: **L1** a NumPy/SciPy routine computes the quantity from the inputs;
 **L2** closed form, quadrature or theory reached by a different computational path; **L3** the same
 published algorithm re-coded in Python (detects coding errors, not modelling errors); **L4** property only.
-Checks by level: L1 445, L2 493, L3 119, L4 51. Strongest level per model: L1 49, L2 22, L3 9, L4 2.
+Checks by level: L1 453, L2 505, L3 119, L4 53. Strongest level per model: L1 51, L2 22, L3 9, L4 0.
 Per-experiment detail: [traceability matrix](docs/TRACEABILITY.md).
 
 This is numerical verification of idealized educational models. It is **not** experimental validation,

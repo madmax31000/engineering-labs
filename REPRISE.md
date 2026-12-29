@@ -20,7 +20,7 @@ node scripts/serve.mjs                     # http://127.0.0.1:4173 avec les en-t
 
 ## État (mis à jour au commit courant, voir `git log -1`)
 - 82 expériences (70 d'origine + 12 nouvelles : rls, bilinear, polyphase, lpc, goertzel, roc, ber, raisedcosine, equalization, pll, rangedoppler, cfar).
-- Validation science : 82/82 modèles, 223/223 cas, 172 569 observations ; niveau le plus fort L1 49, L2 22, L3 9, L4 2. Atelier 34 scénarios, avancée 19. Total 276 scénarios.
+- Validation science : 82/82 modèles, 226/226 cas, 173 735 observations ; niveau le plus fort L1 51, L2 22, L3 9, L4 0. Atelier 34 scénarios, avancée 19. Total 279 scénarios, 513 151 observations.
 - Tests JS : 332/332 ; ESLint et ruff propres ; Prettier propre ; e2e Chromium : tout passe (82 pages + routage + atelier).
 - axe-core WCAG 2.2 A/AA : 0 violation sur 87 pages. Firefox 153 ESR (BiDi) : 83 pages sans erreur JS.
 - Lighthouse mobile (labo, build local) : accueil perf 99-100, LCP 1,5 s, TBT 60-90 ms, CLS 0.
@@ -30,7 +30,7 @@ node scripts/serve.mjs                     # http://127.0.0.1:4173 avec les en-t
 ## Anomalies ouvertes
 - Push impossible depuis la session (pas d'identifiants GitHub) : la CI GitHub n'a pas encore tourné.
 - Safari non testable sur cette machine (Linux) ; pas de lecteur d'écran réel testé.
-- 9 modèles L3 et 2 L4 sans référence externe.
+- 9 modèles dont la preuve la plus forte est L3 (réimplémentation).
 - Licence : décision du propriétaire.
 
 ## Prochaine action prioritaire

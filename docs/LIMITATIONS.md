@@ -11,7 +11,7 @@ This list is kept deliberately explicit. Numbers refer to the evidence published
   project.
 - Weakest evidence. 9 experiments have L3 (independent re-implementation of the same algorithm) as their
   strongest level: compressor, doppler, epicycles, exponential, phasor, quantization, reconstruct, sine,
-  step. 2 have only L4 (properties): haar, qam256. An L3 check detects coding errors, not modelling errors.
+  step. No experiment relies on property checks (L4) alone. An L3 check detects coding errors, not modelling errors.
 - The validated states are the defaults, stress cases and every option value of the choice fields;
   continuous parameters are sampled, not exhaustively verified.
 - Tolerances are fixed in advance and justified in the validator source; they bound the observed error for

@@ -60,10 +60,10 @@ Every comparison is tagged with an evidence level, recorded per check in [valida
 
 | Level | Meaning | Models whose strongest check is at this level |
 |---|---|---|
-| L1 external library | NumPy/SciPy routine computing the quantity from the inputs | 39 |
-| L2 analytic, independent | closed form, quadrature or theory reached by a different computational path | 20 |
+| L1 external library | NumPy/SciPy/PyWavelets routine computing the quantity from the inputs | 51 |
+| L2 analytic, independent | closed form, quadrature or theory reached by a different computational path | 22 |
 | L3 re-implementation | the same published algorithm re-coded in Python: detects coding errors, **not** modelling errors | 9: compressor, doppler, epicycles, exponential, phasor, quantization, reconstruct, sine, step |
-| L4 property only | invariants (perfect reconstruction, energy, uniqueness) | 2: haar, qam256 |
+| L4 property only | invariants (perfect reconstruction, energy, uniqueness) | 0 (haar and qam256 were raised to L1 in rc.1) |
 
 Changes from the internal development stages:
 - **Models that displayed a predetermined result now compute it.** Hilbert transform (FFT analytic signal, measured phase shift), SSB (phasing method with a computed Hilbert transform, LSB/USB, measured opposite-sideband level), AM envelope detection (ideal diode–RC peak detector with adjustable τ, or Hilbert envelope, RMS error to the message), three-band equalizer (cascade of RBJ cookbook biquads applied to the signal, measured tone gains), pole–zero (computed stability; conjugate-pair real filter or single complex pair shown on −fs/2…fs/2), LMS (computed verdict, bounds 2/max x² and 2/E[x²], step range extended so divergence is observable).
@@ -83,14 +83,13 @@ Still not claimed: experimental validation on hardware, external peer review, ce
 
 | Suite | Result |
 |---|---|
-| Experiments (`validate-science.py`) | 82/82 models, 223/223 cases, 172,569 numerical observations, every UI option value covered |
+| Experiments (`validate-science.py`) | 82/82 models, 226/226 cases, 173,735 numerical observations, every UI option value covered |
 | Workbench (`validate-workbench.py`) | 34/34 scenarios, 261,256 observations |
 | Advanced workbench (`validate-advanced.py`) | 19/19 scenarios, 78,160 observations |
-| Total | 276 scenarios, 511,985 observations (NumPy 2.2.4, SciPy 1.15.3) |
+| Total | 279 scenarios, 513,151 observations (NumPy 2.2.4, SciPy 1.15.3, PyWavelets 1.8.0) |
 
-Checks by level: L1 445, L2 493, L3 119, L4 51. Strongest level per model: L1 49, L2 22, L3 9
-(compressor, doppler, epicycles, exponential, phasor, quantization, reconstruct, sine, step), L4 2 (haar,
-qam256). Per-experiment checks, errors and tolerances: [TRACEABILITY.md](TRACEABILITY.md).
+Checks by level: L1 453, L2 505, L3 119, L4 53. Strongest level per model: L1 51, L2 22, L3 9
+(compressor, doppler, epicycles, exponential, phasor, quantization, reconstruct, sine, step), L4 0. Per-experiment checks, errors and tolerances: [TRACEABILITY.md](TRACEABILITY.md).
 
 **Twelve experiments added for 1.0.0** (`public/signal/research/`, validators in `scripts/science/`). Each
 was mutation-checked: one injected fault per model made the validator exit with code 1.
