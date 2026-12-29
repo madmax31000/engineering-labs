@@ -83,13 +83,35 @@ Still not claimed: experimental validation on hardware, external peer review, ce
 
 | Suite | Result |
 |---|---|
-| Experiments (`validate-science.py`) | 82/82 models, 226/226 cases, 175,662 numerical observations, every UI option value covered |
+| Experiments (`validate-science.py`) | 82/82 models, 226/226 cases, 177,581 numerical observations, every UI option value covered |
 | Workbench (`validate-workbench.py`) | 34/34 scenarios, 261,256 observations |
 | Advanced workbench (`validate-advanced.py`) | 19/19 scenarios, 78,160 observations |
-| Total | 279 scenarios, 515,078 observations (NumPy 2.2.4, SciPy 1.15.3, PyWavelets 1.8.0) |
+| Total | 279 scenarios, 516,997 observations (NumPy 2.2.4, SciPy 1.15.3, PyWavelets 1.8.0) |
 
-Checks by level: L1 454, L2 509, L3 119, L4 53. Strongest level per model: L1 52, L2 25, L3 5
-(compressor, epicycles, quantization, reconstruct, step), L4 0. Per-experiment checks, errors and tolerances: [TRACEABILITY.md](TRACEABILITY.md).
+Checks by level: L1 458, L2 519, L3 119, L4 53. Strongest level per model: L1 54, L2 28, L3 0, L4 0.
+The last five experiments that rested on L3 (compressor, epicycles, quantization, reconstruct, step)
+gained independent paths after the counter-audit: compressor (midpoint integral of the slope
+definition, L2), epicycles (`N·ifft` of the two-coefficient spectrum, L1), quantization (exhaustive
+nearest-level search, L2), reconstruct (inverse DTFT by `quad_vec`, L2), step (`unit_impulse`, `lfilter`
+accumulator, L1). Their L3 checks remain as additional evidence. Per-experiment checks, errors and
+tolerances: [TRACEABILITY.md](TRACEABILITY.md).
+
+**Counter-audit of fb5bd5f (December 2026).** An external counter-audit showed three defects, each
+reproduced before correction: a complex comparison discarded the imaginary part (a 256-QAM grid shifted by
+1e-4 still passed), truncated result lists passed (33/34 workbench, 18/19 advanced scenarios, exit 0), and
+the mutation runner counted every fault as detected when the Python interpreter could not start. Fixes:
+complex comparisons, refusal of empty comparisons and shape mismatches, `zip(strict=True)`, a case that
+executes no check fails, the expected scenario count is enforced, validators run with `python -W error`.
+Permanent guards: 8 unit tests of the comparison helpers (`scripts/tests/`; 4 of them fail on the
+pre-patch helpers) and the mutation suite below.
+
+**Mutation suite** (`node scripts/mutation.mjs`, in CI). The three validators must first pass on the
+unmodified code (otherwise exit 2, nothing counted); then 17 faults are injected one at a time into a
+scratch copy, and each must make its validator fail with its expected signature: 7 model faults (analytic
+signal gain, RBJ peaking α, analysis window, Kalman gain, Goertzel coefficient, Q function, workbench
+window), the 3 counter-audit defects, 2 vacuous passes (a case that executes no check, an empty Monte
+Carlo BER series) and 5 faults in the former L3 models. Result at the current commit: 17/17 detected. The
+three counter-audit mutations are missed by the pre-patch code (checked once, not in CI).
 
 **Twelve experiments added for 1.0.0** (`public/signal/research/`, validators in `scripts/science/`). Each
 was mutation-checked: one injected fault per model made the validator exit with code 1.

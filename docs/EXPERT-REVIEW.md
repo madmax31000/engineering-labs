@@ -64,13 +64,13 @@ Each validator prints `PASS`/`FAIL` per case and exits non-zero on any failure o
 
 | Suite | Result |
 |---|---|
-| Experiments | 82/82 models, 226/226 cases, 175,662 observations; checks L1 454, L2 509, L3 119, L4 53 |
-| Strongest level per model | L1 52, L2 25, L3 5, L4 0 |
+| Experiments | 82/82 models, 226/226 cases, 177,581 observations; checks L1 458, L2 519, L3 119, L4 53 |
+| Strongest level per model | L1 54, L2 28, L3 0, L4 0 |
 | Workbench | 34/34 scenarios, 261,256 observations |
 | Advanced workbench | 19/19 scenarios, 78,160 observations |
 
-Where reviewers are most useful: the 5 experiments whose strongest evidence is L3 (compressor,
-epicycles, quantization, reconstruct, step), the modelling
+Where reviewers are most useful: the five experiments whose independent path is newest (compressor,
+epicycles, quantization, reconstruct, step — formerly L3, now L1/L2), the modelling
 assumptions of every experiment (which numerical checks cannot validate), and the pedagogical texts.
 
 ## 6. Known limitations

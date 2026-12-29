@@ -25,23 +25,38 @@ Ampleur : 43 commits sur `main..signal-lab-v2`, 104 fichiers, +31 k / −1,5 k l
 
 ## 2. Mesures avant / après
 
-| Mesure | Avant (lot A/B) | Après (rc.1) |
+| Mesure | Avant (lot A/B) | rc.1 actuelle (après contre-audit et mission finale) |
 |---|---|---|
 | Expériences | 70 | 82 |
-| Cas de validation scientifique | 147/147 (94 624 valeurs) | 226/226 (175 662 observations) |
-| Preuve la plus forte par modèle | L1 39, L2 20, L3 9, L4 2 | L1 52, L2 25, L3 5, **L4 0** |
-| Total validations (science + atelier + avancée) | — | 279 scénarios, 515 078 observations |
-| Tests Node | 264/264 | 332/332 |
+| Cas de validation scientifique | 147/147 (94 624 valeurs) | 226/226 (177 581 observations) |
+| Preuve la plus forte par modèle | L1 39, L2 20, L3 9, L4 2 | L1 54, L2 28, **L3 0, L4 0** |
+| Total validations (science + atelier + avancée) | — | 279 scénarios, 516 997 observations |
+| Tests Node | 264/264 | 342/342 (+ 8/8 tests Python des validateurs) |
 | Lint JS / Python | aucun linter | 0 / 0 |
-| Mutation des validateurs | — | 7/7 fautes détectées |
-| axe-core WCAG 2.2 A/AA | non mesuré | 0 violation sur 87 pages |
-| Lighthouse mobile, accueil | 63 (TBT 2 760 ms) | 99–100 (TBT 60–90 ms) |
-| Lighthouse mobile, `/signal/fourier` | — | 79 (LCP 1,7 s, TBT ~900 ms, CLS 0) |
-| Latence d'interaction (proxy INP, bureau) | — | médiane 49 ms, max 140 ms, 0 > 200 ms |
-| Firefox | non testé | 153 ESR : 83 pages sans erreur JS |
+| Mutation des validateurs | — | 17/17 fautes détectées, référence valide exigée |
+| axe-core WCAG 2.2 A/AA | non mesuré | 0 violation sur 344 analyses (89 pages FR + 83 EN, bureau et mobile) |
+| Lighthouse mobile, accueil | 63 (TBT 2 760 ms) | 100 (TBT médian 61 ms) |
+| Lighthouse mobile, 82 pages d'expérience (3 mesures/page) | 0/82 aux objectifs (réf. `b5ae5b9` : TBT médian 339 ms, max 683 ms) | **82/82** aux objectifs (TBT médian 96 ms, pire médiane 176 ms ; LCP ≤ 2,13 s ; CLS 0) |
+| Lighthouse mobile, atelier / parcours | — | 281 ms / 253 ms : **objectif TBT non atteint** |
+| Latence d'interaction (proxy INP, bureau) | — | médiane 28 ms, max 133 ms, 0 > 200 ms |
+| Firefox | non testé | 153.8 ESR : 82 pages hydratées et exactes, interaction, 6 autres pages ; 0 erreur |
 | URL par expérience | non (`#id`) | oui (82 pages statiques) |
 
 Ce sont des mesures de laboratoire, pas des données utilisateurs réelles (aucune analytique, par choix).
+Détail par page : `docs/PERFORMANCE.md` ; méthode et suites : `docs/QUALITY.md`.
+
+## 3 bis. Contre-audit de `fb5bd5f` et mission finale (29/12/2026)
+
+- Trois défauts du contre-audit reproduits puis corrigés (comparaison complexe, listes tronquées,
+  mutations comptées sans interpréteur) ; tests de régression permanents ; 17 mutations en CI.
+- Les 5 modèles L3 ont reçu un chemin indépendant L1/L2 (plus aucun modèle L3 ou L4 au plus fort).
+- Performance : pré-rendu complet et hydratation, groupes de modèles chargés à la demande, premier calcul
+  dans un Web Worker, dessin progressif ; `/signal/` pré-rend l'expérience par défaut ; parcours et
+  atelier allégés. Vérifié sur 82 pages : premier dessin issu du Worker, DOM conservé, rendu identique
+  à un rendu sur le fil principal.
+- Corrigés pendant la vérification : deux cibles tactiles < 24 px (WCAG 2.2), noms accessibles anglais
+  sur les pages françaises (`Language`, `Experiments`, spectrogramme et DSP de l'atelier), résumés
+  pré-rendus dont le bruit flottant différait entre Node et le navigateur.
 
 ## 3. Tests exécutés et références
 
@@ -69,9 +84,9 @@ TBT de l'accueil 2,8 s ; doc périmée (« 8 problèmes », « Chromium seul »)
 1. CI GitHub : verte sur les 3 jobs (voir §7).
 2. En-têtes de sécurité vérifiés localement seulement (à confirmer après déploiement par `curl -I`).
 3. Safari/WebKit, appareils mobiles réels et lecteurs d'écran non testés ; pas d'audit WCAG indépendant.
-4. Pages d'expérience : TBT mobile 630–930 ms (premier calcul de mise en page, analysé dans `docs/QUALITY.md`).
-5. 5 modèles ont pour preuve la plus forte une réimplémentation (L3) : compressor, epicycles, quantization,
-   reconstruct, step.
+4. Atelier (TBT 281 ms) et parcours (253 ms) au-dessus de l'objectif de 200 ms ; 15 pages d'expérience ont au moins une mesure > 200 ms (médianes toutes < 200 ms).
+5. 28 modèles reposent au mieux sur L2 (forme close ou autre chemin de calcul), qui peut partager une
+   hypothèse de modélisation avec le code ; aucun ne repose plus sur L3.
 6. Pas de revue scientifique ni pédagogique externe ; traductions non relues par un locuteur natif.
 7. Licence absente (décision du propriétaire) ; `reference.js` reste volumineux ; pas de typage.
 8. Identité visuelle « JARVIS » non refaite : le design existant a été conservé et unifié.
@@ -80,7 +95,7 @@ TBT de l'accueil 2,8 s ; doc périmée (« 8 problèmes », « Chromium seul »)
 
 | # | Critère | Lot A/B | rc.1 | Preuve / ce qui manque pour 10 |
 |---|---|---|---|---|
-| 1 | Rigueur scientifique | 8 | 8,5 | L4 0, mutation 7/7, bandes statistiques 5σ ; pas de revue par les pairs, 5 modèles L3 |
+| 1 | Rigueur scientifique | 8 | 9 | L3 0, L4 0, mutation 17/17 avec référence valide, bandes statistiques 5σ ; pas de revue par les pairs |
 | 2 | Exactitude mathématique | 9 | 9 | 226 cas ; formules corrigées ; pas de relecture externe |
 | 3 | Couverture DSP | 6 | 8 | 82 expériences dont communications, radar, estimation |
 | 4 | Qualité des simulations | 7 | 8 | Monte-Carlo BER/QAM/ROC avec bandes binomiales ; pas de canal réel |
@@ -89,18 +104,18 @@ TBT de l'accueil 2,8 s ; doc périmée (« 8 problèmes », « Chromium seul »)
 | 7 | Design | 7 | 7,5 | en-tête unifié ; pas de refonte d'identité |
 | 8 | UX | 6 | 8 | navigation mobile, URL partageables, restauration |
 | 9 | Animations | 7 | 7 | inchangé (couche statique mise en cache) |
-| 10 | Architecture | 6 | 7,5 | modules de recherche en greffons, catalogue et pages générés ; `reference.js` monolithique |
+| 10 | Architecture | 6 | 8 | pré-rendu + hydratation, groupes chargés à la demande, Worker ; `reference.js` monolithique |
 | 11 | Qualité du code | 6 | 8 | ESLint, ruff, Prettier, mutation, e2e ; pas de types |
-| 12 | Performances | 8 | 8 | accueil 99–100 ; pages d'expérience 78–84, TBT 630–930 ms |
+| 12 | Performances | 8 | 8,5 | 82/82 pages d'expérience aux objectifs ; atelier et parcours > 200 ms ; mesures de laboratoire |
 | 13 | Sécurité | 8 | 8 | CSP stricte, 0 violation locale ; prod non vérifiée |
-| 14 | Accessibilité | 6 | 8 | axe 0/87 ; pas de lecteur d'écran ni d'audit indépendant |
-| 15 | Mobile / navigateurs | 6 | 7 | Firefox 83 pages ; Safari et appareils réels non testés |
+| 14 | Accessibilité | 6 | 8 | axe 0 violation / 344 analyses FR+EN ; pas de lecteur d'écran ni d'audit indépendant |
+| 15 | Mobile / navigateurs | 6 | 7 | Firefox 82 pages fonctionnelles, 390/768/1440 px émulés ; Safari et appareils réels non testés |
 | 16 | Documentation | 7 | 9 | 14 documents dont 2 générés ; licence absente |
 | 17 | Traductions | 8 | 8 | garde-fou automatique ; pas de relecture native |
 | 18 | Originalité | 6 | 7 | preuve et traçabilité visibles par expérience |
 | 19 | Reproductibilité | 9 | 9,5 | versions épinglées, `--check`, CI verte sur GitHub (Node 22, Python 3.12) ; pas de build reproductible au bit près |
 | 20 | Valeur recruteurs | 6 | 7 | site complet et documenté ; licence absente |
-| | **Moyenne** | **6,9** | **7,9** (7,925) | |
+| | **Moyenne** | **6,9** | **8,0** (8,00) | |
 
 ## 7. Dernier commit et GitHub Actions
 

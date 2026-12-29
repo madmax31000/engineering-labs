@@ -27,6 +27,28 @@ Labels used earlier in the Git history (v0.1.0 … v1.3, 2.0) are internal devel
 - Academy: 16 practical labs over five levels with verified corrections.
 - Targeted mutation testing of the validators (`npm run mutation`, in CI); quality report `docs/QUALITY.md`.
 
+### Counter-audit and performance (after the external counter-audit of fb5bd5f)
+- Validators: complex comparisons keep their imaginary part; empty comparisons, shape mismatches,
+  truncated result lists and cases that execute no check now fail; `zip(strict=True)`; all validators run
+  with `python -W error`. 8 Python unit tests (`scripts/tests/`).
+- Mutation testing: baseline must pass first (a missing interpreter exits 2 and counts nothing);
+  17 injected faults (7 earlier, 3 counter-audit defects, 2 vacuous-pass cases, 5 for the former L3
+  models), each with its expected failure signature.
+- Independent L1/L2 paths for compressor, epicycles, quantization, reconstruct and step: no experiment
+  rests on L3 as its strongest evidence any more (L1 54, L2 28, L3 0, L4 0; 177,581 observations).
+- Experiment pages are fully pre-rendered at build with the browser's own templates (`views.js`) and
+  hydrated; models are code-split per group and loaded lazily; the first computation runs in a Web Worker;
+  charts and data tables are drawn progressively (exact heatmap colours from a cached table). `/signal/`
+  pre-renders the default experiment it shows; the academy reads names from the catalogue instead of
+  loading every model; the workbench draws a new result one chart per task. Lighthouse mobile, 3 runs per
+  page: 82/82 experiment pages meet TBT < 200 ms, LCP ≤ 2.5 s, CLS ≤ 0.1 (0/82 before; median TBT
+  339 → 96 ms); workbench and academy still above 200 ms (`docs/PERFORMANCE.md`).
+- Accessibility and translation: 24 px minimum target for the lab back link and the academy level links
+  (WCAG 2.2 2.5.8); static accessible names (`Langue`, `Expériences`, workbench spectrogram and PSD) are
+  French by default and switch with the language (guarded by a test); the pre-rendered chart summaries are
+  replaced after hydration by the values computed in the browser (floating-point noise can differ between
+  engines).
+
 ### Changed
 - Lab page uses the shared site header; mobile navigation folded behind a toggle.
 - Landing page: lightweight generated catalogue and cached animation layer (Lighthouse mobile performance
