@@ -19,8 +19,12 @@ js="""import {timeFrequency,pipelineCode} from './public/workbench/advanced.js';
 r=json.loads(subprocess.run(['node','--input-type=module','-e',js],input=json.dumps(payload),text=True,capture_output=True,check=True,cwd=root).stdout)
 report=[]
 for c,a in zip(cases, r['cases'], strict=True):
-    f,t,p=signal.spectrogram(np.asarray(c['x']),fs=c['fs'],window='hann',nperseg=a['n'],noverlap=a['n']-a['hop'],detrend=False,scaling='density',mode='psd')
-    fw,pw=signal.welch(np.asarray(c['x']),fs=c['fs'],window='hann',nperseg=a['n'],noverlap=a['n']-a['hop'],detrend=False,scaling='density')
+    # All fixtures have 4096 samples and fewer than 160 frames.
+    n = c['n']
+    if (a['n'], a['hop'], a['bins'], a['frames']) != (n, n//2, n//2+1, 1+(len(c['x'])-n)//(n//2)):
+        raise AssertionError(f"STFT geometry mismatch for requested size {n}")
+    f,t,p=signal.spectrogram(np.asarray(c['x']),fs=c['fs'],window='hann',nperseg=n,noverlap=n//2,detrend=False,scaling='density',mode='psd')
+    fw,pw=signal.welch(np.asarray(c['x']),fs=c['fs'],window='hann',nperseg=n,noverlap=n//2,detrend=False,scaling='density')
     actual=np.array(a['density']).reshape(a['frames'],a['bins']).T
     assert p.size>0 and pw.size>0 and len(a['psd'])==pw.size,('empty or truncated spectrum',c['kind'],c['fs'],c['n'])
     np.testing.assert_allclose(actual,p,rtol=1e-8,atol=1e-12)

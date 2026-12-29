@@ -29,6 +29,48 @@ export const VALIDATORS = {
 
 // [name, file, find, replace, suite, expected failure signature (stdout + stderr)]
 export const MUTATIONS = [
+  // Second counter-audit (fd3090d): incomplete inventory, ignored FFT size.
+  [
+    'inventory: omitted eye experiment',
+    'scripts/export-models.mjs',
+    'data._fields = fields;',
+    'delete data.eye; delete fields.eye; data._fields = fields;',
+    'science',
+    /^FAIL inventory cases: missing=.*eye/m
+  ],
+  [
+    'STFT: ignore requested window size',
+    'public/workbench/advanced.js',
+    'const n = Math.min(size, 2 ** Math.floor(Math.log2(x.length)));',
+    'const n = Math.min(256, 2 ** Math.floor(Math.log2(x.length)));',
+    'advanced',
+    /STFT geometry mismatch for requested size 512/
+  ],
+  // Noise of the default states: undetected while these three models were only validated at noise 0.
+  [
+    'default noise: eye noise scaled by 1.01',
+    'public/signal/reference.js',
+    'y = d.lowpass(x, fs, s.bw).map(v => v + s.noise * g()),',
+    'y = d.lowpass(x, fs, s.bw).map(v => v + 1.01 * s.noise * g()),',
+    'science',
+    /^FAIL eye .*regenerated noise/m
+  ],
+  [
+    'default noise: autocorrelation noise scaled by 1.01',
+    'public/signal/reference.js',
+    'x = real(t => sin(s.f, t) + s.noise * g(), 256),',
+    'x = real(t => sin(s.f, t) + 1.01 * s.noise * g(), 256),',
+    'science',
+    /^FAIL autocorrelation .*regenerated noisy signal/m
+  ],
+  [
+    'default noise: matched noise scaled by 1.01',
+    'public/signal/reference.js',
+    '(i >= s.delay && i < s.delay + seq.length ? seq[i - s.delay] : 0) + s.noise * g()',
+    '(i >= s.delay && i < s.delay + seq.length ? seq[i - s.delay] : 0) + 1.01 * s.noise * g()',
+    'science',
+    /^FAIL matched .*noise regenerated/m
+  ],
   // Physical faults in the models.
   [
     'analytic signal: positive-frequency gain 2 -> 1.98',

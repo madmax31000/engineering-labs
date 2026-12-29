@@ -79,6 +79,12 @@ def met(r, n):
     return float(re.match(r'\s*[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?', str(r['metrics'][n][1]), re.I).group(0))
 
 
+def js_noise(seed, n):
+    """First n draws of the seeded generator of core/dsp.js, regenerated in Python (not read from the export)."""
+    g = comms.JsGaussian(seed)
+    return np.array([g() for _ in range(n)])
+
+
 def qfunc(x):
     return 0.5 * special.erfc(x / np.sqrt(2))
 
@@ -487,8 +493,9 @@ def check(case, s, r):
         b = np.array([1 if (i * 17 + i * i * 3) % 23 < 10 else -1 for i in range(64)])
         x = np.repeat(b, 32)
         a = np.exp(-2 * np.pi * s['bw'] / 256)
-        y = signal.lfilter([1 - a], [1, -a], x)
-        eq(np.stack([p(0, i) for i in range(30)]), np.stack([y[(i + 4) * 32:(i + 6) * 32] for i in range(30)]), L1, 'scipy lfilter traces')
+        y = signal.lfilter([1 - a], [1, -a], x) + s['noise'] * js_noise(7, len(x))
+        eq(np.stack([p(0, i) for i in range(30)]), np.stack([y[(i + 4) * 32:(i + 6) * 32] for i in range(30)]), L1,
+           'scipy lfilter traces + regenerated noise', 1e-12, 0)
     elif id == 'hamming':
         H = np.array([[1, 0, 1, 0, 1, 0, 1], [0, 1, 1, 0, 0, 1, 1], [0, 0, 0, 1, 1, 1, 1]])
         rx, c = p().astype(int), p(0, 1).astype(int)
@@ -496,10 +503,10 @@ def check(case, s, r):
         eq(np.dot(H @ rx % 2, [1, 2, 4]), s['err'], L2, 'syndrome = error position')
         eq(c[[2, 4, 5, 6]], [int(v) for v in format(s['word'], '04b')], L2, 'data bits recovered')
     elif id == 'autocorrelation':
-        x = sin(s['f'], t(256, 256))
+        x = sin(s['f'], t(256, 256)) + s['noise'] * js_noise(43, 256)
         v = signal.correlate(x, x)
         lags = signal.correlation_lags(len(x), len(x))
-        eq(p(), v[abs(lags) < 128] / v[len(x) - 1], L1, 'scipy correlate')
+        eq(p(), v[abs(lags) < 128] / v[len(x) - 1], L1, 'scipy correlate of the regenerated noisy signal', 1e-12, 0)
     elif id == 'wiener':
         x = sin(8, t(512, 512))
         eq(p(0, 2), x, L2, 'clean signal regenerated in Python')
@@ -613,18 +620,119 @@ def check(case, s, r):
         eq(p(), np.abs(np.sinc(s['N'] * delta / 2) / np.sinc(delta / 2)), L2, 'Dirichlet kernel closed form')
     elif id == 'matched':
         seq = np.array([1 if (i * i + 3 * i) % 7 < 3 else -1 for i in range(16)])
-        eq(p(1), signal.correlate(p(), seq), L1, 'scipy correlate')
+        x = np.zeros(96)
+        x[s['delay']:s['delay'] + 16] = seq
+        x += s['noise'] * js_noise(942, 96)
+        ref = signal.correlate(x, seq)
+        eq(p(), x, L3, 'received signal + noise regenerated in Python', 1e-12, 0)
+        eq(p(1), ref, L1, 'scipy correlate of the regenerated received signal', 1e-12, 0)
         eq(p(1, 0, 'x'), signal.correlation_lags(len(p()), len(seq)), L1, 'scipy lags')
-        if s['noise'] == 0:
-            eq(met(r, 1), s['delay'], L2, 'peak lag = true delay')
+        eq(met(r, 1), signal.correlation_lags(96, 16)[np.argmax(ref)], L1, 'peak lag = argmax of the scipy correlation', 0, 0)
+        if s['noise'] <= 0.4:  # up to the default noise; the peak may legitimately move beyond it
+            eq(met(r, 1), s['delay'], L2, 'peak lag = true delay', 0, 0)
     elif not any(group.check(SimpleNamespace(id=id, case=case, s=s, r=r, p=p, eq=eq, true=true, met=lambda n: met(r, n),
                                               L1=L1, L2=L2, L3=L3, L4=L4, noise=fixtures)) for group in GROUPS):
         raise AssertionError('No benchmark for ' + id)
 
 
 
+# Reviewed rc.1 inventory, independent of the current Node export.
+# Update explicitly when adding or retiring a model or stress case.
+CASE_COUNTS = {
+    'adaptive': 4,
+    'ask': 1,
+    'audiofft': 1,
+    'autocorrelation': 2,
+    'bandpass': 1,
+    'beamforming': 3,
+    'ber': 4,
+    'bilinear': 7,
+    'bpsk': 1,
+    'butterworth': 3,
+    'cfar': 5,
+    'chebyshev': 3,
+    'chirp': 2,
+    'complexmix': 1,
+    'compressor': 1,
+    'convolution': 2,
+    'correlation': 2,
+    'ctft': 1,
+    'decimation': 5,
+    'denoise': 2,
+    'dft': 1,
+    'doppler': 1,
+    'dsb': 2,
+    'energy': 1,
+    'envelope': 6,
+    'epicycles': 1,
+    'equalization': 6,
+    'equalizer': 3,
+    'exponential': 1,
+    'eye': 2,
+    'filters': 3,
+    'fir': 3,
+    'fmcw': 3,
+    'fourier': 3,
+    'fsk': 1,
+    'goertzel': 15,
+    'haar': 2,
+    'hamming': 3,
+    'hilbert': 4,
+    'invariance': 1,
+    'kalman': 3,
+    'laplace': 1,
+    'lpc': 6,
+    'matched': 3,
+    'modulation': 2,
+    'montecarlo': 1,
+    'movingavg': 1,
+    'noise': 1,
+    'notch': 1,
+    'ofdm': 1,
+    'pcm': 3,
+    'phasor': 1,
+    'pitch': 2,
+    'pll': 5,
+    'pm': 1,
+    'polezero': 4,
+    'polyphase': 7,
+    'psd': 3,
+    'qam': 3,
+    'qam256': 4,
+    'quantization': 1,
+    'raisedcosine': 5,
+    'rangedoppler': 4,
+    'reconstruct': 1,
+    'rls': 6,
+    'roc': 6,
+    'sampling': 3,
+    'series': 1,
+    'sine': 1,
+    'ssb': 4,
+    'stability': 3,
+    'standard': 3,
+    'step': 1,
+    'stepresponse': 3,
+    'stft': 3,
+    'superposition': 3,
+    'symmetry': 1,
+    'upsample': 3,
+    'wiener': 3,
+    'window': 3,
+    'zeropad': 4,
+    'ztransform': 1,
+}
+
+
 def main():
     failures = {}
+    expected = {name if i == 0 else f'{name}__{i}'
+                for name, count in CASE_COUNTS.items() for i in range(count)}
+    for label, required, actual in [('cases', expected, set(data)),
+                                    ('models', set(CASE_COUNTS), set(fields))]:
+        if required != actual:
+            print(f'FAIL inventory {label}: missing={sorted(required-actual)}, unexpected={sorted(actual-required)}')
+            sys.exit(1)
     for case, v in data.items():
         try:
             check(case, v['state'], v['result'])

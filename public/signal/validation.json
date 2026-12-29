@@ -3,10 +3,10 @@
   "scipy": "1.15.3",
   "total_models": 82,
   "passed_models": 82,
-  "total_cases": 226,
-  "passed_cases": 226,
+  "total_cases": 229,
+  "passed_cases": 229,
   "failed": {},
-  "points_checked": 177581,
+  "points_checked": 180270,
   "levels": {
     "L1-external-library": "NumPy/SciPy routine computing the quantity from the inputs",
     "L2-analytic-independent": "closed form, quadrature or theory via a different computational path",
@@ -14,9 +14,9 @@
     "L4-property": "invariant or consistency property only"
   },
   "checks_by_level": {
-    "L1-external-library": 458,
-    "L2-analytic-independent": 519,
-    "L3-reimplementation": 119,
+    "L1-external-library": 465,
+    "L2-analytic-independent": 520,
+    "L3-reimplementation": 122,
     "L4-property": 53
   },
   "models_by_strongest_level": {
@@ -2609,11 +2609,21 @@
     ],
     "eye": [
       {
-        "what": "scipy lfilter traces",
+        "what": "scipy lfilter traces + regenerated noise",
         "level": "L1-external-library",
         "max_abs_error": 4.440892098500626e-16,
-        "atol": 1e-08,
-        "rtol": 1e-08,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 1920
+      }
+    ],
+    "eye__1": [
+      {
+        "what": "scipy lfilter traces + regenerated noise",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 0,
         "points": 1920
       }
     ],
@@ -2697,11 +2707,21 @@
     ],
     "autocorrelation": [
       {
-        "what": "scipy correlate",
+        "what": "scipy correlate of the regenerated noisy signal",
+        "level": "L1-external-library",
+        "max_abs_error": 7.771561172376096e-16,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 255
+      }
+    ],
+    "autocorrelation__1": [
+      {
+        "what": "scipy correlate of the regenerated noisy signal",
         "level": "L1-external-library",
         "max_abs_error": 1.1102230246251565e-15,
-        "atol": 1e-08,
-        "rtol": 1e-08,
+        "atol": 1e-12,
+        "rtol": 0,
         "points": 255
       }
     ],
@@ -3305,11 +3325,19 @@
     ],
     "matched": [
       {
-        "what": "scipy correlate",
+        "what": "received signal + noise regenerated in Python",
+        "level": "L3-reimplementation",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 96
+      },
+      {
+        "what": "scipy correlate of the regenerated received signal",
         "level": "L1-external-library",
-        "max_abs_error": 0.0,
-        "atol": 1e-08,
-        "rtol": 1e-08,
+        "max_abs_error": 1.7763568394002505e-15,
+        "atol": 1e-12,
+        "rtol": 0,
         "points": 111
       },
       {
@@ -3321,21 +3349,37 @@
         "points": 111
       },
       {
+        "what": "peak lag = argmax of the scipy correlation",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
         "what": "peak lag = true delay",
         "level": "L2-analytic-independent",
         "max_abs_error": 0.0,
-        "atol": 1e-08,
-        "rtol": 1e-08,
+        "atol": 0,
+        "rtol": 0,
         "points": 1
       }
     ],
     "matched__1": [
       {
-        "what": "scipy correlate",
+        "what": "received signal + noise regenerated in Python",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 96
+      },
+      {
+        "what": "scipy correlate of the regenerated received signal",
         "level": "L1-external-library",
         "max_abs_error": 0.0,
-        "atol": 1e-08,
-        "rtol": 1e-08,
+        "atol": 1e-12,
+        "rtol": 0,
         "points": 111
       },
       {
@@ -3347,11 +3391,61 @@
         "points": 111
       },
       {
+        "what": "peak lag = argmax of the scipy correlation",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
         "what": "peak lag = true delay",
         "level": "L2-analytic-independent",
         "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "matched__2": [
+      {
+        "what": "received signal + noise regenerated in Python",
+        "level": "L3-reimplementation",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 96
+      },
+      {
+        "what": "scipy correlate of the regenerated received signal",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0,
+        "points": 111
+      },
+      {
+        "what": "scipy lags",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
         "atol": 1e-08,
         "rtol": 1e-08,
+        "points": 111
+      },
+      {
+        "what": "peak lag = argmax of the scipy correlation",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      },
+      {
+        "what": "peak lag = true delay",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
         "points": 1
       }
     ],

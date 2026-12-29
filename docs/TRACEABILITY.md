@@ -64,11 +64,11 @@ This is numerical verification of the displayed observables, not experimental va
 | 52 | [FSK](#fsk) (`fsk`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | — |
 | 53 | [BPSK](#bpsk) (`bpsk`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | academy.test.js, research-comms.test.js |
 | 54 | [256-QAM](#qam256) (`qam256`) | Engineer | 4 | 4/12/0/4 | L1 | 7.5e-5 | — |
-| 55 | [Eye diagram](#eye) (`eye`) | Intermediate | 1 | 1/0/0/0 | L1 | 4.4e-16 | — |
+| 55 | [Eye diagram](#eye) (`eye`) | Intermediate | 2 | 2/0/0/0 | L1 | 4.4e-16 | — |
 | 56 | [Hamming (7,4) code](#hamming) (`hamming`) | Intermediate | 3 | 0/9/0/0 | L2 | 0.0e+0 | models.test.js, research-estimation.test.js |
 | 57 | [Cross-correlation](#correlation) (`correlation`) | Fundamentals | 2 | 4/2/0/0 | L1 | 3.6e-15 | — |
 | 58 | [Gaussian noise & SNR](#noise) (`noise`) | Fundamentals | 1 | 1/0/1/0 | L1 | 3.0e-3 | — |
-| 59 | [Autocorrelation](#autocorrelation) (`autocorrelation`) | Intermediate | 1 | 1/0/0/0 | L1 | 1.1e-15 | — |
+| 59 | [Autocorrelation](#autocorrelation) (`autocorrelation`) | Intermediate | 2 | 2/0/0/0 | L1 | 1.1e-15 | — |
 | 60 | [Scalar Wiener filter](#wiener) (`wiener`) | Engineer | 3 | 0/6/3/3 | L2 | 9.6e-2 | — |
 | 61 | [Kalman filter](#kalman) (`kalman`) | Engineer | 3 | 0/3/3/0 | L2 | 4.9e-4 | academy.test.js |
 | 62 | [Power spectral density](#psd) (`psd`) | Intermediate | 3 | 3/0/0/0 | L1 | 7.1e-15 | — |
@@ -83,7 +83,7 @@ This is numerical verification of the displayed observables, not experimental va
 | 71 | [Linear chirp](#chirp) (`chirp`) | Fundamentals | 2 | 2/0/0/0 | L1 | 1.1e-16 | advanced.test.js, config.test.js |
 | 72 | [FMCW radar](#fmcw) (`fmcw`) | Intermediate | 3 | 3/3/3/0 | L1 | 4.8e-3 | academy.test.js |
 | 73 | [Array beamforming](#beamforming) (`beamforming`) | Engineer | 3 | 0/3/0/0 | L2 | 1.3e-15 | models.test.js |
-| 74 | [Matched filtering](#matched) (`matched`) | Intermediate | 2 | 4/2/0/0 | L1 | 0.0e+0 | models.test.js |
+| 74 | [Matched filtering](#matched) (`matched`) | Intermediate | 3 | 9/3/3/0 | L1 | 1.8e-15 | models.test.js |
 | 75 | [Range-Doppler map](#rangedoppler) (`rangedoppler`) | Advanced | 4 | 4/8/0/0 | L1 | 3.9e-13 | academy.test.js, research-comms.test.js |
 | 76 | [BER versus Eb/N₀](#ber) (`ber`) | Engineer | 4 | 0/16/0/8 | L2 | 4.1e-8 | academy.test.js, research-comms.test.js |
 | 77 | [Raised cosine](#raisedcosine) (`raisedcosine`) | Engineer | 5 | 20/16/0/0 | L1 | 3.0e-2 | research-comms.test.js |
@@ -95,7 +95,7 @@ This is numerical verification of the displayed observables, not experimental va
 
 ## Totals
 
-82/82 models, 226/226 cases, 177,581 numerical observations. Strongest evidence per model: L1 54, L2 28, L3 0, L4 0.
+82/82 models, 229/229 cases, 180,270 numerical observations. Strongest evidence per model: L1 54, L2 28, L3 0, L4 0.
 
 ## Per-experiment detail
 
@@ -1268,7 +1268,8 @@ This is numerical verification of the displayed observables, not experimental va
 - References: J. G. Proakis, M. Salehi, Digital Communications, 5th ed., McGraw-Hill, 2008.
 - Options validated: continuous parameters only
 - Checks:
-  - L1 · scipy lfilter traces · max error 4.44e-16 (atol 1e-8, rtol 1e-8, 1920 points)
+  - L1 · scipy lfilter traces + regenerated noise · max error 4.44e-16 (atol 1e-12, rtol 0, 1920 points)
+  - L1 · scipy lfilter traces + regenerated noise · max error 4.44e-16 (atol 1e-12, rtol 0, 1920 points)
 
 ### hamming
 
@@ -1330,7 +1331,8 @@ This is numerical verification of the displayed observables, not experimental va
 - References: A. V. Oppenheim, R. W. Schafer, Discrete-Time Signal Processing, 3rd ed., Pearson, 2010. ; S. M. Kay, Fundamentals of Statistical Signal Processing, Vol. I: Estimation Theory, Prentice Hall, 1993.
 - Options validated: continuous parameters only
 - Checks:
-  - L1 · scipy correlate · max error 1.11e-15 (atol 1e-8, rtol 1e-8, 255 points)
+  - L1 · scipy correlate of the regenerated noisy signal · max error 7.77e-16 (atol 1e-12, rtol 0, 255 points)
+  - L1 · scipy correlate of the regenerated noisy signal · max error 1.11e-15 (atol 1e-12, rtol 0, 255 points)
 
 ### wiener
 
@@ -1687,12 +1689,21 @@ This is numerical verification of the displayed observables, not experimental va
 - References: M. A. Richards, Fundamentals of Radar Signal Processing, 2nd ed., McGraw-Hill, 2014. ; S. M. Kay, Fundamentals of Statistical Signal Processing, Vol. II: Detection Theory, Prentice Hall, 1998.
 - Options validated: continuous parameters only
 - Checks:
-  - L1 · scipy correlate · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 111 points)
+  - L3 · received signal + noise regenerated in Python · max error 1.11e-16 (atol 1e-12, rtol 0, 96 points)
+  - L1 · scipy correlate of the regenerated received signal · max error 1.78e-15 (atol 1e-12, rtol 0, 111 points)
   - L1 · scipy lags · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 111 points)
-  - L2 · peak lag = true delay · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 1 points)
-  - L1 · scipy correlate · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 111 points)
+  - L1 · peak lag = argmax of the scipy correlation · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · peak lag = true delay · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L3 · received signal + noise regenerated in Python · max error 0.00e+0 (atol 1e-12, rtol 0, 96 points)
+  - L1 · scipy correlate of the regenerated received signal · max error 0.00e+0 (atol 1e-12, rtol 0, 111 points)
   - L1 · scipy lags · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 111 points)
-  - L2 · peak lag = true delay · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 1 points)
+  - L1 · peak lag = argmax of the scipy correlation · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · peak lag = true delay · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L3 · received signal + noise regenerated in Python · max error 0.00e+0 (atol 1e-12, rtol 0, 96 points)
+  - L1 · scipy correlate of the regenerated received signal · max error 0.00e+0 (atol 1e-12, rtol 0, 111 points)
+  - L1 · scipy lags · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 111 points)
+  - L1 · peak lag = argmax of the scipy correlation · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · peak lag = true delay · max error 0.00e+0 (atol 0, rtol 0, 1 points)
 
 ### rangedoppler
 

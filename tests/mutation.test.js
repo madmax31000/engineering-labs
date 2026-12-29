@@ -24,8 +24,17 @@ test('mutation runner: nonexistent interpreter -> exit 2, no CAUGHT', () => {
   assert.doesNotMatch(run.stdout, /CAUGHT/);
 });
 
-test('mutation list keeps the three counter-audit regressions, each with a specific signature', () => {
-  for (const tag of ['counter-audit 1', 'counter-audit 2a', 'counter-audit 2b']) {
+test('mutation list keeps the regressions of both counter-audits, each with a specific signature', () => {
+  for (const tag of [
+    'counter-audit 1',
+    'counter-audit 2a',
+    'counter-audit 2b',
+    'inventory: omitted eye',
+    'STFT: ignore requested window size',
+    'default noise: eye',
+    'default noise: autocorrelation',
+    'default noise: matched'
+  ]) {
     const m = MUTATIONS.find(x => x[0].startsWith(tag));
     assert.ok(m, tag);
     assert.ok(m[5] instanceof RegExp && m[5].source.length > 8, tag + ' signature');

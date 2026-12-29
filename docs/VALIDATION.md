@@ -83,12 +83,12 @@ Still not claimed: experimental validation on hardware, external peer review, ce
 
 | Suite | Result |
 |---|---|
-| Experiments (`validate-science.py`) | 82/82 models, 226/226 cases, 177,581 numerical observations, every UI option value covered |
+| Experiments (`validate-science.py`) | 82/82 models, 229/229 cases, 180,270 numerical observations, every UI option value covered |
 | Workbench (`validate-workbench.py`) | 34/34 scenarios, 261,256 observations |
 | Advanced workbench (`validate-advanced.py`) | 19/19 scenarios, 78,160 observations |
-| Total | 279 scenarios, 516,997 observations (NumPy 2.2.4, SciPy 1.15.3, PyWavelets 1.8.0) |
+| Total | 282 scenarios, 519,686 observations (NumPy 2.2.4, SciPy 1.15.3, PyWavelets 1.8.0) |
 
-Checks by level: L1 458, L2 519, L3 119, L4 53. Strongest level per model: L1 54, L2 28, L3 0, L4 0.
+Checks by level: L1 465, L2 520, L3 122, L4 53. Strongest level per model: L1 54, L2 28, L3 0, L4 0.
 The last five experiments that rested on L3 (compressor, epicycles, quantization, reconstruct, step)
 gained independent paths after the counter-audit: compressor (midpoint integral of the slope
 definition, L2), epicycles (`N·ifft` of the two-coefficient spectrum, L1), quantization (exhaustive
@@ -105,12 +105,33 @@ executes no check fails, the expected scenario count is enforced, validators run
 Permanent guards: 8 unit tests of the comparison helpers (`scripts/tests/`; 4 of them fail on the
 pre-patch helpers) and the mutation suite below.
 
+**Counter-audit of fd3090d (29 December 2026).** A second external counter-audit found no error in the
+delivered calculations but two faults the validators accepted, both reproduced on scratch copies before
+correction:
+
+1. *Incomplete inventory.* With `eye` removed from the export, `validate-science.py` passed with 81/81
+   models and 225/225 cases. The validator now holds the reviewed list of the 82 models and their case
+   counts (`CASE_COUNTS`) and fails on any missing or unexpected entry; update it whenever a model or
+   stress case is added or retired.
+2. *Ignored FFT size.* With the size forced to 256 in `timeFrequency`, the 19 advanced scenarios and the
+   28 tests of `advanced.test.js` passed, because SciPy was given the size returned by the code under test.
+   The reference now uses the requested size, and hop, bins and frame count are checked.
+
+The same review noted that eye, autocorrelation and matched were only validated with their noise set to
+zero: scaling that noise by 1.01 left 226/226 cases passing. Their default states are now validated with
+the noise on. The seeded noise is regenerated in Python (a replica of the generator, hence L3 for the noise
+itself) and the outputs are recomputed with SciPy (L1), absolute tolerance 1e-12. Maximum absolute errors:
+4.4e-16 (eye), 7.8e-16 (autocorrelation), 1.8e-15 (matched, true lag of 25 samples recovered). The
+noise-free states are kept as extra cases (226 → 229).
+
 **Mutation suite** (`node scripts/mutation.mjs`, in CI). The three validators must first pass on the
-unmodified code (otherwise exit 2, nothing counted); then 17 faults are injected one at a time into a
+unmodified code (otherwise exit 2, nothing counted); then 22 faults are injected one at a time into a
 scratch copy, and each must make its validator fail with its expected signature: 7 model faults (analytic
 signal gain, RBJ peaking α, analysis window, Kalman gain, Goertzel coefficient, Q function, workbench
-window), the 3 counter-audit defects, 2 vacuous passes (a case that executes no check, an empty Monte
-Carlo BER series) and 5 faults in the former L3 models. Result at the current commit: 17/17 detected. The
+window), the 3 defects of the first counter-audit, the 2 of the second, 3 faults in the default noise (eye,
+autocorrelation, matched), 2 vacuous passes (a case that executes no check, an empty Monte
+Carlo BER series) and 5 faults in the former L3 models. Result at the current commit: 22/22 detected
+(17/17 at fd3090d, before the second counter-audit). The first
 three counter-audit mutations are missed by the pre-patch code (checked once, not in CI).
 
 **Twelve experiments added for 1.0.0** (`public/signal/research/`, validators in `scripts/science/`). Each

@@ -64,7 +64,7 @@ Each validator prints `PASS`/`FAIL` per case and exits non-zero on any failure o
 
 | Suite | Result |
 |---|---|
-| Experiments | 82/82 models, 226/226 cases, 177,581 observations; checks L1 458, L2 519, L3 119, L4 53 |
+| Experiments | 82/82 models, 229/229 cases, 180,270 observations; checks L1 465, L2 520, L3 122, L4 53 |
 | Strongest level per model | L1 54, L2 28, L3 0, L4 0 |
 | Workbench | 34/34 scenarios, 261,256 observations |
 | Advanced workbench | 19/19 scenarios, 78,160 observations |

@@ -21,8 +21,8 @@ node scripts/serve.mjs                     # http://127.0.0.1:4173 avec les en-t
 ```
 
 ## État (mission finale 1.0, 29/12/2026 — voir `git log -1`)
-- 82 expériences. Validation science : 82/82 modèles, 226/226 cas, 177 581 observations ; niveau le plus fort L1 54, L2 28, L3 0, L4 0 ; vérifications L1 458, L2 519, L3 119, L4 53. Atelier 34/34, avancée 19/19. Total 279 scénarios, 516 997 observations.
-- Tests : Node 342/342, Python 8/8 (`scripts/tests`), ESLint/ruff/Prettier propres, validateurs `-W error --check`, mutation 17/17 (référence valide exigée).
+- 82 expériences. Validation science : 82/82 modèles, 229/229 cas, 180 270 observations ; niveau le plus fort L1 54, L2 28, L3 0, L4 0 ; vérifications L1 465, L2 520, L3 122, L4 53. Atelier 34/34, avancée 19/19. Total 282 scénarios, 519 686 observations.
+- Tests : Node 342/342, Python 8/8 (`scripts/tests`), ESLint/ruff/Prettier propres, validateurs `-W error --check`, mutation 22/22 (référence valide exigée).
 - e2e Chromium : tout passe, dont Worker + hydratation identique au rendu principal sur 82 pages. Firefox 153.8 ESR (BiDi, script hors dépôt) : 82/82 + 6 pages, 0 erreur. axe : 344 analyses, 0 violation. Balayage fonctionnel : 390 contrôles FR/EN, reset, mise en page 390/768/1440 px : 0 défaut.
 - Lighthouse mobile 3 mesures/page (`docs/PERFORMANCE.md`) : 82/82 pages d'expérience aux objectifs (TBT médian 96 ms, pire 176 ms ; réf. b5ae5b9 0/82, 339 ms). `/signal/` 617 → 96 ms. Atelier 281 ms et parcours 253 ms : objectif non atteint. Proxy INP : médiane 28 ms, max 133 ms.
 - Architecture : pré-rendu + hydratation (`views.js`), groupes (`groups.js`), Worker (`run-worker.js`), dessin progressif ; voir `docs/ARCHITECTURE.md`.
@@ -37,10 +37,11 @@ node scripts/serve.mjs                     # http://127.0.0.1:4173 avec les en-t
 - Pages anglaises rendues côté client (pas d'hydratation).
 
 ## Prochaine action prioritaire
-1. CI verte sur `6d95b79` (run 52570114672, 3/3 jobs) ; vérifier celle du commit de documentation qui suit.
-2. Décisions du propriétaire : licence, contre-audit éventuel, fusion dans `main`, tag v1.0.0, déploiement.
+1. CI verte sur `fd3090d` (run 52570697076, 3/3 jobs) ; vérifier celle du commit du second contre-audit (onglet Actions).
+2. Décisions du propriétaire : licence, fusion dans `main`, tag v1.0.0, déploiement.
 
 ## Journal
+- Second contre-audit (fd3090d) — inventaire figé des modèles et cas (`CASE_COUNTS`, à tenir à jour), taille de FFT demandée imposée, bruit par défaut validé pour eye/autocorrelation/matched, 22 mutations.
 - Mission finale 1.0 — vérification complète, Lighthouse 82×3 avant/après, corrections a11y/i18n/hydratation, /signal/, atelier, parcours, docs.
 - rc.1 en CI — correctif `node --test` (Node 22), actions Node 24 épinglées, analyse TBT documentée.
 - rc.1 finalisée — en-tête commun, 256-QAM mesurée, Haar (PyWavelets), chemins indépendants sine/phasor/exponential/doppler, mutation, rapport final.

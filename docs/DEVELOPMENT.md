@@ -37,6 +37,9 @@
    `bibliography.js`) on the module or rely on the chapter default. Only cite published works you can check.
 3. **Stress cases.** `stress: [{...}, …]` on the module (or in `scripts/export-models.mjs`). Every option
    value of every choice field must appear in at least one validated case: the validator fails otherwise.
+   Update the reviewed inventory `CASE_COUNTS` in `scripts/validate-science.py` (one entry per model, number
+   of cases including the default): any difference with the export fails. Default states are validated as
+   the user sees them, noise included.
 4. **Validation.** Add a branch to `check(ctx)` in `scripts/science/<group>.py` (return `True` when the id is
    handled). `ctx` provides `id, s (state), r (result), p(i, j, k)` (plot data), `eq(actual, expected, level,
    what, atol, rtol)`, `true(cond, level, what)`, `met(n)` and the level constants.

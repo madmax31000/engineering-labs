@@ -14,9 +14,9 @@ Last full run: December 29, 2026.
 | Static analysis JS (ESLint 10, recommended rules + eqeqeq) | `npm run lint` | 0 finding |
 | Static analysis Python (ruff, pyflakes rules) | `ruff check --select F,E9 scripts` | 0 finding |
 | Formatting (Prettier 3.4.2) | `npm run format:check` | clean |
-| Scientific validation | `python -W error scripts/validate-science.py --check` | 82/82 models, 226/226 cases, 177,581 observations |
+| Scientific validation | `python -W error scripts/validate-science.py --check` | 82/82 models, 229/229 cases, 180,270 observations |
 | Workbench / advanced validation | `validate-workbench.py`, `validate-advanced.py` (`-W error --check`) | 34/34 and 19/19 scenarios |
-| Mutation testing of the validators | `node scripts/mutation.mjs` | baseline passes; 17/17 injected faults detected |
+| Mutation testing of the validators | `node scripts/mutation.mjs` | baseline passes; 22/22 injected faults detected |
 | End-to-end (headless Chromium, CDP) | `npm run e2e` | all checks pass (see below); 0 CSP violation, 0 console error |
 
 **End-to-end content:** every experiment page hydrates (charts drawn, data tables filled, metrics equal

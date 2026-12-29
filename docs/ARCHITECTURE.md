@@ -145,7 +145,7 @@ The validators fail on any mismatch and on any option value offered by the UI th
 - **science**: Python 3.12 with `requirements.txt` (numpy 2.2.4, scipy 1.15.3, PyWavelets 1.8.0) and `requirements-dev.txt`
   (ruff); `ruff check --select F,E9 scripts`; the three validators with `--check`.
 - **science** also runs the validator unit tests (`python -W error -m unittest discover -s scripts/tests`),
-  the validators with `-W error`, and `node scripts/mutation.mjs` (17 injected faults; a broken baseline
+  the validators with `-W error`, and `node scripts/mutation.mjs` (22 injected faults; a broken baseline
   or a missing interpreter exits 2 and counts nothing).
 - **e2e**: build, serve `dist/` with production headers, run `e2e/run.mjs` in headless Chrome.
 

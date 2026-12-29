@@ -1,6 +1,5 @@
 import { makeModules } from '../public/signal/experiments.js';
 import { gaussian } from '../public/core/dsp.js';
-const variants = { autocorrelation: { noise: 0 }, eye: { noise: 0 }, matched: { noise: 0 } };
 const stress = {
   qam256: [{ snr: 5 }, { snr: 30 }, { snr: 40 }],
   fourier: [
@@ -68,7 +67,10 @@ const stress = {
     { N: 16, theta: -60 },
     { N: 2, theta: 60 }
   ],
-  matched: [{ delay: 60, noise: 0 }],
+  // Default states keep their seeded noise (regenerated in Python); noise-free cases are extra.
+  eye: [{ noise: 0 }],
+  autocorrelation: [{ noise: 0 }],
+  matched: [{ noise: 0 }, { delay: 60, noise: 0 }],
   hamming: [
     { word: 0, err: 0 },
     { word: 15, err: 7 }
@@ -101,7 +103,6 @@ for (const m of makeModules((a, b) => a)) {
   fields[m.id] = m.fields
     .filter(f => f.options)
     .map(f => ({ key: f.key, options: f.options.map(o => (Array.isArray(o) ? o[0] : o)) }));
-  Object.assign(state, variants[m.id] || {});
   data[m.id] = { state, result: m.run(state) };
   for (const [i, change] of [...(stress[m.id] || []), ...(m.stress || [])].entries()) {
     const v = { ...state, ...change };

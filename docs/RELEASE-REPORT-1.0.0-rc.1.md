@@ -28,12 +28,12 @@ Ampleur : 43 commits sur `main..signal-lab-v2`, 104 fichiers, +31 k / −1,5 k l
 | Mesure | Avant (lot A/B) | rc.1 actuelle (après contre-audit et mission finale) |
 |---|---|---|
 | Expériences | 70 | 82 |
-| Cas de validation scientifique | 147/147 (94 624 valeurs) | 226/226 (177 581 observations) |
+| Cas de validation scientifique | 147/147 (94 624 valeurs) | 229/229 (180 270 observations) |
 | Preuve la plus forte par modèle | L1 39, L2 20, L3 9, L4 2 | L1 54, L2 28, **L3 0, L4 0** |
-| Total validations (science + atelier + avancée) | — | 279 scénarios, 516 997 observations |
+| Total validations (science + atelier + avancée) | — | 282 scénarios, 519 686 observations |
 | Tests Node | 264/264 | 342/342 (+ 8/8 tests Python des validateurs) |
 | Lint JS / Python | aucun linter | 0 / 0 |
-| Mutation des validateurs | — | 17/17 fautes détectées, référence valide exigée |
+| Mutation des validateurs | — | 22/22 fautes détectées, référence valide exigée |
 | axe-core WCAG 2.2 A/AA | non mesuré | 0 violation sur 344 analyses (89 pages FR + 83 EN, bureau et mobile) |
 | Lighthouse mobile, accueil | 63 (TBT 2 760 ms) | 100 (TBT médian 61 ms) |
 | Lighthouse mobile, 82 pages d'expérience (3 mesures/page) | 0/82 aux objectifs (réf. `b5ae5b9` : TBT médian 339 ms, max 683 ms) | **82/82** aux objectifs (TBT médian 96 ms, pire médiane 176 ms ; LCP ≤ 2,13 s ; CLS 0) |
@@ -57,6 +57,23 @@ Détail par page : `docs/PERFORMANCE.md` ; méthode et suites : `docs/QUALITY.md
 - Corrigés pendant la vérification : deux cibles tactiles < 24 px (WCAG 2.2), noms accessibles anglais
   sur les pages françaises (`Language`, `Experiments`, spectrogramme et DSP de l'atelier), résumés
   pré-rendus dont le bruit flottant différait entre Node et le navigateur.
+
+## 3 ter. Second contre-audit, de `fd3090d` (29/12/2026)
+
+Aucune erreur trouvée dans les calculs livrés ; deux défauts des validateurs, reproduits sur des copies
+jetables avant correction :
+
+| Défaut | Avant (`fd3090d`) | Après |
+|---|---|---|
+| Inventaire incomplet : `eye` retiré de l'export | 81/81 modèles, 225/225 cas, code 0 | `FAIL inventory`, code 1 |
+| Taille de FFT forcée à 256 dans `timeFrequency` | 19/19 scénarios et 28/28 tests JS, code 0 | `STFT geometry mismatch`, code 1 |
+| Complément : bruit de eye, autocorrelation et matched multiplié par 1,01 | 226/226 cas, code 0 | trois mutations détectées |
+
+- Les états par défaut de ces trois modèles sont validés avec leur bruit, régénéré en Python : écarts
+  absolus maximaux 4,4 × 10⁻¹⁶, 7,8 × 10⁻¹⁶ et 1,8 × 10⁻¹⁵ ; retard de 25 échantillons retrouvé.
+- Mutation : 17/17 à `fd3090d` (résultat historique) ; 19 avec le patch fourni ; 22/22 avec les trois
+  mutations du bruit.
+- Performance, axe et Firefox n'ont pas été remesurés : aucun modèle ni fichier d'interface ne change.
 
 ## 3. Tests exécutés et références
 
@@ -95,8 +112,8 @@ TBT de l'accueil 2,8 s ; doc périmée (« 8 problèmes », « Chromium seul »)
 
 | # | Critère | Lot A/B | rc.1 | Preuve / ce qui manque pour 10 |
 |---|---|---|---|---|
-| 1 | Rigueur scientifique | 8 | 9 | L3 0, L4 0, mutation 17/17 avec référence valide, bandes statistiques 5σ ; pas de revue par les pairs |
-| 2 | Exactitude mathématique | 9 | 9 | 226 cas ; formules corrigées ; pas de relecture externe |
+| 1 | Rigueur scientifique | 8 | 9 | L3 0, L4 0, mutation 22/22 avec référence valide, bandes statistiques 5σ ; pas de revue par les pairs |
+| 2 | Exactitude mathématique | 9 | 9 | 229 cas ; formules corrigées ; pas de relecture externe |
 | 3 | Couverture DSP | 6 | 8 | 82 expériences dont communications, radar, estimation |
 | 4 | Qualité des simulations | 7 | 8 | Monte-Carlo BER/QAM/ROC avec bandes binomiales ; pas de canal réel |
 | 5 | Richesse fonctionnelle | 7 | 8 | restauration de session, URL par expérience ; pas d'annuler/rétablir |
@@ -133,6 +150,7 @@ Branche poussée par le propriétaire le 29/12/2026. Historique des exécutions 
 | 52429082869 | `b5ae5b9` | succès (3/3) | chemins indépendants des 5 modèles L3 |
 | 52569283322 | `1096186` | échec (`e2e`) | contrôle « DOM conservé » sujet à une course (capture 100 ms après la navigation) : 81/82 en CI |
 | 52570114672 | `6d95b79` | succès (3/3) | contrôle par observateur installé avant l'analyse + contrôle négatif ; 82/82 en CI |
+| 52570697076 | `fd3090d` | succès (3/3) | version examinée par le second contre-audit |
 
 Le résultat du dernier commit (celui qui ajoute cette section) est visible dans l'onglet Actions.
 Vercel a construit une prévisualisation de la branche (statut « success ») ; elle est protégée par

@@ -49,6 +49,15 @@ Labels used earlier in the Git history (v0.1.0 … v1.3, 2.0) are internal devel
   replaced after hydration by the values computed in the browser (floating-point noise can differ between
   engines).
 
+### Second counter-audit (of fd3090d)
+- Science validator: reviewed inventory of the 82 models and 229 cases; a missing or unexpected entry fails.
+- Advanced validator: the SciPy reference uses the requested FFT size, and the STFT geometry is checked.
+- eye, autocorrelation and matched are validated with their default noise, regenerated in Python; the
+  noise-free states remain as extra cases (229 cases, 180,270 observations; 282 scenarios and 519,686
+  observations over the three suites).
+- Mutation testing: 22 injected faults (17 before; 2 for the counter-audit defects, 3 for the default noise).
+- No change to the site's models or interface; the published evidence (`validation.json`) is regenerated.
+
 ### Changed
 - Lab page uses the shared site header; mobile navigation folded behind a toggle.
 - Landing page: lightweight generated catalogue and cached animation layer (Lighthouse mobile performance
