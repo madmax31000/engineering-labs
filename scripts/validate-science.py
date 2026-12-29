@@ -30,20 +30,24 @@ import pywt
 L1, L2, L3, L4 = 'L1-external-library', 'L2-analytic-independent', 'L3-reimplementation', 'L4-property'
 LEVELS = (L1, L2, L3, L4)
 
-data = json.loads(subprocess.check_output(['node', 'scripts/export-models.mjs']))
-fixtures = data.pop('_noise')
-fields = data.pop('_fields')
 checks = {}
+if __name__ == '__main__':  # importable without running (scripts/tests/test_validators.py)
+    data = json.loads(subprocess.check_output(['node', 'scripts/export-models.mjs']))
+    fixtures = data.pop('_noise')
+    fields = data.pop('_fields')
 sys.path.insert(0, str(Path(__file__).parent))
 from science import comms, estimation  # noqa: E402  experiment groups added for 1.0.0
 GROUPS = (comms, estimation)
 
 
 def compare(case, actual, expected, atol, rtol, level, what):
-    a, b = np.asarray(actual, dtype=float), np.asarray(expected, dtype=float)
+    dtype = complex if np.iscomplexobj(actual) or np.iscomplexobj(expected) else float
+    a, b = np.asarray(actual, dtype=dtype), np.asarray(expected, dtype=dtype)
     if a.shape != b.shape:
         raise AssertionError(f'{case} [{what}]: shapes {a.shape} vs {b.shape}')
-    err = float(np.max(np.abs(a - b))) if a.size else 0.0
+    if a.size == 0:  # np.allclose([], []) is True: an empty output must never pass a comparison
+        raise AssertionError(f'{case} [{what}]: empty comparison')
+    err = float(np.max(np.abs(a - b)))
     if not np.allclose(a, b, atol=atol, rtol=rtol):
         raise AssertionError(f'{case} [{what}]: max error {err:.6g}, tolerance {atol:g} + {rtol:g} relative')
     checks.setdefault(case, []).append(
@@ -88,7 +92,10 @@ def check(case, s, r):
     def eq(a, b, level, what, atol=1e-8, rtol=1e-8):
         compare(case, a, b, atol, rtol, level, what)
 
-    def true(cond, level, what):
+    def true(cond, level, what, over=None):
+        # `over`: the elements a quantified property ranges over; all() of nothing is vacuously true.
+        if over is not None and len(over) == 0:
+            raise AssertionError(f'{case} [{what}]: property over an empty set')
         if not cond:
             raise AssertionError(f'{case} [{what}]: property violated')
         checks.setdefault(case, []).append({'what': what, 'level': level, 'max_abs_error': 0.0, 'atol': 0,
@@ -170,7 +177,7 @@ def check(case, s, r):
         x = s['a'] * sin(5, t(256, 256))
         expected = -1 + q * np.floor((x + 1) / q + .5)
         eq(p(0, 1), expected, L3, 'quantized levels')
-        true(np.all(np.abs(p(1)) <= q / 2 + 1e-12), L4, '|e| <= Δ/2')
+        true(np.all(np.abs(p(1)) <= q / 2 + 1e-12), L4, '|e| <= Δ/2', over=p(1))
     elif id == 'fir':
         h = signal.firwin(s['n'], s['fc'], fs=512, window='hamming')
         eq(p(), h, L1, 'scipy firwin')
@@ -406,7 +413,7 @@ def check(case, s, r):
                 v = max(sample, v * decay)
                 out.append(v)
             eq(p(0, 2), out, L3, 'ideal diode-RC peak detector')
-            true(np.all(np.array(out) >= x - 1e-12), L4, 'detector output >= input')
+            true(np.all(np.array(out) >= x - 1e-12), L4, 'detector output >= input', over=out)
     elif id in ('ask', 'fsk', 'bpsk'):
         bits = p(0, 1)
         tt = p(0, 0, 'x')
@@ -576,52 +583,60 @@ def check(case, s, r):
         raise AssertionError('No benchmark for ' + id)
 
 
-failures = {}
-for case, v in data.items():
-    try:
-        check(case, v['state'], v['result'])
-        print('PASS', case)
-    except Exception as e:
-        failures[case] = str(e)
-        print('FAIL', case, e)
 
-# Coverage: every option value offered by the UI must appear in a validated case.
-uncovered = []
-for model, flds in fields.items():
-    for f in flds:
-        used = {str(v['state'][f['key']]) for k, v in data.items() if k.split('__')[0] == model}
-        uncovered += [f'{model}.{f["key"]}={o}' for o in f['options'] if str(o) not in used]
-if uncovered:
-    failures['_coverage'] = 'option values never validated: ' + ', '.join(uncovered)
-    print('FAIL coverage', uncovered)
+def main():
+    failures = {}
+    for case, v in data.items():
+        try:
+            check(case, v['state'], v['result'])
+            if not checks.get(case):  # a case that executed no check must fail, not be skipped
+                raise AssertionError(f'{case}: no check executed')
+            print('PASS', case)
+        except Exception as e:
+            failures[case] = str(e)
+            print('FAIL', case, e)
 
-passed = [c for c in data if c in checks and c not in failures]
-models = {c.split('__')[0] for c in data}
-passed_models = {c.split('__')[0] for c in passed} - {c.split('__')[0] for c in failures}
-by_model = {}
-for c in passed:
-    by_model.setdefault(c.split('__')[0], set()).update(x['level'] for x in checks[c])
-strongest = {m: min(lv, key=LEVELS.index) for m, lv in by_model.items()}
-level_summary = {lv: sorted(m for m, s in strongest.items() if s == lv) for lv in LEVELS}
-check_counts = {lv: sum(1 for c in passed for x in checks[c] if x['level'] == lv) for lv in LEVELS}
-report = {
-    'numpy': np.__version__, 'scipy': scipy.__version__,
-    'total_models': len(models), 'passed_models': len(passed_models),
-    'total_cases': len(data), 'passed_cases': len(passed), 'failed': failures,
-    'points_checked': sum(x['points'] for c in passed for x in checks[c]),
-    'levels': {L1: 'NumPy/SciPy routine computing the quantity from the inputs',
-               L2: 'closed form, quadrature or theory via a different computational path',
-               L3: 'same published algorithm independently re-coded in Python (detects coding errors only)',
-               L4: 'invariant or consistency property only'},
-    'checks_by_level': check_counts,
-    'models_by_strongest_level': level_summary,
-    'option_coverage': 'all option values validated' if not uncovered else uncovered,
-    'cases': {c: checks[c] for c in passed},
-    'scope': 'Numerical verification of displayed observables for defaults, extrema-type stress cases and every '
-             'UI option value. Not experimental validation, not external peer review, not certification.'}
-if '--check' not in sys.argv:
-    Path('public/signal/validation.json').write_text(json.dumps(report, indent=2) + '\n')
-print(f"{len(passed_models)}/{len(models)} models; {len(passed)}/{len(data)} cases; {report['points_checked']} numerical observations")
-print('strongest evidence per model: ' + ', '.join(f'{lv.split("-")[0]} {len(level_summary[lv])}' for lv in LEVELS))
-print('checks by level: ' + ', '.join(f'{lv.split("-")[0]} {n}' for lv, n in check_counts.items()))
-sys.exit(bool(failures))
+    # Coverage: every option value offered by the UI must appear in a validated case.
+    uncovered = []
+    for model, flds in fields.items():
+        for f in flds:
+            used = {str(v['state'][f['key']]) for k, v in data.items() if k.split('__')[0] == model}
+            uncovered += [f'{model}.{f["key"]}={o}' for o in f['options'] if str(o) not in used]
+    if uncovered:
+        failures['_coverage'] = 'option values never validated: ' + ', '.join(uncovered)
+        print('FAIL coverage', uncovered)
+
+    passed = [c for c in data if c in checks and c not in failures]
+    models = {c.split('__')[0] for c in data}
+    passed_models = {c.split('__')[0] for c in passed} - {c.split('__')[0] for c in failures}
+    by_model = {}
+    for c in passed:
+        by_model.setdefault(c.split('__')[0], set()).update(x['level'] for x in checks[c])
+    strongest = {m: min(lv, key=LEVELS.index) for m, lv in by_model.items()}
+    level_summary = {lv: sorted(m for m, s in strongest.items() if s == lv) for lv in LEVELS}
+    check_counts = {lv: sum(1 for c in passed for x in checks[c] if x['level'] == lv) for lv in LEVELS}
+    report = {
+        'numpy': np.__version__, 'scipy': scipy.__version__,
+        'total_models': len(models), 'passed_models': len(passed_models),
+        'total_cases': len(data), 'passed_cases': len(passed), 'failed': failures,
+        'points_checked': sum(x['points'] for c in passed for x in checks[c]),
+        'levels': {L1: 'NumPy/SciPy routine computing the quantity from the inputs',
+                   L2: 'closed form, quadrature or theory via a different computational path',
+                   L3: 'same published algorithm independently re-coded in Python (detects coding errors only)',
+                   L4: 'invariant or consistency property only'},
+        'checks_by_level': check_counts,
+        'models_by_strongest_level': level_summary,
+        'option_coverage': 'all option values validated' if not uncovered else uncovered,
+        'cases': {c: checks[c] for c in passed},
+        'scope': 'Numerical verification of displayed observables for defaults, extrema-type stress cases and every '
+                 'UI option value. Not experimental validation, not external peer review, not certification.'}
+    if '--check' not in sys.argv:
+        Path('public/signal/validation.json').write_text(json.dumps(report, indent=2) + '\n')
+    print(f"{len(passed_models)}/{len(models)} models; {len(passed)}/{len(data)} cases; {report['points_checked']} numerical observations")
+    print('strongest evidence per model: ' + ', '.join(f'{lv.split("-")[0]} {len(level_summary[lv])}' for lv in LEVELS))
+    print('checks by level: ' + ', '.join(f'{lv.split("-")[0]} {n}' for lv, n in check_counts.items()))
+    sys.exit(bool(failures))
+
+
+if __name__ == '__main__':
+    main()

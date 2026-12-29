@@ -18,15 +18,16 @@ payload={'cases':cases,'chain':chain}
 js="""import {timeFrequency,pipelineCode} from './public/workbench/advanced.js'; import {process as apply} from './public/workbench/engine.js'; let s='';for await(const c of process.stdin)s+=c;const {cases,chain}=JSON.parse(s);console.log(JSON.stringify({cases:cases.map(c=>{const r=timeFrequency(c.x,c.fs,c.n);return {...r,psd:Array.from(r.psd),density:Array.from(r.density)}}),code:pipelineCode(chain,1000),output:Array.from(apply(cases[0].x,1000,chain))}));"""
 r=json.loads(subprocess.run(['node','--input-type=module','-e',js],input=json.dumps(payload),text=True,capture_output=True,check=True,cwd=root).stdout)
 report=[]
-for c,a in zip(cases,r['cases']):
+for c,a in zip(cases, r['cases'], strict=True):
     f,t,p=signal.spectrogram(np.asarray(c['x']),fs=c['fs'],window='hann',nperseg=a['n'],noverlap=a['n']-a['hop'],detrend=False,scaling='density',mode='psd')
     fw,pw=signal.welch(np.asarray(c['x']),fs=c['fs'],window='hann',nperseg=a['n'],noverlap=a['n']-a['hop'],detrend=False,scaling='density')
     actual=np.array(a['density']).reshape(a['frames'],a['bins']).T
+    assert p.size>0 and pw.size>0 and len(a['psd'])==pw.size,('empty or truncated spectrum',c['kind'],c['fs'],c['n'])
     np.testing.assert_allclose(actual,p,rtol=1e-8,atol=1e-12)
     np.testing.assert_allclose(a['psd'],pw,rtol=1e-8,atol=1e-12)
     report.append({'case':f"{c['kind']}-{c['fs']}-{c['n']}",'observations':int(p.size+pw.size),'max_abs_error':float(max(np.max(abs(actual-p)),np.max(abs(a['psd']-pw))))})
 ns={};exec(r['code'],ns)
-actual=ns['signal_lab'](cases[0]['x']);np.testing.assert_allclose(actual,r['output'],rtol=1e-8,atol=1e-10)
+actual=ns['signal_lab'](cases[0]['x']);assert len(actual)==len(cases[0]['x'])>0,'exported pipeline output length';np.testing.assert_allclose(actual,r['output'],rtol=1e-8,atol=1e-10)
 report.append({'case':'export-python-all-stages','observations':len(actual),'max_abs_error':float(np.max(abs(actual-r['output'])))})
 out={'scope':'synthetic numerical verification; no hardware calibration or external certification','reference':f'NumPy {np.__version__}; SciPy {scipy.__version__}','cases':len(report),'observations':sum(c['observations'] for c in report),'results':report}
 if '--check' not in sys.argv: (root/'public/workbench/advanced-validation.json').write_text(json.dumps(out,indent=2)+'\n')

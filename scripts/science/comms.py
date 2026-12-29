@@ -131,8 +131,8 @@ def check(ctx):
         # The JS curve uses a Chebyshev erfc fit (fractional error < 1.2e-7 → 5e-8 in log10).
         eq(y, ref, L2, 'theoretical BER = Gaussian integral over Gray decision regions', atol=1e-6, rtol=0)
         ex, ek, en = p(0, 1, 'x'), p(0, 1, 'k'), p(0, 1, 'n')
-        true(all(binomial_ok(k, n, ber_reference(s['mod'], e)) for e, k, n in zip(ex, ek, en)), L2,
-             'every Monte Carlo BER point inside its binomial 4.5σ band around theory')
+        true(all(binomial_ok(k, n, ber_reference(s['mod'], e)) for e, k, n in zip(ex, ek, en, strict=True)), L2,
+             'every Monte Carlo BER point inside its binomial 4.5σ band around theory', over=ex)
         pb = ber_reference(s['mod'], s['eb'])
         eq(met(1), pb, L2, 'displayed theoretical BER', atol=0, rtol=2e-6)
         k, n = met(2), met(3)

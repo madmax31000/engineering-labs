@@ -241,7 +241,7 @@ def roc(ctx):
     u = stats.mannwhitneyu(T1, T0).statistic / (M * M)
     eq(ctx.met(4), u, ctx.L1, 'Monte Carlo AUC = scipy Mann-Whitney U / M^2', 6e-5, 0)
     true(abs(u - auc_th) < 0.03, ctx.L2, 'Monte Carlo AUC vs theory (statistical bound)')
-    true(np.all(ctx.p(0, 0) >= fa - 1e-12), ctx.L4, 'theoretical ROC above the chance diagonal')
+    true(np.all(ctx.p(0, 0) >= fa - 1e-12), ctx.L4, 'theoretical ROC above the chance diagonal', over=fa)
     width, start = 0.25, -4
     bins = int(np.ceil((d + 8) / width))
     edges = start + width * np.arange(bins + 1)

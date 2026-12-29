@@ -58,14 +58,14 @@ def main():
         add('csv-french-decimal-comma',2048,x,[dict(type='lowpass',fc=100,q=2**-.5)],csv=str(tmp/'input-fr.csv'))
         req=tmp/'cases.json';req.write_text(json.dumps({'cases':cases}))
         out=json.loads(subprocess.check_output(['node','scripts/export-workbench.mjs',str(req)]))
-        for c,r in zip(cases,out):
+        for c,r in zip(cases, out, strict=True):
             x=expected[c['id']];y=x.copy();fs=c['fs']
             for s in c['stages']: y=stage_ref(y,fs,s)
             n=r['fft']['n'];start=r['fft']['start'];w=signal.get_window('hann',n) if c.get('window','hann')=='hann' else np.ones(n)
             spec=np.abs(np.fft.rfft(y[start:start+n]*w))/w.sum();spec[1:-1]*=2
             errors={}
             for name,a,b,tol in [('input',r['input'],x,1e-10),('output',r['output'],y,2e-8),('spectrum',r['fft']['amplitude'],spec,2e-8),('stats',[r['stats']['mean'],r['stats']['rms'],r['stats']['peak']],[y.mean(),np.sqrt(np.mean(y*y)),np.max(np.abs(y))],2e-8)]:
-                a=np.asarray(a);b=np.asarray(b);error=float(np.max(np.abs(a-b)));assert np.allclose(a,b,atol=tol,rtol=tol),(c['id'],name,error);errors[name]={'max_abs_error':error,'atol':tol,'rtol':tol,'points':a.size}
+                a=np.asarray(a);b=np.asarray(b);assert a.shape==b.shape and a.size>0,(c['id'],name,'shape',a.shape,b.shape);error=float(np.max(np.abs(a-b)));assert np.allclose(a,b,atol=tol,rtol=tol),(c['id'],name,error);errors[name]={'max_abs_error':error,'atol':tol,'rtol':tol,'points':a.size}
             if c.get('export'):
                 rate,z=wavfile.read(c['export']+'.wav');assert rate==fs;np.testing.assert_allclose(z,y,atol=1e-7,rtol=1e-7);csv=np.loadtxt(c['export']+'.csv',delimiter=',',skiprows=1);np.testing.assert_allclose(csv[:,0],np.arange(len(y))/fs);np.testing.assert_allclose(csv[:,1],x,atol=1e-9);np.testing.assert_allclose(csv[:,2],y,atol=2e-8);errors['exports']={'max_abs_error':float(np.max(np.abs(z-y))),'atol':1e-7,'rtol':1e-7,'points':4*y.size}
             report.append({'id':c['id'],'checks':errors});print('PASS',c['id'])
