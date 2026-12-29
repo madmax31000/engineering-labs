@@ -2,6 +2,7 @@ import { makeModules } from '../public/signal/experiments.js';
 import { gaussian } from '../public/core/dsp.js';
 const variants = { autocorrelation: { noise: 0 }, eye: { noise: 0 }, matched: { noise: 0 } };
 const stress = {
+  qam256: [{ snr: 5 }, { snr: 30 }, { snr: 40 }],
   fourier: [
     { f1: 10, f2: 200, amp: 1.5, n: 256 },
     { f1: 100, f2: 100, amp: 0, n: 512 }

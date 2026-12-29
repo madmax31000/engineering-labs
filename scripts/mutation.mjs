@@ -77,7 +77,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       continue;
     }
     writeFileSync(join(dir, file), src.replace(find, replace));
-    const run = spawnSync('python3', [validators[suite], '--check'], {
+    const run = spawnSync(process.env.PYTHON || 'python3', [validators[suite], '--check'], {
       cwd: dir,
       encoding: 'utf8'
     });

@@ -25,6 +25,7 @@ from types import SimpleNamespace
 import numpy as np
 import scipy
 from scipy import constants, integrate, signal, special, stats
+import pywt
 
 L1, L2, L3, L4 = 'L1-external-library', 'L2-analytic-independent', 'L3-reimplementation', 'L4-property'
 LEVELS = (L1, L2, L3, L4)
@@ -332,6 +333,9 @@ def check(case, s, r):
     elif id == 'haar':
         x = sin(s['f'], t(64, 64)) + s['edge'] * (np.arange(64) >= 32)
         a, b = p(), p(1)
+        ca, cd = pywt.dwt(x, 'haar')
+        eq(a, ca, L1, 'PyWavelets dwt approximation', 1e-12)
+        eq(b, cd, L1, 'PyWavelets dwt detail', 1e-12)
         recon = np.empty(64)
         recon[::2] = (a + b) / np.sqrt(2)
         recon[1::2] = (a - b) / np.sqrt(2)
@@ -403,8 +407,22 @@ def check(case, s, r):
         eq(decided, [pattern[k % 8] for k in range(len(decided))], L2, 'coherent demodulation recovers bits')
     elif id == 'qam256':
         x, y = p(0, 0, 'x'), p()
+        i = np.arange(256)
+        eq(x + 1j * y, ((2 * (i % 16) - 15) + 1j * (2 * (i // 16) - 15)) / np.sqrt(170), L2, 'square grid closed form')
         eq(np.mean(x * x + y * y), 1, L4, 'unit mean energy')
-        eq(len(np.unique(x + 1j * y)), 256, L4, '256 distinct points')
+        sigma2 = 0.5 / 10 ** (s['snr'] / 10)
+        nx, ny = p(0, 1, 'x'), p(0, 1)
+        res = np.concatenate([nx - x[np.arange(len(nx)) % 256], ny - y[np.arange(len(ny)) % 256]])
+        # Sample variance of 2·2048 Gaussian residuals: relative std √(2/4096) ≈ 2.2 %; 5σ band.
+        eq(np.var(res), sigma2, L2, 'noise variance per dimension (chi-square 5σ band)', 0, 5 * np.sqrt(2 / len(res)))
+        es = 10 ** (s['snr'] / 10)
+        qq = 0.5 * special.erfc(np.sqrt(3 * es / 255) / np.sqrt(2))
+        theory = 1 - (1 - 2 * (1 - 1 / 16) * qq) ** 2
+        eq(met(r, 3), theory, L1, 'theoretical SER from scipy.special.erfc', 1e-12, 2e-3)
+        n = met(r, 4)
+        # Measured SER: binomial standard deviation √(p(1−p)/n); 5σ band plus one-count granularity.
+        true(abs(met(r, 2) - theory) <= 5 * np.sqrt(theory * (1 - theory) / n) + 1 / n, L2,
+             'measured SER within 5σ binomial band of theory')
     elif id == 'eye':
         b = np.array([1 if (i * 17 + i * i * 3) % 23 < 10 else -1 for i in range(64)])
         x = np.repeat(b, 32)

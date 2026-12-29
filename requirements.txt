@@ -1,3 +1,4 @@
 # Independent reference libraries for scripts/validate-*.py (exact versions used for the published evidence).
 numpy==2.2.4
 scipy==1.15.3
+PyWavelets==1.8.0

@@ -57,31 +57,8 @@ export function normal(seed) {
     return a * f;
   };
 }
-/** Complementary error function (Chebyshev fit, fractional error < 1.2e-7). */
-export function erfc(x) {
-  const z = Math.abs(x),
-    t = 1 / (1 + 0.5 * z),
-    y =
-      t *
-      Math.exp(
-        -z * z -
-          1.26551223 +
-          t *
-            (1.00002368 +
-              t *
-                (0.37409196 +
-                  t *
-                    (0.09678418 +
-                      t *
-                        (-0.18628806 +
-                          t *
-                            (0.27886807 +
-                              t *
-                                (-1.13520398 +
-                                  t * (1.48851587 + t * (-0.82215223 + t * 0.17087277))))))))
-      );
-  return x >= 0 ? y : 2 - y;
-}
+// erfc lives in core/dsp.js (shared with the 256-QAM model); re-exported for compatibility.
+export const erfc = d.erfc;
 export const qfunc = x => 0.5 * erfc(x / Math.SQRT2);
 
 // ---------------------------------------------------------------- BER

@@ -3,10 +3,10 @@
   "scipy": "1.15.3",
   "total_models": 82,
   "passed_models": 82,
-  "total_cases": 223,
-  "passed_cases": 223,
+  "total_cases": 226,
+  "passed_cases": 226,
   "failed": {},
-  "points_checked": 172569,
+  "points_checked": 173735,
   "levels": {
     "L1-external-library": "NumPy/SciPy routine computing the quantity from the inputs",
     "L2-analytic-independent": "closed form, quadrature or theory via a different computational path",
@@ -14,10 +14,10 @@
     "L4-property": "invariant or consistency property only"
   },
   "checks_by_level": {
-    "L1-external-library": 445,
-    "L2-analytic-independent": 493,
+    "L1-external-library": 453,
+    "L2-analytic-independent": 505,
     "L3-reimplementation": 119,
-    "L4-property": 51
+    "L4-property": 53
   },
   "models_by_strongest_level": {
     "L1-external-library": [
@@ -41,6 +41,7 @@
       "fmcw",
       "fourier",
       "goertzel",
+      "haar",
       "hilbert",
       "invariance",
       "lpc",
@@ -58,6 +59,7 @@
       "polezero",
       "polyphase",
       "psd",
+      "qam256",
       "raisedcosine",
       "rangedoppler",
       "rls",
@@ -106,10 +108,7 @@
       "sine",
       "step"
     ],
-    "L4-property": [
-      "haar",
-      "qam256"
-    ]
+    "L4-property": []
   },
   "option_coverage": "all option values validated",
   "cases": {
@@ -313,7 +312,7 @@
       {
         "what": "numpy convolve",
         "level": "L1-external-library",
-        "max_abs_error": 0.0,
+        "max_abs_error": 5.551115123125783e-17,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 31
@@ -669,7 +668,7 @@
       {
         "what": "scipy correlate",
         "level": "L1-external-library",
-        "max_abs_error": 2.7755575615628914e-17,
+        "max_abs_error": 3.552713678800501e-15,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 127
@@ -793,7 +792,7 @@
       {
         "what": "orthogonality Gram matrix",
         "level": "L4-property",
-        "max_abs_error": 3.3306690738754696e-16,
+        "max_abs_error": 1.1102230246251565e-16,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 16
@@ -1157,7 +1156,7 @@
       {
         "what": "truncated sinc sum",
         "level": "L3-reimplementation",
-        "max_abs_error": 2.220446049250313e-16,
+        "max_abs_error": 6.661338147750939e-16,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 500
@@ -1221,7 +1220,7 @@
       {
         "what": "scipy firwin + lfilter, then downsample",
         "level": "L1-external-library",
-        "max_abs_error": 4.440892098500626e-16,
+        "max_abs_error": 7.771561172376096e-16,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 128
@@ -1229,7 +1228,7 @@
       {
         "what": "numpy rfft amplitude",
         "level": "L1-external-library",
-        "max_abs_error": 2.220446049250313e-16,
+        "max_abs_error": 4.440892098500626e-16,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 65
@@ -1239,7 +1238,7 @@
       {
         "what": "scipy firwin + lfilter, then downsample",
         "level": "L1-external-library",
-        "max_abs_error": 6.661338147750939e-16,
+        "max_abs_error": 1.1102230246251565e-15,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 256
@@ -1257,7 +1256,7 @@
       {
         "what": "scipy firwin + lfilter, then downsample",
         "level": "L1-external-library",
-        "max_abs_error": 3.3306690738754696e-16,
+        "max_abs_error": 7.771561172376096e-16,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 64
@@ -1331,7 +1330,7 @@
       {
         "what": "scipy butter + freqs",
         "level": "L1-external-library",
-        "max_abs_error": 4.440892098500626e-16,
+        "max_abs_error": 3.3306690738754696e-16,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 301
@@ -1341,7 +1340,7 @@
       {
         "what": "scipy butter + freqs",
         "level": "L1-external-library",
-        "max_abs_error": 3.219646771412954e-15,
+        "max_abs_error": 4.3298697960381105e-15,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 301
@@ -1361,7 +1360,7 @@
       {
         "what": "scipy cheby1 + freqs",
         "level": "L1-external-library",
-        "max_abs_error": 1.3322676295501878e-15,
+        "max_abs_error": 9.992007221626409e-16,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 301
@@ -1371,7 +1370,7 @@
       {
         "what": "scipy cheby1 + freqs",
         "level": "L1-external-library",
-        "max_abs_error": 6.472600233564663e-14,
+        "max_abs_error": 9.880984919163893e-14,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 301
@@ -1495,7 +1494,7 @@
       {
         "what": "scipy lfilter (JS noise as input fixture)",
         "level": "L1-external-library",
-        "max_abs_error": 0.0,
+        "max_abs_error": 2.7755575615628914e-17,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 512
@@ -1525,7 +1524,7 @@
       {
         "what": "scipy step",
         "level": "L1-external-library",
-        "max_abs_error": 2.0650148258027912e-14,
+        "max_abs_error": 2.042810365310288e-14,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 1024
@@ -1711,6 +1710,22 @@
     ],
     "haar": [
       {
+        "what": "PyWavelets dwt approximation",
+        "level": "L1-external-library",
+        "max_abs_error": 4.440892098500626e-16,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 32
+      },
+      {
+        "what": "PyWavelets dwt detail",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 32
+      },
+      {
         "what": "perfect reconstruction",
         "level": "L4-property",
         "max_abs_error": 3.3306690738754696e-16,
@@ -1728,6 +1743,22 @@
       }
     ],
     "haar__1": [
+      {
+        "what": "PyWavelets dwt approximation",
+        "level": "L1-external-library",
+        "max_abs_error": 8.881784197001252e-16,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 32
+      },
+      {
+        "what": "PyWavelets dwt detail",
+        "level": "L1-external-library",
+        "max_abs_error": 1.942890293094024e-16,
+        "atol": 1e-12,
+        "rtol": 1e-08,
+        "points": 32
+      },
       {
         "what": "perfect reconstruction",
         "level": "L4-property",
@@ -2275,6 +2306,14 @@
     ],
     "qam256": [
       {
+        "what": "square grid closed form",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-08,
+        "rtol": 1e-08,
+        "points": 256
+      },
+      {
         "what": "unit mean energy",
         "level": "L4-property",
         "max_abs_error": 2.220446049250313e-16,
@@ -2283,11 +2322,153 @@
         "points": 1
       },
       {
-        "what": "256 distinct points",
-        "level": "L4-property",
+        "what": "noise variance per dimension (chi-square 5\u03c3 band)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 7.467613528980808e-07,
+        "atol": 0,
+        "rtol": 0.11048543456039805,
+        "points": 1
+      },
+      {
+        "what": "theoretical SER from scipy.special.erfc",
+        "level": "L1-external-library",
+        "max_abs_error": 1.1034032741386035e-06,
+        "atol": 1e-12,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "measured SER within 5\u03c3 binomial band of theory",
+        "level": "L2-analytic-independent",
         "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "qam256__1": [
+      {
+        "what": "square grid closed form",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.1102230246251565e-16,
         "atol": 1e-08,
         "rtol": 1e-08,
+        "points": 256
+      },
+      {
+        "what": "unit mean energy",
+        "level": "L4-property",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-08,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "noise variance per dimension (chi-square 5\u03c3 band)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 7.467613528985839e-05,
+        "atol": 0,
+        "rtol": 0.11048543456039805,
+        "points": 1
+      },
+      {
+        "what": "theoretical SER from scipy.special.erfc",
+        "level": "L1-external-library",
+        "max_abs_error": 9.740370546795774e-06,
+        "atol": 1e-12,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "measured SER within 5\u03c3 binomial band of theory",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "qam256__2": [
+      {
+        "what": "square grid closed form",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-08,
+        "rtol": 1e-08,
+        "points": 256
+      },
+      {
+        "what": "unit mean energy",
+        "level": "L4-property",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-08,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "noise variance per dimension (chi-square 5\u03c3 band)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.361466743748238e-07,
+        "atol": 0,
+        "rtol": 0.11048543456039805,
+        "points": 1
+      },
+      {
+        "what": "theoretical SER from scipy.special.erfc",
+        "level": "L1-external-library",
+        "max_abs_error": 4.873899120741692e-07,
+        "atol": 1e-12,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "measured SER within 5\u03c3 binomial band of theory",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
+        "points": 1
+      }
+    ],
+    "qam256__3": [
+      {
+        "what": "square grid closed form",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 1.1102230246251565e-16,
+        "atol": 1e-08,
+        "rtol": 1e-08,
+        "points": 256
+      },
+      {
+        "what": "unit mean energy",
+        "level": "L4-property",
+        "max_abs_error": 2.220446049250313e-16,
+        "atol": 1e-08,
+        "rtol": 1e-08,
+        "points": 1
+      },
+      {
+        "what": "noise variance per dimension (chi-square 5\u03c3 band)",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 2.361466743748238e-08,
+        "atol": 0,
+        "rtol": 0.11048543456039805,
+        "points": 1
+      },
+      {
+        "what": "theoretical SER from scipy.special.erfc",
+        "level": "L1-external-library",
+        "max_abs_error": 0.0,
+        "atol": 1e-12,
+        "rtol": 0.002,
+        "points": 1
+      },
+      {
+        "what": "measured SER within 5\u03c3 binomial band of theory",
+        "level": "L2-analytic-independent",
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0,
         "points": 1
       }
     ],
@@ -2383,7 +2564,7 @@
       {
         "what": "scipy correlate",
         "level": "L1-external-library",
-        "max_abs_error": 2.220446049250313e-16,
+        "max_abs_error": 1.1102230246251565e-15,
         "atol": 1e-08,
         "rtol": 1e-08,
         "points": 255
@@ -3259,7 +3440,7 @@
       {
         "what": "numpy convolution p\u2217p",
         "level": "L1-external-library",
-        "max_abs_error": 0.0,
+        "max_abs_error": 4.440892098500626e-16,
         "atol": 1e-12,
         "rtol": 0,
         "points": 193
@@ -3267,7 +3448,7 @@
       {
         "what": "displayed ISI after matched filter",
         "level": "L1-external-library",
-        "max_abs_error": 5.2914848758115265e-09,
+        "max_abs_error": 5.291484875594686e-09,
         "atol": 1e-12,
         "rtol": 0.002,
         "points": 1
@@ -3325,7 +3506,7 @@
       {
         "what": "numpy convolution p\u2217p",
         "level": "L1-external-library",
-        "max_abs_error": 0.0,
+        "max_abs_error": 5.551115123125783e-16,
         "atol": 1e-12,
         "rtol": 0,
         "points": 193
@@ -3383,7 +3564,7 @@
       {
         "what": "numpy convolution p\u2217p",
         "level": "L1-external-library",
-        "max_abs_error": 0.0,
+        "max_abs_error": 4.440892098500626e-16,
         "atol": 1e-12,
         "rtol": 0,
         "points": 193
@@ -3391,7 +3572,7 @@
       {
         "what": "displayed ISI after matched filter",
         "level": "L1-external-library",
-        "max_abs_error": 5.929459170606055e-07,
+        "max_abs_error": 5.929459170883611e-07,
         "atol": 1e-12,
         "rtol": 0.002,
         "points": 1
@@ -3441,7 +3622,7 @@
       {
         "what": "numpy convolution p\u2217p",
         "level": "L1-external-library",
-        "max_abs_error": 0.0,
+        "max_abs_error": 6.661338147750939e-16,
         "atol": 1e-12,
         "rtol": 0,
         "points": 193
@@ -3449,7 +3630,7 @@
       {
         "what": "displayed ISI after matched filter",
         "level": "L1-external-library",
-        "max_abs_error": 2.7133071042783133e-08,
+        "max_abs_error": 2.7133071042674713e-08,
         "atol": 1e-12,
         "rtol": 0.002,
         "points": 1
@@ -3499,7 +3680,7 @@
       {
         "what": "numpy convolution p\u2217p",
         "level": "L1-external-library",
-        "max_abs_error": 0.0,
+        "max_abs_error": 6.661338147750939e-16,
         "atol": 1e-12,
         "rtol": 0,
         "points": 193
@@ -3507,7 +3688,7 @@
       {
         "what": "displayed ISI after matched filter",
         "level": "L1-external-library",
-        "max_abs_error": 3.897138331473982e-06,
+        "max_abs_error": 3.897138331446226e-06,
         "atol": 1e-12,
         "rtol": 0.002,
         "points": 1
@@ -3707,7 +3888,7 @@
       {
         "what": "scipy solve_toeplitz of the normal equations",
         "level": "L1-external-library",
-        "max_abs_error": 3.552713678800501e-15,
+        "max_abs_error": 7.993605777301127e-15,
         "atol": 1e-10,
         "rtol": 1e-08,
         "points": 11
@@ -4421,7 +4602,7 @@
       {
         "what": "RLS weights = numpy.linalg.solve of weighted normal equations",
         "level": "L1-external-library",
-        "max_abs_error": 8.382183835919932e-15,
+        "max_abs_error": 8.1601392309949e-15,
         "atol": 1e-09,
         "rtol": 1e-07,
         "points": 4
@@ -4429,7 +4610,7 @@
       {
         "what": "LMS weights (re-coded update)",
         "level": "L3-reimplementation",
-        "max_abs_error": 0.0,
+        "max_abs_error": 1.1102230246251565e-16,
         "atol": 1e-12,
         "rtol": 1e-09,
         "points": 4
@@ -4597,7 +4778,7 @@
       {
         "what": "RLS learning curve from direct least-squares solutions",
         "level": "L1-external-library",
-        "max_abs_error": 1.3617579286417936e-16,
+        "max_abs_error": 1.3487475025719675e-16,
         "atol": 1e-12,
         "rtol": 1e-06,
         "points": 400
@@ -4605,7 +4786,7 @@
       {
         "what": "LMS learning curve (re-coded)",
         "level": "L3-reimplementation",
-        "max_abs_error": 5.551115123125783e-17,
+        "max_abs_error": 6.938893903907228e-17,
         "atol": 1e-12,
         "rtol": 1e-09,
         "points": 400
@@ -4621,7 +4802,7 @@
       {
         "what": "eigenvalue spread (numpy eigvalsh)",
         "level": "L1-external-library",
-        "max_abs_error": 0.0026667310917858345,
+        "max_abs_error": 0.0026667310913026654,
         "atol": 0.005,
         "rtol": 0,
         "points": 1
@@ -4629,7 +4810,7 @@
       {
         "what": "RLS final MSE metric",
         "level": "L1-external-library",
-        "max_abs_error": 0.0016670163023846385,
+        "max_abs_error": 0.001667016302377533,
         "atol": 0.005,
         "rtol": 0,
         "points": 1
@@ -4663,7 +4844,7 @@
       {
         "what": "LMS weights (re-coded update)",
         "level": "L3-reimplementation",
-        "max_abs_error": 0.0,
+        "max_abs_error": 5.551115123125783e-17,
         "atol": 1e-12,
         "rtol": 1e-09,
         "points": 4
@@ -4831,7 +5012,7 @@
       {
         "what": "RLS learning curve from direct least-squares solutions",
         "level": "L1-external-library",
-        "max_abs_error": 6.50868248186498e-15,
+        "max_abs_error": 5.0133508455729725e-15,
         "atol": 1e-12,
         "rtol": 1e-06,
         "points": 400
@@ -4839,7 +5020,7 @@
       {
         "what": "LMS learning curve (re-coded)",
         "level": "L3-reimplementation",
-        "max_abs_error": 5.551115123125783e-17,
+        "max_abs_error": 1.6653345369377348e-16,
         "atol": 1e-12,
         "rtol": 1e-09,
         "points": 400
@@ -4863,7 +5044,7 @@
       {
         "what": "RLS final MSE metric",
         "level": "L1-external-library",
-        "max_abs_error": 0.00283514810963581,
+        "max_abs_error": 0.0028351481096393627,
         "atol": 0.005,
         "rtol": 0,
         "points": 1
@@ -4889,7 +5070,7 @@
       {
         "what": "RLS weights = numpy.linalg.solve of weighted normal equations",
         "level": "L1-external-library",
-        "max_abs_error": 7.549516567451064e-15,
+        "max_abs_error": 7.66053886991358e-15,
         "atol": 1e-09,
         "rtol": 1e-07,
         "points": 4
@@ -4897,7 +5078,7 @@
       {
         "what": "LMS weights (re-coded update)",
         "level": "L3-reimplementation",
-        "max_abs_error": 0.0,
+        "max_abs_error": 1.1102230246251565e-16,
         "atol": 1e-12,
         "rtol": 1e-09,
         "points": 4
@@ -5065,7 +5246,7 @@
       {
         "what": "RLS learning curve from direct least-squares solutions",
         "level": "L1-external-library",
-        "max_abs_error": 1.328147661294743e-16,
+        "max_abs_error": 1.3422422895370545e-16,
         "atol": 1e-12,
         "rtol": 1e-06,
         "points": 400
@@ -5073,7 +5254,7 @@
       {
         "what": "LMS learning curve (re-coded)",
         "level": "L3-reimplementation",
-        "max_abs_error": 5.551115123125783e-17,
+        "max_abs_error": 6.938893903907228e-17,
         "atol": 1e-12,
         "rtol": 1e-09,
         "points": 400
@@ -5089,7 +5270,7 @@
       {
         "what": "eigenvalue spread (numpy eigvalsh)",
         "level": "L1-external-library",
-        "max_abs_error": 0.0026667310917858345,
+        "max_abs_error": 0.0026667310913026654,
         "atol": 0.005,
         "rtol": 0,
         "points": 1
@@ -5131,7 +5312,7 @@
       {
         "what": "LMS weights (re-coded update)",
         "level": "L3-reimplementation",
-        "max_abs_error": 0.0,
+        "max_abs_error": 2.220446049250313e-16,
         "atol": 1e-12,
         "rtol": 1e-09,
         "points": 4
@@ -5307,7 +5488,7 @@
       {
         "what": "LMS learning curve (re-coded)",
         "level": "L3-reimplementation",
-        "max_abs_error": 5.551115123125783e-17,
+        "max_abs_error": 4.440892098500626e-16,
         "atol": 1e-12,
         "rtol": 1e-09,
         "points": 400
@@ -5323,7 +5504,7 @@
       {
         "what": "eigenvalue spread (numpy eigvalsh)",
         "level": "L1-external-library",
-        "max_abs_error": 0.0026667310917858345,
+        "max_abs_error": 0.0026667310913026654,
         "atol": 0.005,
         "rtol": 0,
         "points": 1
@@ -5365,7 +5546,7 @@
       {
         "what": "LMS weights (re-coded update)",
         "level": "L3-reimplementation",
-        "max_abs_error": 0.0,
+        "max_abs_error": 1.1102230246251565e-16,
         "atol": 1e-12,
         "rtol": 1e-09,
         "points": 4
@@ -5533,7 +5714,7 @@
       {
         "what": "RLS learning curve from direct least-squares solutions",
         "level": "L1-external-library",
-        "max_abs_error": 3.808509063674137e-12,
+        "max_abs_error": 1.6555645743210334e-12,
         "atol": 1e-12,
         "rtol": 1e-06,
         "points": 400
@@ -5541,7 +5722,7 @@
       {
         "what": "LMS learning curve (re-coded)",
         "level": "L3-reimplementation",
-        "max_abs_error": 2.220446049250313e-16,
+        "max_abs_error": 8.881784197001252e-16,
         "atol": 1e-12,
         "rtol": 1e-09,
         "points": 400
@@ -5565,7 +5746,7 @@
       {
         "what": "RLS final MSE metric",
         "level": "L1-external-library",
-        "max_abs_error": 0.002819225527502356,
+        "max_abs_error": 0.002819225527503022,
         "atol": 0.005,
         "rtol": 0,
         "points": 1
@@ -5573,7 +5754,7 @@
       {
         "what": "LMS final MSE metric",
         "level": "L3-reimplementation",
-        "max_abs_error": 0.0007283459674104487,
+        "max_abs_error": 0.0007283459674095605,
         "atol": 0.005,
         "rtol": 0,
         "points": 1
@@ -5591,7 +5772,7 @@
       {
         "what": "RLS weights = numpy.linalg.solve of weighted normal equations",
         "level": "L1-external-library",
-        "max_abs_error": 1.1546319456101628e-14,
+        "max_abs_error": 1.1504686092678185e-14,
         "atol": 1e-09,
         "rtol": 1e-07,
         "points": 4
@@ -5599,7 +5780,7 @@
       {
         "what": "LMS weights (re-coded update)",
         "level": "L3-reimplementation",
-        "max_abs_error": 0.0,
+        "max_abs_error": 2.7755575615628914e-17,
         "atol": 1e-12,
         "rtol": 1e-09,
         "points": 4
@@ -5767,7 +5948,7 @@
       {
         "what": "RLS learning curve from direct least-squares solutions",
         "level": "L1-external-library",
-        "max_abs_error": 1.5265566588595902e-16,
+        "max_abs_error": 1.3877787807814457e-16,
         "atol": 1e-12,
         "rtol": 1e-06,
         "points": 400
@@ -5775,7 +5956,7 @@
       {
         "what": "LMS learning curve (re-coded)",
         "level": "L3-reimplementation",
-        "max_abs_error": 5.551115123125783e-17,
+        "max_abs_error": 1.1102230246251565e-16,
         "atol": 1e-12,
         "rtol": 1e-09,
         "points": 400
@@ -5791,7 +5972,7 @@
       {
         "what": "eigenvalue spread (numpy eigvalsh)",
         "level": "L1-external-library",
-        "max_abs_error": 0.0026667310917858345,
+        "max_abs_error": 0.0026667310913026654,
         "atol": 0.005,
         "rtol": 0,
         "points": 1
@@ -5857,7 +6038,7 @@
       {
         "what": "analog prototype (scipy freqs)",
         "level": "L1-external-library",
-        "max_abs_error": 6.661338147750939e-16,
+        "max_abs_error": 5.551115123125783e-16,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 401
@@ -5923,7 +6104,7 @@
       {
         "what": "analog prototype (scipy freqs)",
         "level": "L1-external-library",
-        "max_abs_error": 7.771561172376096e-16,
+        "max_abs_error": 6.661338147750939e-16,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 401
@@ -5989,7 +6170,7 @@
       {
         "what": "analog prototype (scipy freqs)",
         "level": "L1-external-library",
-        "max_abs_error": 6.661338147750939e-16,
+        "max_abs_error": 5.551115123125783e-16,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 401
@@ -6039,7 +6220,7 @@
       {
         "what": "denominator coefficients",
         "level": "L1-external-library",
-        "max_abs_error": 1.4210854715202004e-14,
+        "max_abs_error": 1.7763568394002505e-14,
         "atol": 3.732397467189355e-09,
         "rtol": 1e-08,
         "points": 9
@@ -6055,7 +6236,7 @@
       {
         "what": "analog prototype (scipy freqs)",
         "level": "L1-external-library",
-        "max_abs_error": 5.329070518200751e-15,
+        "max_abs_error": 5.88418203051333e-15,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 401
@@ -6171,7 +6352,7 @@
       {
         "what": "denominator coefficients",
         "level": "L1-external-library",
-        "max_abs_error": 7.105427357601002e-15,
+        "max_abs_error": 1.4210854715202004e-14,
         "atol": 5.7067860421860366e-09,
         "rtol": 1e-08,
         "points": 9
@@ -6187,7 +6368,7 @@
       {
         "what": "analog prototype (scipy freqs)",
         "level": "L1-external-library",
-        "max_abs_error": 7.771561172376096e-15,
+        "max_abs_error": 5.551115123125783e-15,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 401
@@ -6805,7 +6986,7 @@
       {
         "what": "biased autocorrelation (numpy correlate)",
         "level": "L1-external-library",
-        "max_abs_error": 8.881784197001252e-15,
+        "max_abs_error": 1.0658141036401503e-14,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 5
@@ -6813,7 +6994,7 @@
       {
         "what": "AR coefficients = scipy solve_toeplitz",
         "level": "L1-external-library",
-        "max_abs_error": 9.769962616701378e-15,
+        "max_abs_error": 2.8199664825478976e-14,
         "atol": 1e-09,
         "rtol": 1e-08,
         "points": 5
@@ -6821,7 +7002,7 @@
       {
         "what": "reflection coefficients from order-m Toeplitz solves",
         "level": "L1-external-library",
-        "max_abs_error": 3.552713678800501e-15,
+        "max_abs_error": 1.0547118733938987e-14,
         "atol": 1e-09,
         "rtol": 1e-08,
         "points": 4
@@ -6829,7 +7010,7 @@
       {
         "what": "prediction error power r0 + a.r",
         "level": "L2-analytic-independent",
-        "max_abs_error": 1.509903313490213e-14,
+        "max_abs_error": 4.884981308350689e-14,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 1
@@ -6837,7 +7018,7 @@
       {
         "what": "prediction gain metric",
         "level": "L2-analytic-independent",
-        "max_abs_error": 8.595363732055716e-05,
+        "max_abs_error": 8.59536370434455e-05,
         "atol": 0.006,
         "rtol": 0,
         "points": 1
@@ -6853,7 +7034,7 @@
       {
         "what": "AR model spectrum (scipy freqz)",
         "level": "L1-external-library",
-        "max_abs_error": 7.332801033044234e-12,
+        "max_abs_error": 1.3415046851150692e-11,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 513
@@ -6903,7 +7084,7 @@
       {
         "what": "biased autocorrelation (numpy correlate)",
         "level": "L1-external-library",
-        "max_abs_error": 6.661338147750939e-16,
+        "max_abs_error": 1.6653345369377348e-15,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 13
@@ -6911,7 +7092,7 @@
       {
         "what": "AR coefficients = scipy solve_toeplitz",
         "level": "L1-external-library",
-        "max_abs_error": 2.651434627409799e-12,
+        "max_abs_error": 1.5209446245847968e-10,
         "atol": 1e-09,
         "rtol": 1e-08,
         "points": 13
@@ -6919,7 +7100,7 @@
       {
         "what": "reflection coefficients from order-m Toeplitz solves",
         "level": "L1-external-library",
-        "max_abs_error": 3.7624590942808567e-13,
+        "max_abs_error": 1.3104311906431132e-11,
         "atol": 1e-09,
         "rtol": 1e-08,
         "points": 12
@@ -6927,7 +7108,7 @@
       {
         "what": "prediction error power r0 + a.r",
         "level": "L2-analytic-independent",
-        "max_abs_error": 4.649058915617843e-15,
+        "max_abs_error": 5.197231534026514e-14,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 1
@@ -6935,7 +7116,7 @@
       {
         "what": "prediction gain metric",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.002724815828226923,
+        "max_abs_error": 0.0027248158086052854,
         "atol": 0.006,
         "rtol": 0,
         "points": 1
@@ -6951,7 +7132,7 @@
       {
         "what": "AR model spectrum (scipy freqz)",
         "level": "L1-external-library",
-        "max_abs_error": 9.769962616701378e-12,
+        "max_abs_error": 2.1932322624707012e-10,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 513
@@ -6967,7 +7148,7 @@
       {
         "what": "reference pole radii (numpy roots)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 1.6653345369377348e-15,
+        "max_abs_error": 1.4432899320127035e-15,
         "atol": 1e-09,
         "rtol": 1e-09,
         "points": 3
@@ -6975,7 +7156,7 @@
       {
         "what": "reference pole frequencies",
         "level": "L2-analytic-independent",
-        "max_abs_error": 2.8421709430404007e-12,
+        "max_abs_error": 1.2505552149377763e-12,
         "atol": 1e-06,
         "rtol": 1e-09,
         "points": 3
@@ -6993,7 +7174,7 @@
       {
         "what": "biased autocorrelation (numpy correlate)",
         "level": "L1-external-library",
-        "max_abs_error": 8.881784197001252e-15,
+        "max_abs_error": 1.0658141036401503e-14,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 2
@@ -7001,7 +7182,7 @@
       {
         "what": "AR coefficients = scipy solve_toeplitz",
         "level": "L1-external-library",
-        "max_abs_error": 2.220446049250313e-16,
+        "max_abs_error": 5.551115123125783e-16,
         "atol": 1e-09,
         "rtol": 1e-08,
         "points": 2
@@ -7009,7 +7190,7 @@
       {
         "what": "reflection coefficients from order-m Toeplitz solves",
         "level": "L1-external-library",
-        "max_abs_error": 2.220446049250313e-16,
+        "max_abs_error": 5.551115123125783e-16,
         "atol": 1e-09,
         "rtol": 1e-08,
         "points": 1
@@ -7017,7 +7198,7 @@
       {
         "what": "prediction error power r0 + a.r",
         "level": "L2-analytic-independent",
-        "max_abs_error": 8.881784197001252e-16,
+        "max_abs_error": 1.3322676295501878e-14,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 1
@@ -7025,7 +7206,7 @@
       {
         "what": "prediction gain metric",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.004640171492305445,
+        "max_abs_error": 0.004640171492294343,
         "atol": 0.006,
         "rtol": 0,
         "points": 1
@@ -7041,7 +7222,7 @@
       {
         "what": "AR model spectrum (scipy freqz)",
         "level": "L1-external-library",
-        "max_abs_error": 1.7053025658242404e-13,
+        "max_abs_error": 1.4210854715202004e-13,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 513
@@ -7091,7 +7272,7 @@
       {
         "what": "biased autocorrelation (numpy correlate)",
         "level": "L1-external-library",
-        "max_abs_error": 8.881784197001252e-15,
+        "max_abs_error": 1.4210854715202004e-14,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 21
@@ -7099,7 +7280,7 @@
       {
         "what": "AR coefficients = scipy solve_toeplitz",
         "level": "L1-external-library",
-        "max_abs_error": 5.551115123125783e-14,
+        "max_abs_error": 6.191158696822185e-13,
         "atol": 1e-09,
         "rtol": 1e-08,
         "points": 21
@@ -7107,7 +7288,7 @@
       {
         "what": "reflection coefficients from order-m Toeplitz solves",
         "level": "L1-external-library",
-        "max_abs_error": 1.5466794511809212e-14,
+        "max_abs_error": 1.1927264731426135e-13,
         "atol": 1e-09,
         "rtol": 1e-08,
         "points": 20
@@ -7115,7 +7296,7 @@
       {
         "what": "prediction error power r0 + a.r",
         "level": "L2-analytic-independent",
-        "max_abs_error": 2.0761170560490427e-14,
+        "max_abs_error": 1.2212453270876722e-15,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 1
@@ -7123,7 +7304,7 @@
       {
         "what": "prediction gain metric",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0007362213471893142,
+        "max_abs_error": 0.0007362213472745793,
         "atol": 0.006,
         "rtol": 0,
         "points": 1
@@ -7139,7 +7320,7 @@
       {
         "what": "AR model spectrum (scipy freqz)",
         "level": "L1-external-library",
-        "max_abs_error": 1.2732925824820995e-11,
+        "max_abs_error": 4.206412995699793e-11,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 513
@@ -7189,7 +7370,7 @@
       {
         "what": "biased autocorrelation (numpy correlate)",
         "level": "L1-external-library",
-        "max_abs_error": 6.661338147750939e-16,
+        "max_abs_error": 1.6653345369377348e-15,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 21
@@ -7197,7 +7378,7 @@
       {
         "what": "AR coefficients = scipy solve_toeplitz",
         "level": "L1-external-library",
-        "max_abs_error": 5.67739605328299e-12,
+        "max_abs_error": 1.6413877201859606e-10,
         "atol": 1e-09,
         "rtol": 1e-08,
         "points": 21
@@ -7205,7 +7386,7 @@
       {
         "what": "reflection coefficients from order-m Toeplitz solves",
         "level": "L1-external-library",
-        "max_abs_error": 5.055920959673443e-13,
+        "max_abs_error": 1.3104311906431132e-11,
         "atol": 1e-09,
         "rtol": 1e-08,
         "points": 20
@@ -7213,7 +7394,7 @@
       {
         "what": "prediction error power r0 + a.r",
         "level": "L2-analytic-independent",
-        "max_abs_error": 4.81906181626357e-15,
+        "max_abs_error": 5.4355825396257273e-14,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 1
@@ -7221,7 +7402,7 @@
       {
         "what": "prediction gain metric",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0021330329025452954,
+        "max_abs_error": 0.002133032923122613,
         "atol": 0.006,
         "rtol": 0,
         "points": 1
@@ -7237,7 +7418,7 @@
       {
         "what": "AR model spectrum (scipy freqz)",
         "level": "L1-external-library",
-        "max_abs_error": 1.623590151211829e-12,
+        "max_abs_error": 3.3502089991088724e-12,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 513
@@ -7253,7 +7434,7 @@
       {
         "what": "reference pole radii (numpy roots)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 1.6653345369377348e-15,
+        "max_abs_error": 1.4432899320127035e-15,
         "atol": 1e-09,
         "rtol": 1e-09,
         "points": 3
@@ -7261,7 +7442,7 @@
       {
         "what": "reference pole frequencies",
         "level": "L2-analytic-independent",
-        "max_abs_error": 2.8421709430404007e-12,
+        "max_abs_error": 1.2505552149377763e-12,
         "atol": 1e-06,
         "rtol": 1e-09,
         "points": 3
@@ -7279,7 +7460,7 @@
       {
         "what": "biased autocorrelation (numpy correlate)",
         "level": "L1-external-library",
-        "max_abs_error": 6.661338147750939e-16,
+        "max_abs_error": 1.1102230246251565e-15,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 3
@@ -7287,7 +7468,7 @@
       {
         "what": "AR coefficients = scipy solve_toeplitz",
         "level": "L1-external-library",
-        "max_abs_error": 8.881784197001252e-16,
+        "max_abs_error": 5.10702591327572e-15,
         "atol": 1e-09,
         "rtol": 1e-08,
         "points": 3
@@ -7295,7 +7476,7 @@
       {
         "what": "reflection coefficients from order-m Toeplitz solves",
         "level": "L1-external-library",
-        "max_abs_error": 7.771561172376096e-16,
+        "max_abs_error": 4.773959005888173e-15,
         "atol": 1e-09,
         "rtol": 1e-08,
         "points": 2
@@ -7303,7 +7484,7 @@
       {
         "what": "prediction error power r0 + a.r",
         "level": "L2-analytic-independent",
-        "max_abs_error": 4.926614671774132e-16,
+        "max_abs_error": 3.6012859361278515e-15,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 1
@@ -7311,7 +7492,7 @@
       {
         "what": "prediction gain metric",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0037707710890053647,
+        "max_abs_error": 0.0037707710892629365,
         "atol": 0.006,
         "rtol": 0,
         "points": 1
@@ -7327,7 +7508,7 @@
       {
         "what": "AR model spectrum (scipy freqz)",
         "level": "L1-external-library",
-        "max_abs_error": 5.435651928564766e-13,
+        "max_abs_error": 2.2808421817899216e-12,
         "atol": 1e-12,
         "rtol": 1e-08,
         "points": 513
@@ -7343,7 +7524,7 @@
       {
         "what": "reference pole radii (numpy roots)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 1.6653345369377348e-15,
+        "max_abs_error": 1.4432899320127035e-15,
         "atol": 1e-09,
         "rtol": 1e-09,
         "points": 3
@@ -7351,7 +7532,7 @@
       {
         "what": "reference pole frequencies",
         "level": "L2-analytic-independent",
-        "max_abs_error": 2.8421709430404007e-12,
+        "max_abs_error": 1.2505552149377763e-12,
         "atol": 1e-06,
         "rtol": 1e-09,
         "points": 3
@@ -8375,7 +8556,7 @@
       {
         "what": "matched-filter statistic from raw trials (h0)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0,
+        "max_abs_error": 3.3306690738754696e-16,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 8
@@ -8383,7 +8564,7 @@
       {
         "what": "matched-filter statistic from raw trials (h1)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0,
+        "max_abs_error": 6.661338147750939e-16,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 8
@@ -8553,7 +8734,7 @@
       {
         "what": "matched-filter statistic from raw trials (h0)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0,
+        "max_abs_error": 1.1102230246251565e-16,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 8
@@ -8561,7 +8742,7 @@
       {
         "what": "matched-filter statistic from raw trials (h1)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0,
+        "max_abs_error": 4.440892098500626e-16,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 8
@@ -8731,7 +8912,7 @@
       {
         "what": "matched-filter statistic from raw trials (h0)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0,
+        "max_abs_error": 4.440892098500626e-16,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 8
@@ -8739,7 +8920,7 @@
       {
         "what": "matched-filter statistic from raw trials (h1)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0,
+        "max_abs_error": 1.3322676295501878e-15,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 8
@@ -8909,7 +9090,7 @@
       {
         "what": "matched-filter statistic from raw trials (h0)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0,
+        "max_abs_error": 2.220446049250313e-16,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 8
@@ -8917,7 +9098,7 @@
       {
         "what": "matched-filter statistic from raw trials (h1)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0,
+        "max_abs_error": 6.661338147750939e-16,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 8
@@ -9087,7 +9268,7 @@
       {
         "what": "matched-filter statistic from raw trials (h0)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0,
+        "max_abs_error": 2.220446049250313e-16,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 8
@@ -9095,7 +9276,7 @@
       {
         "what": "matched-filter statistic from raw trials (h1)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0,
+        "max_abs_error": 2.6645352591003757e-15,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 8
@@ -9265,7 +9446,7 @@
       {
         "what": "matched-filter statistic from raw trials (h0)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0,
+        "max_abs_error": 2.220446049250313e-16,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 8
@@ -9273,7 +9454,7 @@
       {
         "what": "matched-filter statistic from raw trials (h1)",
         "level": "L2-analytic-independent",
-        "max_abs_error": 0.0,
+        "max_abs_error": 4.440892098500626e-16,
         "atol": 1e-12,
         "rtol": 1e-10,
         "points": 8

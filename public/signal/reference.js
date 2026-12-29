@@ -1363,23 +1363,44 @@ export function referenceModules(tr) {
       'Explore 256 symbols and the effect of noise on a dense constellation.'
     ],
     [r('snr', 'Eₛ/N₀', 'Eₛ/N₀', 5, 40, 1, 25, 'dB')],
-    ['s=frac{a+jb}{sqrt{170}}', 'σ^2=frac{1}{2⋅10^{(E_s/N_0)_{dB}/10}}'],
     [
-      'Constellation carrée uniforme normalisée, bruit AWGN par dimension. Les 256 points sont montrés une fois, sans mesure BER.',
-      'Uniform square normalized constellation, AWGN per dimension. Each of 256 points is shown once; no BER estimate.'
+      's=frac{a+jb}{sqrt{170}}',
+      'σ^2=frac{1}{2⋅10^{(E_s/N_0)_{dB}/10}}',
+      'P_s=1−(1−2(1−frac{1}{sqrt{M}}) Q(sqrt{frac{3E_s}{(M−1)N_0}}))^2'
+    ],
+    [
+      'Constellation carrée uniforme normalisée (énergie moyenne 1), bruit AWGN de variance σ² par dimension, décision au point le plus proche (seuils à mi-distance). 10 240 symboles (chaque point 40 fois) ; le TES mesuré est comparé à la formule théorique de la M-QAM carrée. Précision limitée par le nombre de symboles aux forts Eₛ/N₀ ; 2 048 symboles bruités sont affichés.',
+      'Uniform square normalized constellation (mean energy 1), AWGN of variance σ² per dimension, nearest-point decision (mid-way thresholds). 10,240 symbols (each point 40 times); the measured SER is compared with the square M-QAM theory. Precision is limited by the symbol count at high Eₛ/N₀; 2,048 noisy symbols are displayed.'
     ],
     s => {
       const g = d.gaussian(8),
+        k = Math.sqrt(170),
         sig = Math.sqrt(0.5 / 10 ** (s.snr / 10)),
+        level = v => Math.max(0, Math.min(15, Math.round((v * k + 15) / 2))),
         p = Array.from({ length: 256 }, (_, i) => ({
-          x: (2 * (i % 16) - 15) / Math.sqrt(170),
-          y: (2 * Math.floor(i / 16) - 15) / Math.sqrt(170)
+          x: (2 * (i % 16) - 15) / k,
+          y: (2 * Math.floor(i / 16) - 15) / k
         })),
-        noisy = p.map(v => ({ x: v.x + sig * g(), y: v.y + sig * g() }));
+        total = 256 * 40,
+        noisy = [];
+      let errors = 0;
+      for (let n = 0; n < total; n++) {
+        const i = n % 256,
+          v = { x: p[i].x + sig * g(), y: p[i].y + sig * g() };
+        if (level(v.x) !== i % 16 || level(v.y) !== Math.floor(i / 16)) errors++;
+        if (n < 2048) noisy.push(v);
+      }
+      // Theory for square M-QAM (Proakis): Ps = 1 − (1 − 2(1 − 1/√M) Q(√(3 Es / ((M−1) N0))))².
+      const q = x => 0.5 * d.erfc(x / Math.SQRT2),
+        es = 10 ** (s.snr / 10),
+        theory = 1 - (1 - 2 * (1 - 1 / 16) * q(Math.sqrt((3 * es) / 255))) ** 2;
       return result(
         [
           ['M', 256],
-          [tr('bits/symbole', 'bits/symbol'), 8]
+          [tr('bits/symbole', 'bits/symbol'), 8],
+          [tr('TES mesuré', 'Measured SER'), (errors / total).toExponential(3)],
+          [tr('TES théorique', 'Theoretical SER'), theory.toExponential(3)],
+          [tr('Symboles simulés', 'Simulated symbols'), total]
         ],
         chart(
           tr('Constellation', 'Constellation'),

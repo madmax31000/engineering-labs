@@ -711,7 +711,7 @@
           "points": 2048
         },
         "output": {
-          "max_abs_error": 1.27675647831893e-15,
+          "max_abs_error": 1.2212453270876722e-15,
           "atol": 2e-08,
           "rtol": 2e-08,
           "points": 2048

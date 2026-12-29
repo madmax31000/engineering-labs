@@ -29,29 +29,29 @@ This is numerical verification of the displayed observables, not experimental va
 | 17 | [Sampling & aliasing](#sampling) (`sampling`) | Discovery | 3 | 0/9/0/0 | L2 | 1.7e-13 | academy.test.js |
 | 18 | [Quantization](#quantization) (`quantization`) | Fundamentals | 1 | 0/0/1/1 | L3 | 0.0e+0 | academy.test.js |
 | 19 | [PCM encoding](#pcm) (`pcm`) | Intermediate | 3 | 3/0/3/0 | L1 | 3.9e-5 | — |
-| 20 | [Sinc reconstruction](#reconstruct) (`reconstruct`) | Fundamentals | 1 | 0/0/1/0 | L3 | 2.2e-16 | — |
+| 20 | [Sinc reconstruction](#reconstruct) (`reconstruct`) | Fundamentals | 1 | 0/0/1/0 | L3 | 6.7e-16 | — |
 | 21 | [Upsampling](#upsample) (`upsample`) | Intermediate | 3 | 3/0/3/0 | L1 | 1.1e-16 | — |
-| 22 | [Decimation](#decimation) (`decimation`) | Intermediate | 5 | 10/0/0/0 | L1 | 6.7e-16 | — |
+| 22 | [Decimation](#decimation) (`decimation`) | Intermediate | 5 | 10/0/0/0 | L1 | 1.1e-15 | — |
 | 23 | [Polyphase resampling](#polyphase) (`polyphase`) | Intermediate | 7 | 28/21/7/7 | L1 | 3.3e-2 | — |
 | 24 | [Digital filters](#filters) (`filters`) | Fundamentals | 3 | 6/0/0/0 | L1 | 3.3e-12 | — |
 | 25 | [FIR filter](#fir) (`fir`) | Intermediate | 3 | 6/0/0/0 | L1 | 3.3e-15 | — |
 | 26 | [Band-pass](#bandpass) (`bandpass`) | Intermediate | 1 | 1/0/0/0 | L1 | 3.3e-16 | workbench.test.js |
 | 27 | [Notch](#notch) (`notch`) | Intermediate | 1 | 1/0/0/0 | L1 | 5.4e-16 | academy.test.js, compute.test.js, workbench.test.js |
-| 28 | [Butterworth](#butterworth) (`butterworth`) | Intermediate | 3 | 3/0/0/0 | L1 | 3.2e-15 | models.test.js |
-| 29 | [Chebyshev I](#chebyshev) (`chebyshev`) | Intermediate | 3 | 3/0/0/0 | L1 | 6.5e-14 | — |
+| 28 | [Butterworth](#butterworth) (`butterworth`) | Intermediate | 3 | 3/0/0/0 | L1 | 4.3e-15 | models.test.js |
+| 29 | [Chebyshev I](#chebyshev) (`chebyshev`) | Intermediate | 3 | 3/0/0/0 | L1 | 9.9e-14 | — |
 | 30 | [LMS adaptive filter](#adaptive) (`adaptive`) | Engineer | 4 | 0/12/0/0 | L2 | 5.6e-4 | academy.test.js, models.test.js |
-| 31 | [Moving average](#movingavg) (`movingavg`) | Fundamentals | 1 | 1/0/0/0 | L1 | 0.0e+0 | — |
+| 31 | [Moving average](#movingavg) (`movingavg`) | Fundamentals | 1 | 1/0/0/0 | L1 | 2.8e-17 | — |
 | 32 | [RLS vs LMS](#rls) (`rls`) | Advanced | 6 | 24/132/18/0 | L1 | 4.9e-3 | academy.test.js, research-estimation.test.js |
 | 33 | [Bilinear transform](#bilinear) (`bilinear`) | Engineer | 7 | 49/7/0/0 | L1 | 3.5e-3 | academy.test.js, research-estimation.test.js |
-| 34 | [Convolution](#convolution) (`convolution`) | Fundamentals | 2 | 2/0/0/0 | L1 | 0.0e+0 | — |
-| 35 | [Step response](#stepresponse) (`stepresponse`) | Fundamentals | 3 | 3/0/0/0 | L1 | 2.1e-14 | — |
+| 34 | [Convolution](#convolution) (`convolution`) | Fundamentals | 2 | 2/0/0/0 | L1 | 5.6e-17 | — |
+| 35 | [Step response](#stepresponse) (`stepresponse`) | Fundamentals | 3 | 3/0/0/0 | L1 | 2.0e-14 | — |
 | 36 | [Causality & stability](#stability) (`stability`) | Intermediate | 3 | 3/0/0/0 | L1 | 8.5e-14 | models.test.js |
 | 37 | [Time invariance](#invariance) (`invariance`) | Fundamentals | 1 | 2/0/0/0 | L1 | 0.0e+0 | — |
 | 38 | [Linearity & superposition](#superposition) (`superposition`) | Fundamentals | 3 | 0/2/9/0 | L2 | 4.5e-5 | — |
 | 39 | [Poles & zeros](#polezero) (`polezero`) | Intermediate | 4 | 8/0/0/0 | L1 | 1.2e-14 | models.test.js |
 | 40 | [Laplace transform](#laplace) (`laplace`) | Intermediate | 1 | 0/1/0/0 | L2 | 3.9e-12 | — |
 | 41 | [Z transform](#ztransform) (`ztransform`) | Intermediate | 1 | 0/2/1/0 | L2 | 0.0e+0 | — |
-| 42 | [Haar wavelet](#haar) (`haar`) | Intermediate | 2 | 0/0/0/4 | L4 | 4.4e-16 | models.test.js |
+| 42 | [Haar wavelet](#haar) (`haar`) | Intermediate | 2 | 4/0/0/4 | L1 | 8.9e-16 | models.test.js |
 | 43 | [Hilbert transform](#hilbert) (`hilbert`) | Engineer | 4 | 8/10/0/0 | L1 | 6.1e-14 | models.test.js |
 | 44 | [AM / FM modulation](#modulation) (`modulation`) | Fundamentals | 2 | 2/5/0/0 | L1 | 7.2e-13 | — |
 | 45 | [Phase modulation](#pm) (`pm`) | Intermediate | 1 | 1/1/1/0 | L1 | 4.4e-16 | — |
@@ -59,16 +59,16 @@ This is numerical verification of the displayed observables, not experimental va
 | 47 | [Single-sideband modulation](#ssb) (`ssb`) | Engineer | 4 | 4/4/0/0 | L1 | 1.1e-14 | models.test.js |
 | 48 | [AM envelope detection](#envelope) (`envelope`) | Engineer | 6 | 2/14/4/4 | L1 | 9.1e-14 | models.test.js |
 | 49 | [QAM constellation](#qam) (`qam`) | Engineer | 3 | 0/3/3/3 | L2 | 3.9e-3 | academy.test.js |
-| 50 | [OFDM orthogonality](#ofdm) (`ofdm`) | Engineer | 1 | 1/0/1/1 | L1 | 3.3e-16 | academy.test.js |
+| 50 | [OFDM orthogonality](#ofdm) (`ofdm`) | Engineer | 1 | 1/0/1/1 | L1 | 1.1e-16 | academy.test.js |
 | 51 | [ASK](#ask) (`ask`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | — |
 | 52 | [FSK](#fsk) (`fsk`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | — |
 | 53 | [BPSK](#bpsk) (`bpsk`) | Intermediate | 1 | 0/1/1/0 | L2 | 1.1e-16 | academy.test.js, research-comms.test.js |
-| 54 | [256-QAM](#qam256) (`qam256`) | Engineer | 1 | 0/0/0/2 | L4 | 2.2e-16 | — |
+| 54 | [256-QAM](#qam256) (`qam256`) | Engineer | 4 | 4/12/0/4 | L1 | 7.5e-5 | — |
 | 55 | [Eye diagram](#eye) (`eye`) | Intermediate | 1 | 1/0/0/0 | L1 | 4.4e-16 | — |
 | 56 | [Hamming (7,4) code](#hamming) (`hamming`) | Intermediate | 3 | 0/9/0/0 | L2 | 0.0e+0 | models.test.js, research-estimation.test.js |
-| 57 | [Cross-correlation](#correlation) (`correlation`) | Fundamentals | 2 | 4/2/0/0 | L1 | 8.9e-16 | — |
+| 57 | [Cross-correlation](#correlation) (`correlation`) | Fundamentals | 2 | 4/2/0/0 | L1 | 3.6e-15 | — |
 | 58 | [Gaussian noise & SNR](#noise) (`noise`) | Fundamentals | 1 | 1/0/1/0 | L1 | 3.0e-3 | — |
-| 59 | [Autocorrelation](#autocorrelation) (`autocorrelation`) | Intermediate | 1 | 1/0/0/0 | L1 | 2.2e-16 | — |
+| 59 | [Autocorrelation](#autocorrelation) (`autocorrelation`) | Intermediate | 1 | 1/0/0/0 | L1 | 1.1e-15 | — |
 | 60 | [Scalar Wiener filter](#wiener) (`wiener`) | Engineer | 3 | 0/6/3/3 | L2 | 9.6e-2 | — |
 | 61 | [Kalman filter](#kalman) (`kalman`) | Engineer | 3 | 0/3/3/0 | L2 | 4.9e-4 | academy.test.js |
 | 62 | [Power spectral density](#psd) (`psd`) | Intermediate | 3 | 3/0/0/0 | L1 | 7.1e-15 | — |
@@ -95,7 +95,7 @@ This is numerical verification of the displayed observables, not experimental va
 
 ## Totals
 
-82/82 models, 223/223 cases, 172,569 numerical observations. Strongest evidence per model: L1 49, L2 22, L3 9, L4 2.
+82/82 models, 226/226 cases, 173,735 numerical observations. Strongest evidence per model: L1 51, L2 22, L3 9, L4 0.
 
 ## Per-experiment detail
 
@@ -383,7 +383,7 @@ This is numerical verification of the displayed observables, not experimental va
 - References: C. E. Shannon, “Communication in the presence of noise,” Proc. IRE, 37(1), 10–21, 1949. ; A. V. Oppenheim, R. W. Schafer, Discrete-Time Signal Processing, 3rd ed., Pearson, 2010.
 - Options validated: continuous parameters only
 - Checks:
-  - L3 · truncated sinc sum · max error 2.22e-16 (atol 1e-8, rtol 1e-8, 500 points)
+  - L3 · truncated sinc sum · max error 6.66e-16 (atol 1e-8, rtol 1e-8, 500 points)
 
 ### upsample
 
@@ -412,11 +412,11 @@ This is numerical verification of the displayed observables, not experimental va
 - References: P. P. Vaidyanathan, Multirate Systems and Filter Banks, Prentice Hall, 1993. ; A. V. Oppenheim, R. W. Schafer, Discrete-Time Signal Processing, 3rd ed., Pearson, 2010.
 - Options validated: M ∈ {2, 4, 8}; filter ∈ {off, on}
 - Checks:
-  - L1 · scipy firwin + lfilter, then downsample · max error 4.44e-16 (atol 1e-8, rtol 1e-8, 128 points)
-  - L1 · numpy rfft amplitude · max error 2.22e-16 (atol 1e-8, rtol 1e-8, 65 points)
-  - L1 · scipy firwin + lfilter, then downsample · max error 6.66e-16 (atol 1e-8, rtol 1e-8, 256 points)
+  - L1 · scipy firwin + lfilter, then downsample · max error 7.77e-16 (atol 1e-8, rtol 1e-8, 128 points)
+  - L1 · numpy rfft amplitude · max error 4.44e-16 (atol 1e-8, rtol 1e-8, 65 points)
+  - L1 · scipy firwin + lfilter, then downsample · max error 1.11e-15 (atol 1e-8, rtol 1e-8, 256 points)
   - L1 · numpy rfft amplitude · max error 3.33e-16 (atol 1e-8, rtol 1e-8, 129 points)
-  - L1 · scipy firwin + lfilter, then downsample · max error 3.33e-16 (atol 1e-8, rtol 1e-8, 64 points)
+  - L1 · scipy firwin + lfilter, then downsample · max error 7.77e-16 (atol 1e-8, rtol 1e-8, 64 points)
   - L1 · numpy rfft amplitude · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 33 points)
   - L1 · scipy firwin + lfilter, then downsample · max error 2.22e-16 (atol 1e-8, rtol 1e-8, 128 points)
   - L1 · numpy rfft amplitude · max error 4.35e-17 (atol 1e-8, rtol 1e-8, 65 points)
@@ -565,8 +565,8 @@ This is numerical verification of the displayed observables, not experimental va
 - References: A. V. Oppenheim, R. W. Schafer, Discrete-Time Signal Processing, 3rd ed., Pearson, 2010.
 - Options validated: continuous parameters only
 - Checks:
-  - L1 · scipy butter + freqs · max error 4.44e-16 (atol 1e-8, rtol 1e-8, 301 points)
-  - L1 · scipy butter + freqs · max error 3.22e-15 (atol 1e-8, rtol 1e-8, 301 points)
+  - L1 · scipy butter + freqs · max error 3.33e-16 (atol 1e-8, rtol 1e-8, 301 points)
+  - L1 · scipy butter + freqs · max error 4.33e-15 (atol 1e-8, rtol 1e-8, 301 points)
   - L1 · scipy butter + freqs · max error 3.33e-16 (atol 1e-8, rtol 1e-8, 301 points)
 
 ### chebyshev
@@ -579,8 +579,8 @@ This is numerical verification of the displayed observables, not experimental va
 - References: A. V. Oppenheim, R. W. Schafer, Discrete-Time Signal Processing, 3rd ed., Pearson, 2010.
 - Options validated: continuous parameters only
 - Checks:
-  - L1 · scipy cheby1 + freqs · max error 1.33e-15 (atol 1e-8, rtol 1e-8, 301 points)
-  - L1 · scipy cheby1 + freqs · max error 6.47e-14 (atol 1e-8, rtol 1e-8, 301 points)
+  - L1 · scipy cheby1 + freqs · max error 9.99e-16 (atol 1e-8, rtol 1e-8, 301 points)
+  - L1 · scipy cheby1 + freqs · max error 9.88e-14 (atol 1e-8, rtol 1e-8, 301 points)
   - L1 · scipy cheby1 + freqs · max error 4.44e-16 (atol 1e-8, rtol 1e-8, 301 points)
 
 ### adaptive
@@ -616,7 +616,7 @@ This is numerical verification of the displayed observables, not experimental va
 - References: S. W. Smith, The Scientist and Engineer’s Guide to Digital Signal Processing, California Technical Publishing, 1997.
 - Options validated: continuous parameters only
 - Checks:
-  - L1 · scipy lfilter (JS noise as input fixture) · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 512 points)
+  - L1 · scipy lfilter (JS noise as input fixture) · max error 2.78e-17 (atol 1e-8, rtol 1e-8, 512 points)
 
 ### rls
 
@@ -628,8 +628,8 @@ This is numerical verification of the displayed observables, not experimental va
 - References: S. Haykin, Adaptive Filter Theory, 5th ed., Pearson, 2014. ; B. Widrow, M. E. Hoff, “Adaptive switching circuits,” IRE WESCON Convention Record, Part 4, 96–104, 1960.
 - Options validated: input ∈ {colored, white}
 - Checks:
-  - L1 · RLS weights = numpy.linalg.solve of weighted normal equations · max error 8.38e-15 (atol 1e-9, rtol 1e-7, 4 points)
-  - L3 · LMS weights (re-coded update) · max error 0.00e+0 (atol 1e-12, rtol 1e-9, 4 points)
+  - L1 · RLS weights = numpy.linalg.solve of weighted normal equations · max error 8.16e-15 (atol 1e-9, rtol 1e-7, 4 points)
+  - L3 · LMS weights (re-coded update) · max error 1.11e-16 (atol 1e-12, rtol 1e-9, 4 points)
   - L2 · noise variance of run 0 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 1 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 2 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -650,15 +650,15 @@ This is numerical verification of the displayed observables, not experimental va
   - L2 · noise variance of run 17 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 18 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 19 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L1 · RLS learning curve from direct least-squares solutions · max error 1.36e-16 (atol 1e-12, rtol 0.000001, 400 points)
-  - L3 · LMS learning curve (re-coded) · max error 5.55e-17 (atol 1e-12, rtol 1e-9, 400 points)
+  - L1 · RLS learning curve from direct least-squares solutions · max error 1.35e-16 (atol 1e-12, rtol 0.000001, 400 points)
+  - L3 · LMS learning curve (re-coded) · max error 6.94e-17 (atol 1e-12, rtol 1e-9, 400 points)
   - L2 · noise power from output SNR h^T R h · max error 1.08e-19 (atol 1e-8, rtol 1e-8, 1 points)
   - L1 · eigenvalue spread (numpy eigvalsh) · max error 2.67e-3 (atol 0.005, rtol 0, 1 points)
   - L1 · RLS final MSE metric · max error 1.67e-3 (atol 0.005, rtol 0, 1 points)
   - L3 · LMS final MSE metric · max error 2.02e-3 (atol 0.005, rtol 0, 1 points)
   - L2 · input lag-1 correlation = rho · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L1 · RLS weights = numpy.linalg.solve of weighted normal equations · max error 5.55e-16 (atol 1e-9, rtol 1e-7, 4 points)
-  - L3 · LMS weights (re-coded update) · max error 0.00e+0 (atol 1e-12, rtol 1e-9, 4 points)
+  - L3 · LMS weights (re-coded update) · max error 5.55e-17 (atol 1e-12, rtol 1e-9, 4 points)
   - L2 · noise variance of run 0 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 1 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 2 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -679,15 +679,15 @@ This is numerical verification of the displayed observables, not experimental va
   - L2 · noise variance of run 17 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 18 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 19 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L1 · RLS learning curve from direct least-squares solutions · max error 6.51e-15 (atol 1e-12, rtol 0.000001, 400 points)
-  - L3 · LMS learning curve (re-coded) · max error 5.55e-17 (atol 1e-12, rtol 1e-9, 400 points)
+  - L1 · RLS learning curve from direct least-squares solutions · max error 5.01e-15 (atol 1e-12, rtol 0.000001, 400 points)
+  - L3 · LMS learning curve (re-coded) · max error 1.67e-16 (atol 1e-12, rtol 1e-9, 400 points)
   - L2 · noise power from output SNR h^T R h · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 1 points)
   - L1 · eigenvalue spread (numpy eigvalsh) · max error 0.00e+0 (atol 0.005, rtol 0, 1 points)
   - L1 · RLS final MSE metric · max error 2.84e-3 (atol 0.005, rtol 0, 1 points)
   - L3 · LMS final MSE metric · max error 3.12e-3 (atol 0.005, rtol 0, 1 points)
   - L2 · input lag-1 correlation = rho · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L1 · RLS weights = numpy.linalg.solve of weighted normal equations · max error 7.55e-15 (atol 1e-9, rtol 1e-7, 4 points)
-  - L3 · LMS weights (re-coded update) · max error 0.00e+0 (atol 1e-12, rtol 1e-9, 4 points)
+  - L1 · RLS weights = numpy.linalg.solve of weighted normal equations · max error 7.66e-15 (atol 1e-9, rtol 1e-7, 4 points)
+  - L3 · LMS weights (re-coded update) · max error 1.11e-16 (atol 1e-12, rtol 1e-9, 4 points)
   - L2 · noise variance of run 0 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 1 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 2 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -708,15 +708,15 @@ This is numerical verification of the displayed observables, not experimental va
   - L2 · noise variance of run 17 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 18 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 19 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L1 · RLS learning curve from direct least-squares solutions · max error 1.33e-16 (atol 1e-12, rtol 0.000001, 400 points)
-  - L3 · LMS learning curve (re-coded) · max error 5.55e-17 (atol 1e-12, rtol 1e-9, 400 points)
+  - L1 · RLS learning curve from direct least-squares solutions · max error 1.34e-16 (atol 1e-12, rtol 0.000001, 400 points)
+  - L3 · LMS learning curve (re-coded) · max error 6.94e-17 (atol 1e-12, rtol 1e-9, 400 points)
   - L2 · noise power from output SNR h^T R h · max error 1.08e-19 (atol 1e-8, rtol 1e-8, 1 points)
   - L1 · eigenvalue spread (numpy eigvalsh) · max error 2.67e-3 (atol 0.005, rtol 0, 1 points)
   - L1 · RLS final MSE metric · max error 5.54e-4 (atol 0.005, rtol 0, 1 points)
   - L3 · LMS final MSE metric · max error 2.02e-3 (atol 0.005, rtol 0, 1 points)
   - L2 · input lag-1 correlation = rho · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L1 · RLS weights = numpy.linalg.solve of weighted normal equations · max error 2.55e-15 (atol 1e-9, rtol 1e-7, 4 points)
-  - L3 · LMS weights (re-coded update) · max error 0.00e+0 (atol 1e-12, rtol 1e-9, 4 points)
+  - L3 · LMS weights (re-coded update) · max error 2.22e-16 (atol 1e-12, rtol 1e-9, 4 points)
   - L2 · noise variance of run 0 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 1 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 2 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -738,14 +738,14 @@ This is numerical verification of the displayed observables, not experimental va
   - L2 · noise variance of run 18 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 19 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L1 · RLS learning curve from direct least-squares solutions · max error 8.60e-16 (atol 1e-12, rtol 0.000001, 400 points)
-  - L3 · LMS learning curve (re-coded) · max error 5.55e-17 (atol 1e-12, rtol 1e-9, 400 points)
+  - L3 · LMS learning curve (re-coded) · max error 4.44e-16 (atol 1e-12, rtol 1e-9, 400 points)
   - L2 · noise power from output SNR h^T R h · max error 1.39e-17 (atol 1e-8, rtol 1e-8, 1 points)
   - L1 · eigenvalue spread (numpy eigvalsh) · max error 2.67e-3 (atol 0.005, rtol 0, 1 points)
   - L1 · RLS final MSE metric · max error 4.94e-3 (atol 0.005, rtol 0, 1 points)
   - L3 · LMS final MSE metric · max error 3.17e-3 (atol 0.005, rtol 0, 1 points)
   - L2 · input lag-1 correlation = rho · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L1 · RLS weights = numpy.linalg.solve of weighted normal equations · max error 3.33e-16 (atol 1e-9, rtol 1e-7, 4 points)
-  - L3 · LMS weights (re-coded update) · max error 0.00e+0 (atol 1e-12, rtol 1e-9, 4 points)
+  - L3 · LMS weights (re-coded update) · max error 1.11e-16 (atol 1e-12, rtol 1e-9, 4 points)
   - L2 · noise variance of run 0 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 1 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 2 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -766,15 +766,15 @@ This is numerical verification of the displayed observables, not experimental va
   - L2 · noise variance of run 17 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 18 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 19 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L1 · RLS learning curve from direct least-squares solutions · max error 3.81e-12 (atol 1e-12, rtol 0.000001, 400 points)
-  - L3 · LMS learning curve (re-coded) · max error 2.22e-16 (atol 1e-12, rtol 1e-9, 400 points)
+  - L1 · RLS learning curve from direct least-squares solutions · max error 1.66e-12 (atol 1e-12, rtol 0.000001, 400 points)
+  - L3 · LMS learning curve (re-coded) · max error 8.88e-16 (atol 1e-12, rtol 1e-9, 400 points)
   - L2 · noise power from output SNR h^T R h · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 1 points)
   - L1 · eigenvalue spread (numpy eigvalsh) · max error 0.00e+0 (atol 0.005, rtol 0, 1 points)
   - L1 · RLS final MSE metric · max error 2.82e-3 (atol 0.005, rtol 0, 1 points)
   - L3 · LMS final MSE metric · max error 7.28e-4 (atol 0.005, rtol 0, 1 points)
   - L2 · input lag-1 correlation = rho · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L1 · RLS weights = numpy.linalg.solve of weighted normal equations · max error 1.15e-14 (atol 1e-9, rtol 1e-7, 4 points)
-  - L3 · LMS weights (re-coded update) · max error 0.00e+0 (atol 1e-12, rtol 1e-9, 4 points)
+  - L3 · LMS weights (re-coded update) · max error 2.78e-17 (atol 1e-12, rtol 1e-9, 4 points)
   - L2 · noise variance of run 0 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 1 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 2 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -795,8 +795,8 @@ This is numerical verification of the displayed observables, not experimental va
   - L2 · noise variance of run 17 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 18 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · noise variance of run 19 (400 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L1 · RLS learning curve from direct least-squares solutions · max error 1.53e-16 (atol 1e-12, rtol 0.000001, 400 points)
-  - L3 · LMS learning curve (re-coded) · max error 5.55e-17 (atol 1e-12, rtol 1e-9, 400 points)
+  - L1 · RLS learning curve from direct least-squares solutions · max error 1.39e-16 (atol 1e-12, rtol 0.000001, 400 points)
+  - L3 · LMS learning curve (re-coded) · max error 1.11e-16 (atol 1e-12, rtol 1e-9, 400 points)
   - L2 · noise power from output SNR h^T R h · max error 6.78e-21 (atol 1e-8, rtol 1e-8, 1 points)
   - L1 · eigenvalue spread (numpy eigvalsh) · max error 2.67e-3 (atol 0.005, rtol 0, 1 points)
   - L1 · RLS final MSE metric · max error 1.01e-3 (atol 0.005, rtol 0, 1 points)
@@ -817,7 +817,7 @@ This is numerical verification of the displayed observables, not experimental va
   - L1 · pole positions (scipy) · max error 2.22e-16 (atol 1e-10, rtol 1e-9, 8 points)
   - L1 · denominator coefficients · max error 8.88e-16 (atol 1.968427786938518e-10, rtol 1e-8, 5 points)
   - L1 · numerator coefficients · max error 4.44e-16 (atol 2.0809308470816292e-10, rtol 1e-8, 5 points)
-  - L1 · analog prototype (scipy freqs) · max error 6.66e-16 (atol 1e-12, rtol 1e-8, 401 points)
+  - L1 · analog prototype (scipy freqs) · max error 5.55e-16 (atol 1e-12, rtol 1e-8, 401 points)
   - L2 · -3 dB frequency, warping closed form · max error 0.00e+0 (atol 0.006, rtol 0, 1 points)
   - L1 · \|H(fc)\| in dB · max error 3.00e-4 (atol 0.0006, rtol 0, 1 points)
   - L1 · stability verdict vs pole radius · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -825,7 +825,7 @@ This is numerical verification of the displayed observables, not experimental va
   - L1 · pole positions (scipy) · max error 1.11e-16 (atol 1e-10, rtol 1e-9, 8 points)
   - L1 · denominator coefficients · max error 6.66e-16 (atol 1.9684277869385182e-10, rtol 1e-8, 5 points)
   - L1 · numerator coefficients · max error 2.78e-17 (atol 6.125688474721883e-12, rtol 1e-8, 5 points)
-  - L1 · analog prototype (scipy freqs) · max error 7.77e-16 (atol 1e-12, rtol 1e-8, 401 points)
+  - L1 · analog prototype (scipy freqs) · max error 6.66e-16 (atol 1e-12, rtol 1e-8, 401 points)
   - L2 · -3 dB frequency, warping closed form · max error 0.00e+0 (atol 0.006, rtol 0, 1 points)
   - L1 · \|H(fc)\| in dB · max error 3.00e-4 (atol 0.0006, rtol 0, 1 points)
   - L1 · stability verdict vs pole radius · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -833,15 +833,15 @@ This is numerical verification of the displayed observables, not experimental va
   - L1 · pole positions (scipy) · max error 1.11e-16 (atol 1e-10, rtol 1e-9, 8 points)
   - L1 · denominator coefficients · max error 2.22e-16 (atol 1e-10, rtol 1e-8, 5 points)
   - L1 · numerator coefficients · max error 1.11e-16 (atol 7.696916869545375e-11, rtol 1e-8, 5 points)
-  - L1 · analog prototype (scipy freqs) · max error 6.66e-16 (atol 1e-12, rtol 1e-8, 401 points)
+  - L1 · analog prototype (scipy freqs) · max error 5.55e-16 (atol 1e-12, rtol 1e-8, 401 points)
   - L2 · -3 dB frequency, warping closed form · max error 3.34e-3 (atol 0.006, rtol 0, 1 points)
   - L1 · \|H(fc)\| in dB · max error 4.94e-4 (atol 0.0006, rtol 0, 1 points)
   - L1 · stability verdict vs pole radius · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L1 · magnitude response (scipy butter/bilinear_zpk + freqz_zpk) · max error 1.55e-15 (atol 1e-12, rtol 1e-9, 401 points)
   - L1 · pole positions (scipy) · max error 2.22e-16 (atol 1e-10, rtol 1e-9, 16 points)
-  - L1 · denominator coefficients · max error 1.42e-14 (atol 3.732397467189355e-9, rtol 1e-8, 9 points)
+  - L1 · denominator coefficients · max error 1.78e-14 (atol 3.732397467189355e-9, rtol 1e-8, 9 points)
   - L1 · numerator coefficients · max error 7.11e-15 (atol 3.83056779716677e-9, rtol 1e-8, 9 points)
-  - L1 · analog prototype (scipy freqs) · max error 5.33e-15 (atol 1e-12, rtol 1e-8, 401 points)
+  - L1 · analog prototype (scipy freqs) · max error 5.88e-15 (atol 1e-12, rtol 1e-8, 401 points)
   - L2 · -3 dB frequency, warping closed form · max error 3.53e-3 (atol 0.006, rtol 0, 1 points)
   - L1 · \|H(fc)\| in dB · max error 3.38e-5 (atol 0.0006, rtol 0, 1 points)
   - L1 · stability verdict vs pole radius · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -855,9 +855,9 @@ This is numerical verification of the displayed observables, not experimental va
   - L1 · stability verdict vs pole radius · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L1 · magnitude response (scipy butter/bilinear_zpk + freqz_zpk) · max error 4.55e-15 (atol 1e-12, rtol 1e-9, 401 points)
   - L1 · pole positions (scipy) · max error 1.11e-16 (atol 1e-10, rtol 1e-9, 16 points)
-  - L1 · denominator coefficients · max error 7.11e-15 (atol 5.7067860421860366e-9, rtol 1e-8, 9 points)
+  - L1 · denominator coefficients · max error 1.42e-14 (atol 5.7067860421860366e-9, rtol 1e-8, 9 points)
   - L1 · numerator coefficients · max error 7.11e-15 (atol 5.723337262649523e-9, rtol 1e-8, 9 points)
-  - L1 · analog prototype (scipy freqs) · max error 7.77e-15 (atol 1e-12, rtol 1e-8, 401 points)
+  - L1 · analog prototype (scipy freqs) · max error 5.55e-15 (atol 1e-12, rtol 1e-8, 401 points)
   - L2 · -3 dB frequency, warping closed form · max error 0.00e+0 (atol 0.006, rtol 0, 1 points)
   - L1 · \|H(fc)\| in dB · max error 3.00e-4 (atol 0.0006, rtol 0, 1 points)
   - L1 · stability verdict vs pole radius · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -881,7 +881,7 @@ This is numerical verification of the displayed observables, not experimental va
 - Options validated: continuous parameters only
 - Checks:
   - L1 · numpy convolve · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 24 points)
-  - L1 · numpy convolve · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 31 points)
+  - L1 · numpy convolve · max error 5.55e-17 (atol 1e-8, rtol 1e-8, 31 points)
 
 ### stepresponse
 
@@ -895,7 +895,7 @@ This is numerical verification of the displayed observables, not experimental va
 - Checks:
   - L1 · scipy step · max error 9.77e-15 (atol 1e-8, rtol 1e-8, 1024 points)
   - L1 · scipy step · max error 3.55e-15 (atol 1e-8, rtol 1e-8, 1024 points)
-  - L1 · scipy step · max error 2.07e-14 (atol 1e-8, rtol 1e-8, 1024 points)
+  - L1 · scipy step · max error 2.04e-14 (atol 1e-8, rtol 1e-8, 1024 points)
 
 ### stability
 
@@ -1001,8 +1001,12 @@ This is numerical verification of the displayed observables, not experimental va
 - References: S. Mallat, A Wavelet Tour of Signal Processing, 3rd ed., Academic Press, 2009.
 - Options validated: continuous parameters only
 - Checks:
+  - L1 · PyWavelets dwt approximation · max error 4.44e-16 (atol 1e-12, rtol 1e-8, 32 points)
+  - L1 · PyWavelets dwt detail · max error 1.11e-16 (atol 1e-12, rtol 1e-8, 32 points)
   - L4 · perfect reconstruction · max error 3.33e-16 (atol 1e-8, rtol 1e-8, 64 points)
   - L4 · energy preservation (Parseval) · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 1 points)
+  - L1 · PyWavelets dwt approximation · max error 8.88e-16 (atol 1e-12, rtol 1e-8, 32 points)
+  - L1 · PyWavelets dwt detail · max error 1.94e-16 (atol 1e-12, rtol 1e-8, 32 points)
   - L4 · perfect reconstruction · max error 4.44e-16 (atol 1e-8, rtol 1e-8, 64 points)
   - L4 · energy preservation (Parseval) · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 1 points)
 
@@ -1165,7 +1169,7 @@ This is numerical verification of the displayed observables, not experimental va
 - Options validated: continuous parameters only
 - Checks:
   - L3 · carriers · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 1024 points)
-  - L4 · orthogonality Gram matrix · max error 3.33e-16 (atol 1e-8, rtol 1e-8, 16 points)
+  - L4 · orthogonality Gram matrix · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 16 points)
   - L1 · numpy rfft amplitude · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 7 points)
 
 ### ask
@@ -1212,13 +1216,31 @@ This is numerical verification of the displayed observables, not experimental va
 **256-QAM** — Explore 256 symbols and the effect of noise on a dense constellation.
 
 - Chapter: Digital modulation; level: Engineer
-- Equations (source notation): `s=frac{a+jb}{sqrt{170}} ; σ^2=frac{1}{2⋅10^{(E_s/N_0)_{dB}/10}}`
-- Hypotheses and limits: Uniform square normalized constellation, AWGN per dimension. Each of 256 points is shown once; no BER estimate.
+- Equations (source notation): `s=frac{a+jb}{sqrt{170}} ; σ^2=frac{1}{2⋅10^{(E_s/N_0)_{dB}/10}} ; P_s=1−(1−2(1−frac{1}{sqrt{M}}) Q(sqrt{frac{3E_s}{(M−1)N_0}}))^2`
+- Hypotheses and limits: Uniform square normalized constellation (mean energy 1), AWGN of variance σ² per dimension, nearest-point decision (mid-way thresholds). 10,240 symbols (each point 40 times); the measured SER is compared with the square M-QAM theory. Precision is limited by the symbol count at high Eₛ/N₀; 2,048 noisy symbols are displayed.
 - References: J. G. Proakis, M. Salehi, Digital Communications, 5th ed., McGraw-Hill, 2008.
 - Options validated: continuous parameters only
 - Checks:
+  - L2 · square grid closed form · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 256 points)
   - L4 · unit mean energy · max error 2.22e-16 (atol 1e-8, rtol 1e-8, 1 points)
-  - L4 · 256 distinct points · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 1 points)
+  - L2 · noise variance per dimension (chi-square 5σ band) · max error 7.47e-7 (atol 0, rtol 0.11048543456039805, 1 points)
+  - L1 · theoretical SER from scipy.special.erfc · max error 1.10e-6 (atol 1e-12, rtol 0.002, 1 points)
+  - L2 · measured SER within 5σ binomial band of theory · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · square grid closed form · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 256 points)
+  - L4 · unit mean energy · max error 2.22e-16 (atol 1e-8, rtol 1e-8, 1 points)
+  - L2 · noise variance per dimension (chi-square 5σ band) · max error 7.47e-5 (atol 0, rtol 0.11048543456039805, 1 points)
+  - L1 · theoretical SER from scipy.special.erfc · max error 9.74e-6 (atol 1e-12, rtol 0.002, 1 points)
+  - L2 · measured SER within 5σ binomial band of theory · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · square grid closed form · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 256 points)
+  - L4 · unit mean energy · max error 2.22e-16 (atol 1e-8, rtol 1e-8, 1 points)
+  - L2 · noise variance per dimension (chi-square 5σ band) · max error 2.36e-7 (atol 0, rtol 0.11048543456039805, 1 points)
+  - L1 · theoretical SER from scipy.special.erfc · max error 4.87e-7 (atol 1e-12, rtol 0.002, 1 points)
+  - L2 · measured SER within 5σ binomial band of theory · max error 0.00e+0 (atol 0, rtol 0, 1 points)
+  - L2 · square grid closed form · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 256 points)
+  - L4 · unit mean energy · max error 2.22e-16 (atol 1e-8, rtol 1e-8, 1 points)
+  - L2 · noise variance per dimension (chi-square 5σ band) · max error 2.36e-8 (atol 0, rtol 0.11048543456039805, 1 points)
+  - L1 · theoretical SER from scipy.special.erfc · max error 0.00e+0 (atol 1e-12, rtol 0.002, 1 points)
+  - L2 · measured SER within 5σ binomial band of theory · max error 0.00e+0 (atol 0, rtol 0, 1 points)
 
 ### eye
 
@@ -1265,7 +1287,7 @@ This is numerical verification of the displayed observables, not experimental va
   - L1 · scipy correlate · max error 8.88e-16 (atol 1e-8, rtol 1e-8, 127 points)
   - L1 · scipy lags · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 127 points)
   - L2 · estimated delay = true delay · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 1 points)
-  - L1 · scipy correlate · max error 2.78e-17 (atol 1e-8, rtol 1e-8, 127 points)
+  - L1 · scipy correlate · max error 3.55e-15 (atol 1e-8, rtol 1e-8, 127 points)
   - L1 · scipy lags · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 127 points)
   - L2 · estimated delay = true delay · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 1 points)
 
@@ -1292,7 +1314,7 @@ This is numerical verification of the displayed observables, not experimental va
 - References: A. V. Oppenheim, R. W. Schafer, Discrete-Time Signal Processing, 3rd ed., Pearson, 2010. ; S. M. Kay, Fundamentals of Statistical Signal Processing, Vol. I: Estimation Theory, Prentice Hall, 1993.
 - Options validated: continuous parameters only
 - Checks:
-  - L1 · scipy correlate · max error 2.22e-16 (atol 1e-8, rtol 1e-8, 255 points)
+  - L1 · scipy correlate · max error 1.11e-15 (atol 1e-8, rtol 1e-8, 255 points)
 
 ### wiener
 
@@ -1725,7 +1747,7 @@ This is numerical verification of the displayed observables, not experimental va
   - L2 · displayed ISI of p(kT) · max error 2.04e-6 (atol 1e-9, rtol 0.002, 1 points)
   - L1 · numpy FFT of the sampled pulse · max error 4.44e-16 (atol 1e-12, rtol 0, 154 points)
   - L2 · spectrum vs analytic P(f) within the truncation bound · max error 3.04e-2 (atol 0.06056840965199696, rtol 0, 154 points)
-  - L1 · numpy convolution p∗p · max error 0.00e+0 (atol 1e-12, rtol 0, 193 points)
+  - L1 · numpy convolution p∗p · max error 4.44e-16 (atol 1e-12, rtol 0, 193 points)
   - L1 · displayed ISI after matched filter · max error 5.29e-9 (atol 1e-12, rtol 0.002, 1 points)
   - L1 · out-of-band energy from the numpy FFT · max error 2.21e-6 (atol 1e-12, rtol 0.006, 1 points)
   - L2 · pulse = inverse Fourier transform of its spectrum (quadrature) · max error 3.89e-15 (atol 1e-8, rtol 0, 193 points)
@@ -1733,28 +1755,28 @@ This is numerical verification of the displayed observables, not experimental va
   - L2 · displayed ISI of p(kT) · max error 7.63e-17 (atol 1e-9, rtol 0.002, 1 points)
   - L1 · numpy FFT of the sampled pulse · max error 5.55e-16 (atol 1e-12, rtol 0, 154 points)
   - L2 · spectrum vs analytic P(f) within the truncation bound · max error 3.97e-3 (atol 0.01070021221770091, rtol 0, 154 points)
-  - L1 · numpy convolution p∗p · max error 0.00e+0 (atol 1e-12, rtol 0, 193 points)
+  - L1 · numpy convolution p∗p · max error 5.55e-16 (atol 1e-12, rtol 0, 193 points)
   - L1 · displayed ISI after matched filter · max error 1.41e-6 (atol 1e-12, rtol 0.002, 1 points)
   - L1 · out-of-band energy from the numpy FFT · max error 1.13e-7 (atol 1e-12, rtol 0.006, 1 points)
   - L2 · pulse = inverse Fourier transform of its spectrum (quadrature) · max error 2.22e-16 (atol 1e-8, rtol 0, 193 points)
   - L2 · Nyquist criterion: p(kT) = 0 for k ≠ 0 · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · displayed ISI of p(kT) · max error 3.07e-17 (atol 1e-9, rtol 0.002, 1 points)
   - L1 · numpy FFT of the sampled pulse · max error 4.44e-16 (atol 1e-12, rtol 0, 154 points)
-  - L1 · numpy convolution p∗p · max error 0.00e+0 (atol 1e-12, rtol 0, 193 points)
+  - L1 · numpy convolution p∗p · max error 4.44e-16 (atol 1e-12, rtol 0, 193 points)
   - L1 · displayed ISI after matched filter · max error 5.93e-7 (atol 1e-12, rtol 0.002, 1 points)
   - L1 · out-of-band energy from the numpy FFT · max error 2.54e-5 (atol 1e-12, rtol 0.006, 1 points)
   - L2 · pulse = inverse Fourier transform of its spectrum (quadrature) · max error 2.58e-16 (atol 1e-8, rtol 0, 193 points)
   - L2 · displayed ISI of p(kT) · max error 3.33e-6 (atol 1e-9, rtol 0.002, 1 points)
   - L1 · numpy FFT of the sampled pulse · max error 3.89e-16 (atol 1e-12, rtol 0, 154 points)
   - L2 · spectrum vs analytic P(f) within the truncation bound · max error 1.31e-2 (atol 0.02106311792963711, rtol 0, 154 points)
-  - L1 · numpy convolution p∗p · max error 0.00e+0 (atol 1e-12, rtol 0, 193 points)
+  - L1 · numpy convolution p∗p · max error 6.66e-16 (atol 1e-12, rtol 0, 193 points)
   - L1 · displayed ISI after matched filter · max error 2.71e-8 (atol 1e-12, rtol 0.002, 1 points)
   - L2 · RRC ∗ RRC = RC within the truncation bound · max error 3.76e-4 (atol 0.05363524288777891, rtol 0, 193 points)
   - L1 · out-of-band energy from the numpy FFT · max error 2.70e-7 (atol 1e-12, rtol 0.006, 1 points)
   - L2 · pulse = inverse Fourier transform of its spectrum (quadrature) · max error 3.38e-15 (atol 1e-8, rtol 0, 193 points)
   - L2 · displayed ISI of p(kT) · max error 4.98e-6 (atol 1e-9, rtol 0.002, 1 points)
   - L1 · numpy FFT of the sampled pulse · max error 5.55e-16 (atol 1e-12, rtol 0, 154 points)
-  - L1 · numpy convolution p∗p · max error 0.00e+0 (atol 1e-12, rtol 0, 193 points)
+  - L1 · numpy convolution p∗p · max error 6.66e-16 (atol 1e-12, rtol 0, 193 points)
   - L1 · displayed ISI after matched filter · max error 3.90e-6 (atol 1e-12, rtol 0.002, 1 points)
   - L1 · out-of-band energy from the numpy FFT · max error 3.24e-4 (atol 1e-12, rtol 0.006, 1 points)
 
@@ -1790,7 +1812,7 @@ This is numerical verification of the displayed observables, not experimental va
   - L2 · LMS excess MSE within 4× the theoretical misadjustment · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L4 · equalization does not increase the symbol error rate · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L1 · numpy convolution h∗w · max error 2.78e-17 (atol 1e-12, rtol 0, 13 points)
-  - L1 · scipy solve_toeplitz of the normal equations · max error 3.55e-15 (atol 1e-10, rtol 1e-8, 11 points)
+  - L1 · scipy solve_toeplitz of the normal equations · max error 7.99e-15 (atol 1e-10, rtol 1e-8, 11 points)
   - L3 · displayed J(w) recomputed from the taps · max error 3.72e-7 (atol 0, rtol 0.0002, 1 points)
   - L2 · measured MSE vs analytic MSE of the frozen filter · max error 3.73e-4 (atol 0.0001, rtol 0.12, 1 points)
   - L2 · measured MSE without equalizer vs analytic ISI + noise · max error 5.64e-4 (atol 0.0001, rtol 0.12, 1 points)
@@ -1896,74 +1918,74 @@ This is numerical verification of the displayed observables, not experimental va
 - References: S. M. Kay, Fundamentals of Statistical Signal Processing, Vol. I: Estimation Theory, Prentice Hall, 1993. ; A. V. Oppenheim, R. W. Schafer, Discrete-Time Signal Processing, 3rd ed., Pearson, 2010. ; J. G. Proakis, M. Salehi, Digital Communications, 5th ed., McGraw-Hill, 2008.
 - Options validated: source ∈ {ar, vowel}
 - Checks:
-  - L1 · biased autocorrelation (numpy correlate) · max error 8.88e-15 (atol 1e-12, rtol 1e-10, 5 points)
-  - L1 · AR coefficients = scipy solve_toeplitz · max error 9.77e-15 (atol 1e-9, rtol 1e-8, 5 points)
-  - L1 · reflection coefficients from order-m Toeplitz solves · max error 3.55e-15 (atol 1e-9, rtol 1e-8, 4 points)
-  - L2 · prediction error power r0 + a.r · max error 1.51e-14 (atol 1e-12, rtol 1e-8, 1 points)
+  - L1 · biased autocorrelation (numpy correlate) · max error 1.07e-14 (atol 1e-12, rtol 1e-10, 5 points)
+  - L1 · AR coefficients = scipy solve_toeplitz · max error 2.82e-14 (atol 1e-9, rtol 1e-8, 5 points)
+  - L1 · reflection coefficients from order-m Toeplitz solves · max error 1.05e-14 (atol 1e-9, rtol 1e-8, 4 points)
+  - L2 · prediction error power r0 + a.r · max error 4.88e-14 (atol 1e-12, rtol 1e-8, 1 points)
   - L2 · prediction gain metric · max error 8.60e-5 (atol 0.006, rtol 0, 1 points)
   - L1 · periodogram (numpy rfft) · max error 5.68e-13 (atol 1e-12, rtol 1e-8, 513 points)
-  - L1 · AR model spectrum (scipy freqz) · max error 7.33e-12 (atol 1e-12, rtol 1e-8, 513 points)
+  - L1 · AR model spectrum (scipy freqz) · max error 1.34e-11 (atol 1e-12, rtol 1e-8, 513 points)
   - L1 · reference spectrum (scipy freqz) · max error 8.81e-13 (atol 1e-12, rtol 1e-8, 513 points)
   - L2 · reference pole radii (numpy roots) · max error 8.88e-16 (atol 1e-9, rtol 1e-9, 2 points)
   - L2 · reference pole frequencies · max error 9.09e-13 (atol 0.000001, rtol 1e-9, 2 points)
   - L1 · stability verdict vs numpy roots of A(z) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · AR excitation variance (1016 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L1 · biased autocorrelation (numpy correlate) · max error 6.66e-16 (atol 1e-12, rtol 1e-10, 13 points)
-  - L1 · AR coefficients = scipy solve_toeplitz · max error 2.65e-12 (atol 1e-9, rtol 1e-8, 13 points)
-  - L1 · reflection coefficients from order-m Toeplitz solves · max error 3.76e-13 (atol 1e-9, rtol 1e-8, 12 points)
-  - L2 · prediction error power r0 + a.r · max error 4.65e-15 (atol 1e-12, rtol 1e-8, 1 points)
+  - L1 · biased autocorrelation (numpy correlate) · max error 1.67e-15 (atol 1e-12, rtol 1e-10, 13 points)
+  - L1 · AR coefficients = scipy solve_toeplitz · max error 1.52e-10 (atol 1e-9, rtol 1e-8, 13 points)
+  - L1 · reflection coefficients from order-m Toeplitz solves · max error 1.31e-11 (atol 1e-9, rtol 1e-8, 12 points)
+  - L2 · prediction error power r0 + a.r · max error 5.20e-14 (atol 1e-12, rtol 1e-8, 1 points)
   - L2 · prediction gain metric · max error 2.72e-3 (atol 0.006, rtol 0, 1 points)
   - L1 · periodogram (numpy rfft) · max error 1.14e-13 (atol 1e-12, rtol 1e-8, 513 points)
-  - L1 · AR model spectrum (scipy freqz) · max error 9.77e-12 (atol 1e-12, rtol 1e-8, 513 points)
+  - L1 · AR model spectrum (scipy freqz) · max error 2.19e-10 (atol 1e-12, rtol 1e-8, 513 points)
   - L1 · reference spectrum (scipy freqz) · max error 7.73e-13 (atol 1e-12, rtol 1e-8, 513 points)
-  - L2 · reference pole radii (numpy roots) · max error 1.67e-15 (atol 1e-9, rtol 1e-9, 3 points)
-  - L2 · reference pole frequencies · max error 2.84e-12 (atol 0.000001, rtol 1e-9, 3 points)
+  - L2 · reference pole radii (numpy roots) · max error 1.44e-15 (atol 1e-9, rtol 1e-9, 3 points)
+  - L2 · reference pole frequencies · max error 1.25e-12 (atol 0.000001, rtol 1e-9, 3 points)
   - L1 · stability verdict vs numpy roots of A(z) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L1 · biased autocorrelation (numpy correlate) · max error 8.88e-15 (atol 1e-12, rtol 1e-10, 2 points)
-  - L1 · AR coefficients = scipy solve_toeplitz · max error 2.22e-16 (atol 1e-9, rtol 1e-8, 2 points)
-  - L1 · reflection coefficients from order-m Toeplitz solves · max error 2.22e-16 (atol 1e-9, rtol 1e-8, 1 points)
-  - L2 · prediction error power r0 + a.r · max error 8.88e-16 (atol 1e-12, rtol 1e-8, 1 points)
+  - L1 · biased autocorrelation (numpy correlate) · max error 1.07e-14 (atol 1e-12, rtol 1e-10, 2 points)
+  - L1 · AR coefficients = scipy solve_toeplitz · max error 5.55e-16 (atol 1e-9, rtol 1e-8, 2 points)
+  - L1 · reflection coefficients from order-m Toeplitz solves · max error 5.55e-16 (atol 1e-9, rtol 1e-8, 1 points)
+  - L2 · prediction error power r0 + a.r · max error 1.33e-14 (atol 1e-12, rtol 1e-8, 1 points)
   - L2 · prediction gain metric · max error 4.64e-3 (atol 0.006, rtol 0, 1 points)
   - L1 · periodogram (numpy rfft) · max error 5.68e-13 (atol 1e-12, rtol 1e-8, 513 points)
-  - L1 · AR model spectrum (scipy freqz) · max error 1.71e-13 (atol 1e-12, rtol 1e-8, 513 points)
+  - L1 · AR model spectrum (scipy freqz) · max error 1.42e-13 (atol 1e-12, rtol 1e-8, 513 points)
   - L1 · reference spectrum (scipy freqz) · max error 8.81e-13 (atol 1e-12, rtol 1e-8, 513 points)
   - L2 · reference pole radii (numpy roots) · max error 8.88e-16 (atol 1e-9, rtol 1e-9, 2 points)
   - L2 · reference pole frequencies · max error 9.09e-13 (atol 0.000001, rtol 1e-9, 2 points)
   - L1 · stability verdict vs numpy roots of A(z) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · AR excitation variance (1016 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L1 · biased autocorrelation (numpy correlate) · max error 8.88e-15 (atol 1e-12, rtol 1e-10, 21 points)
-  - L1 · AR coefficients = scipy solve_toeplitz · max error 5.55e-14 (atol 1e-9, rtol 1e-8, 21 points)
-  - L1 · reflection coefficients from order-m Toeplitz solves · max error 1.55e-14 (atol 1e-9, rtol 1e-8, 20 points)
-  - L2 · prediction error power r0 + a.r · max error 2.08e-14 (atol 1e-12, rtol 1e-8, 1 points)
+  - L1 · biased autocorrelation (numpy correlate) · max error 1.42e-14 (atol 1e-12, rtol 1e-10, 21 points)
+  - L1 · AR coefficients = scipy solve_toeplitz · max error 6.19e-13 (atol 1e-9, rtol 1e-8, 21 points)
+  - L1 · reflection coefficients from order-m Toeplitz solves · max error 1.19e-13 (atol 1e-9, rtol 1e-8, 20 points)
+  - L2 · prediction error power r0 + a.r · max error 1.22e-15 (atol 1e-12, rtol 1e-8, 1 points)
   - L2 · prediction gain metric · max error 7.36e-4 (atol 0.006, rtol 0, 1 points)
   - L1 · periodogram (numpy rfft) · max error 5.68e-13 (atol 1e-12, rtol 1e-8, 513 points)
-  - L1 · AR model spectrum (scipy freqz) · max error 1.27e-11 (atol 1e-12, rtol 1e-8, 513 points)
+  - L1 · AR model spectrum (scipy freqz) · max error 4.21e-11 (atol 1e-12, rtol 1e-8, 513 points)
   - L1 · reference spectrum (scipy freqz) · max error 8.81e-13 (atol 1e-12, rtol 1e-8, 513 points)
   - L2 · reference pole radii (numpy roots) · max error 8.88e-16 (atol 1e-9, rtol 1e-9, 2 points)
   - L2 · reference pole frequencies · max error 9.09e-13 (atol 0.000001, rtol 1e-9, 2 points)
   - L1 · stability verdict vs numpy roots of A(z) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · AR excitation variance (1016 samples, 5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L1 · biased autocorrelation (numpy correlate) · max error 6.66e-16 (atol 1e-12, rtol 1e-10, 21 points)
-  - L1 · AR coefficients = scipy solve_toeplitz · max error 5.68e-12 (atol 1e-9, rtol 1e-8, 21 points)
-  - L1 · reflection coefficients from order-m Toeplitz solves · max error 5.06e-13 (atol 1e-9, rtol 1e-8, 20 points)
-  - L2 · prediction error power r0 + a.r · max error 4.82e-15 (atol 1e-12, rtol 1e-8, 1 points)
+  - L1 · biased autocorrelation (numpy correlate) · max error 1.67e-15 (atol 1e-12, rtol 1e-10, 21 points)
+  - L1 · AR coefficients = scipy solve_toeplitz · max error 1.64e-10 (atol 1e-9, rtol 1e-8, 21 points)
+  - L1 · reflection coefficients from order-m Toeplitz solves · max error 1.31e-11 (atol 1e-9, rtol 1e-8, 20 points)
+  - L2 · prediction error power r0 + a.r · max error 5.44e-14 (atol 1e-12, rtol 1e-8, 1 points)
   - L2 · prediction gain metric · max error 2.13e-3 (atol 0.006, rtol 0, 1 points)
   - L1 · periodogram (numpy rfft) · max error 1.14e-13 (atol 1e-12, rtol 1e-8, 513 points)
-  - L1 · AR model spectrum (scipy freqz) · max error 1.62e-12 (atol 1e-12, rtol 1e-8, 513 points)
+  - L1 · AR model spectrum (scipy freqz) · max error 3.35e-12 (atol 1e-12, rtol 1e-8, 513 points)
   - L1 · reference spectrum (scipy freqz) · max error 7.73e-13 (atol 1e-12, rtol 1e-8, 513 points)
-  - L2 · reference pole radii (numpy roots) · max error 1.67e-15 (atol 1e-9, rtol 1e-9, 3 points)
-  - L2 · reference pole frequencies · max error 2.84e-12 (atol 0.000001, rtol 1e-9, 3 points)
+  - L2 · reference pole radii (numpy roots) · max error 1.44e-15 (atol 1e-9, rtol 1e-9, 3 points)
+  - L2 · reference pole frequencies · max error 1.25e-12 (atol 0.000001, rtol 1e-9, 3 points)
   - L1 · stability verdict vs numpy roots of A(z) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L1 · biased autocorrelation (numpy correlate) · max error 6.66e-16 (atol 1e-12, rtol 1e-10, 3 points)
-  - L1 · AR coefficients = scipy solve_toeplitz · max error 8.88e-16 (atol 1e-9, rtol 1e-8, 3 points)
-  - L1 · reflection coefficients from order-m Toeplitz solves · max error 7.77e-16 (atol 1e-9, rtol 1e-8, 2 points)
-  - L2 · prediction error power r0 + a.r · max error 4.93e-16 (atol 1e-12, rtol 1e-8, 1 points)
+  - L1 · biased autocorrelation (numpy correlate) · max error 1.11e-15 (atol 1e-12, rtol 1e-10, 3 points)
+  - L1 · AR coefficients = scipy solve_toeplitz · max error 5.11e-15 (atol 1e-9, rtol 1e-8, 3 points)
+  - L1 · reflection coefficients from order-m Toeplitz solves · max error 4.77e-15 (atol 1e-9, rtol 1e-8, 2 points)
+  - L2 · prediction error power r0 + a.r · max error 3.60e-15 (atol 1e-12, rtol 1e-8, 1 points)
   - L2 · prediction gain metric · max error 3.77e-3 (atol 0.006, rtol 0, 1 points)
   - L1 · periodogram (numpy rfft) · max error 1.14e-13 (atol 1e-12, rtol 1e-8, 513 points)
-  - L1 · AR model spectrum (scipy freqz) · max error 5.44e-13 (atol 1e-12, rtol 1e-8, 513 points)
+  - L1 · AR model spectrum (scipy freqz) · max error 2.28e-12 (atol 1e-12, rtol 1e-8, 513 points)
   - L1 · reference spectrum (scipy freqz) · max error 7.73e-13 (atol 1e-12, rtol 1e-8, 513 points)
-  - L2 · reference pole radii (numpy roots) · max error 1.67e-15 (atol 1e-9, rtol 1e-9, 3 points)
-  - L2 · reference pole frequencies · max error 2.84e-12 (atol 0.000001, rtol 1e-9, 3 points)
+  - L2 · reference pole radii (numpy roots) · max error 1.44e-15 (atol 1e-9, rtol 1e-9, 3 points)
+  - L2 · reference pole frequencies · max error 1.25e-12 (atol 0.000001, rtol 1e-9, 3 points)
   - L1 · stability verdict vs numpy roots of A(z) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
 
 ### roc
@@ -1978,8 +2000,8 @@ This is numerical verification of the displayed observables, not experimental va
 - Checks:
   - L2 · signal energy E = 10^(snr/10) sigma^2 · max error 1.33e-15 (atol 1e-12, rtol 1e-10, 1 points)
   - L2 · d = sqrt(E / sigma^2) · max error 2.22e-16 (atol 1e-12, rtol 1e-10, 1 points)
-  - L2 · matched-filter statistic from raw trials (h0) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 8 points)
-  - L2 · matched-filter statistic from raw trials (h1) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 8 points)
+  - L2 · matched-filter statistic from raw trials (h0) · max error 3.33e-16 (atol 1e-12, rtol 1e-10, 8 points)
+  - L2 · matched-filter statistic from raw trials (h1) · max error 6.66e-16 (atol 1e-12, rtol 1e-10, 8 points)
   - L2 · mean of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · variance of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · mean of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -2000,8 +2022,8 @@ This is numerical verification of the displayed observables, not experimental va
   - L1 · H1 density (scipy norm pdf) · max error 6.78e-21 (atol 1e-12, rtol 1e-9, 40 points)
   - L2 · signal energy E = 10^(snr/10) sigma^2 · max error 4.44e-16 (atol 1e-12, rtol 1e-10, 1 points)
   - L2 · d = sqrt(E / sigma^2) · max error 2.22e-16 (atol 1e-12, rtol 1e-10, 1 points)
-  - L2 · matched-filter statistic from raw trials (h0) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 8 points)
-  - L2 · matched-filter statistic from raw trials (h1) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 8 points)
+  - L2 · matched-filter statistic from raw trials (h0) · max error 1.11e-16 (atol 1e-12, rtol 1e-10, 8 points)
+  - L2 · matched-filter statistic from raw trials (h1) · max error 4.44e-16 (atol 1e-12, rtol 1e-10, 8 points)
   - L2 · mean of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · variance of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · mean of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -2022,8 +2044,8 @@ This is numerical verification of the displayed observables, not experimental va
   - L1 · H1 density (scipy norm pdf) · max error 6.78e-21 (atol 1e-12, rtol 1e-9, 40 points)
   - L2 · signal energy E = 10^(snr/10) sigma^2 · max error 4.44e-16 (atol 1e-12, rtol 1e-10, 1 points)
   - L2 · d = sqrt(E / sigma^2) · max error 2.22e-16 (atol 1e-12, rtol 1e-10, 1 points)
-  - L2 · matched-filter statistic from raw trials (h0) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 8 points)
-  - L2 · matched-filter statistic from raw trials (h1) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 8 points)
+  - L2 · matched-filter statistic from raw trials (h0) · max error 4.44e-16 (atol 1e-12, rtol 1e-10, 8 points)
+  - L2 · matched-filter statistic from raw trials (h1) · max error 1.33e-15 (atol 1e-12, rtol 1e-10, 8 points)
   - L2 · mean of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · variance of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · mean of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -2044,8 +2066,8 @@ This is numerical verification of the displayed observables, not experimental va
   - L1 · H1 density (scipy norm pdf) · max error 6.78e-21 (atol 1e-12, rtol 1e-9, 40 points)
   - L2 · signal energy E = 10^(snr/10) sigma^2 · max error 2.78e-17 (atol 1e-12, rtol 1e-10, 1 points)
   - L2 · d = sqrt(E / sigma^2) · max error 5.55e-17 (atol 1e-12, rtol 1e-10, 1 points)
-  - L2 · matched-filter statistic from raw trials (h0) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 8 points)
-  - L2 · matched-filter statistic from raw trials (h1) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 8 points)
+  - L2 · matched-filter statistic from raw trials (h0) · max error 2.22e-16 (atol 1e-12, rtol 1e-10, 8 points)
+  - L2 · matched-filter statistic from raw trials (h1) · max error 6.66e-16 (atol 1e-12, rtol 1e-10, 8 points)
   - L2 · mean of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · variance of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · mean of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -2066,8 +2088,8 @@ This is numerical verification of the displayed observables, not experimental va
   - L1 · H1 density (scipy norm pdf) · max error 1.39e-17 (atol 1e-12, rtol 1e-9, 34 points)
   - L2 · signal energy E = 10^(snr/10) sigma^2 · max error 3.55e-15 (atol 1e-12, rtol 1e-10, 1 points)
   - L2 · d = sqrt(E / sigma^2) · max error 8.88e-16 (atol 1e-12, rtol 1e-10, 1 points)
-  - L2 · matched-filter statistic from raw trials (h0) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 8 points)
-  - L2 · matched-filter statistic from raw trials (h1) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 8 points)
+  - L2 · matched-filter statistic from raw trials (h0) · max error 2.22e-16 (atol 1e-12, rtol 1e-10, 8 points)
+  - L2 · matched-filter statistic from raw trials (h1) · max error 2.66e-15 (atol 1e-12, rtol 1e-10, 8 points)
   - L2 · mean of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · variance of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · mean of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
@@ -2088,8 +2110,8 @@ This is numerical verification of the displayed observables, not experimental va
   - L1 · H1 density (scipy norm pdf) · max error 5.55e-17 (atol 1e-12, rtol 1e-9, 55 points)
   - L2 · signal energy E = 10^(snr/10) sigma^2 · max error 2.22e-16 (atol 1e-12, rtol 1e-10, 1 points)
   - L2 · d = sqrt(E / sigma^2) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 1 points)
-  - L2 · matched-filter statistic from raw trials (h0) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 8 points)
-  - L2 · matched-filter statistic from raw trials (h1) · max error 0.00e+0 (atol 1e-12, rtol 1e-10, 8 points)
+  - L2 · matched-filter statistic from raw trials (h0) · max error 2.22e-16 (atol 1e-12, rtol 1e-10, 8 points)
+  - L2 · matched-filter statistic from raw trials (h1) · max error 4.44e-16 (atol 1e-12, rtol 1e-10, 8 points)
   - L2 · mean of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · variance of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
   - L2 · mean of T (5 sigma) · max error 0.00e+0 (atol 0, rtol 0, 1 points)
