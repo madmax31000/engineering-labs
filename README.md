@@ -2,8 +2,7 @@
 
 Signal Lab is an independent, bilingual (French / English) interactive laboratory for signal processing,
 telecommunications and radar, by Mehdi Abdelhak. It runs entirely in the browser: no account, no tracking,
-no server-side computation, no paid dependency. Version: **1.0.0-rc.1** (release candidate for the first
-public release, v1.0.0).
+no server-side computation, no paid dependency. Version: **1.0.0**.
 
 > **En bref (FR)** — Laboratoire interactif de traitement du signal : 82 expériences en 13 chapitres, du
 > niveau découverte au niveau avancé, et un atelier qui traite vos fichiers WAV/CSV localement. Chaque
@@ -101,10 +100,10 @@ Static ES modules, no runtime dependency. `public/core/` (DSP, plotting, chart t
 
 ## Development note
 
-Development used AI coding assistants. Every displayed result is checked by the automated suites described
-above, and the limits of that checking are documented in [LIMITATIONS](docs/LIMITATIONS.md). Independent
+Development used AI coding assistants. The automated suites check selected numerical outputs.
+Their scope and limitations are documented in [LIMITATIONS](docs/LIMITATIONS.md). Independent
 expert review is invited: see [EXPERT-REVIEW](docs/EXPERT-REVIEW.md).
 
 ## Licence
 
-Licence: to be decided by the owner. No licence file is published yet.
+[MIT License](LICENSE) © 2026 Mehdi Abdelhak.

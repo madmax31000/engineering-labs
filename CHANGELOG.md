@@ -1,12 +1,13 @@
 # Changelog
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
-versions follow [Semantic Versioning](https://semver.org/). The first public release will be **1.0.0**.
+versions follow [Semantic Versioning](https://semver.org/). The first public version is **1.0.0**.
 Labels used earlier in the Git history (v0.1.0 … v1.3, 2.0) are internal development stages.
 
-## [1.0.0-rc.1] — unreleased (branch `signal-lab-v2`)
+## [1.0.0] — 2026-12-29
 
 ### Added
+- MIT licence, included in the repository and the static build.
 - Twelve experiments with independent benchmarks: BER vs Eb/N₀ (BPSK, QPSK, 16-QAM), raised-cosine and
   root-raised-cosine pulses, channel equalization (ZF, MMSE, LMS), second-order PLL, FMCW range–Doppler map,
   cell-averaging CFAR, RLS vs LMS, Butterworth design by bilinear transform, polyphase rational resampling,
@@ -40,9 +41,9 @@ Labels used earlier in the Git history (v0.1.0 … v1.3, 2.0) are internal devel
   hydrated; models are code-split per group and loaded lazily; the first computation runs in a Web Worker;
   charts and data tables are drawn progressively (exact heatmap colours from a cached table). `/signal/`
   pre-renders the default experiment it shows; the academy reads names from the catalogue instead of
-  loading every model; the workbench draws a new result one chart per task. Lighthouse mobile, 3 runs per
-  page: 82/82 experiment pages meet TBT < 200 ms, LCP ≤ 2.5 s, CLS ≤ 0.1 (0/82 before; median TBT
-  339 → 96 ms); workbench and academy still above 200 ms (`docs/PERFORMANCE.md`).
+  loading every model; the workbench draws a new result one chart per task. In the first mobile Lighthouse campaign, 81/82 experiment pages met all targets on three runs.
+  Range-Doppler also met the targets after three further runs. Median TBT across pages fell from
+  339 to 96 ms. See `docs/PERFORMANCE.md` for the campaign protocol.
 - Accessibility and translation: 24 px minimum target for the lab back link and the academy level links
   (WCAG 2.2 2.5.8); static accessible names (`Langue`, `Expériences`, workbench spectrogram and PSD) are
   French by default and switch with the language (guarded by a test); the pre-rendered chart summaries are
@@ -57,6 +58,15 @@ Labels used earlier in the Git history (v0.1.0 … v1.3, 2.0) are internal devel
   observations over the three suites).
 - Mutation testing: 22 injected faults (17 before; 2 for the counter-audit defects, 3 for the default noise).
 - No change to the site's models or interface; the published evidence (`validation.json`) is regenerated.
+
+### Academy and workbench follow-up (9c6a1f7)
+- Pre-render the eight French quiz questions, preserve answer focus and keep corrections open when
+  learners mark a practical exercise as complete. Increase mobile navigation touch targets.
+- Split chart rendering between series and spectrogram batches. The four demo charts matched their
+  previous pixels in Chromium at 390 and 1440 px, in both languages.
+- In a separate local mobile Lighthouse 12.3.0 run (Chromium 158, three runs per page), the academy
+  maximum CLS fell from 0.305 to 0. Median TBT was 0 ms on both builds for the academy and fell from
+  4.5 to 0.5 ms for the workbench. The original machine's higher TBT was not reproduced.
 
 ### Changed
 - Lab page uses the shared site header; mobile navigation folded behind a toggle.
@@ -81,7 +91,7 @@ Labels used earlier in the Git history (v0.1.0 … v1.3, 2.0) are internal devel
 - Round 1-2-5 axis ticks; French decimal comma in metrics, axes and answers; translations completed (formal
   “vous”, *if/otherwise* in English formulas).
 - FFT sizes longer than the signal are disabled (2048 and 8192 added so the effective size is unchanged).
-- Version numbering: 1.0.0-rc.1.
+- Version numbering: 1.0.0.
 
 ### Fixed
 - Float WAV export now writes the 18-byte `fmt` chunk with `cbSize = 0`; Python/MATLAB export writes the
