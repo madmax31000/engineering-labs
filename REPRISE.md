@@ -37,7 +37,7 @@ node scripts/serve.mjs                     # http://127.0.0.1:4173 avec les en-t
 - Pages anglaises rendues côté client (pas d'hydratation).
 
 ## Prochaine action prioritaire
-1. Vérifier la CI du dernier commit (Actions, workflow Validate).
+1. CI verte sur `6d95b79` (run 52570114672, 3/3 jobs) ; vérifier celle du commit de documentation qui suit.
 2. Décisions du propriétaire : licence, contre-audit éventuel, fusion dans `main`, tag v1.0.0, déploiement.
 
 ## Journal

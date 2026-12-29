@@ -128,6 +128,11 @@ Branche poussée par le propriétaire le 29/12/2026. Historique des exécutions 
 | 52418219405 | `48e4d85` | succès (3/3) | avertissement : actions en Node 20 dépréciées |
 | 52418503388 | `e87f7aa` | succès (3/3) | actions passées en checkout v7.0.1, setup-node v7.2.0, setup-python v7.1.0 (épinglées par SHA) |
 | 52420014757 | `e343a30` | succès (3/3) | — |
+| 52420269012 | `fb5bd5f` | succès (3/3) | — |
+| 52426246430 | `6759032` | succès (3/3) | patch du contre-audit, tests de régression |
+| 52429082869 | `b5ae5b9` | succès (3/3) | chemins indépendants des 5 modèles L3 |
+| 52569283322 | `1096186` | échec (`e2e`) | contrôle « DOM conservé » sujet à une course (capture 100 ms après la navigation) : 81/82 en CI |
+| 52570114672 | `6d95b79` | succès (3/3) | contrôle par observateur installé avant l'analyse + contrôle négatif ; 82/82 en CI |
 
 Le résultat du dernier commit (celui qui ajoute cette section) est visible dans l'onglet Actions.
 Vercel a construit une prévisualisation de la branche (statut « success ») ; elle est protégée par
