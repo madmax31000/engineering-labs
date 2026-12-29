@@ -343,8 +343,14 @@ function references(m) {
 function render() {
   stopMotion();
   document.documentElement.lang = lang;
-  $('fr').classList.toggle('active', lang === 'fr');
-  $('en').classList.toggle('active', lang === 'en');
+  // Shared site header: labels, language state and current section.
+  for (const l of ['fr', 'en']) {
+    $(l).classList.toggle('active', lang === l);
+    $(l).setAttribute('aria-pressed', String(lang === l));
+  }
+  document.querySelectorAll('.sl-header [data-fr]').forEach(e => (e.textContent = e.dataset[lang]));
+  $('top-experiments').toggleAttribute('aria-current', hasCatalog());
+  $('top-method').toggleAttribute('aria-current', hasMethod());
   // On narrow screens the navigation is folded behind a toggle (hidden by CSS on desktop),
   // so the experiment is visible first.
   $('nav').innerHTML =
@@ -374,7 +380,9 @@ function render() {
     tr('expériences disponibles', 'experiments available') +
     ' · v' +
     VERSION +
-    '</small></div></div>';
+    '</small><br><a class="source" href="https://github.com/madmax31000/engineering-labs">' +
+    tr('Code source', 'Source code') +
+    ' ↗</a></div></div>';
   $('nav-toggle').onclick = () => {
     navOpen = !navOpen;
     $('nav-toggle').setAttribute('aria-expanded', String(navOpen));
