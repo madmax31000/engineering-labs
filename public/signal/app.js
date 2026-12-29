@@ -1,13 +1,19 @@
 import { chartSummary, chartTable } from '../core/chart-data.js';
-import { VERSION } from '../core/version.js';
-import { LEVELS, LEVEL_OF, PREREQUISITES, refsFor } from './metadata.js';
-import { bibliography } from './bibliography.js';
-import { plot } from '../core/plot.js';
+import { plot, plotSteps } from '../core/plot.js';
 import { signalScene } from '../core/scene.js';
-import { makeModules } from './experiments.js';
-import { equations } from './equations.js';
-import { mathSource } from './math-source.js';
+import { catalog as entries } from './catalog.js';
+import { GROUPS } from './groups.js';
 import { chapters } from './curriculum.js';
+import {
+  ordered,
+  navHTML,
+  chapterNavHTML,
+  experimentHTML,
+  metricsHTML,
+  chartsHTML,
+  viewKey,
+  localize
+} from './views.js';
 const $ = id => document.getElementById(id);
 // ?lang=en|fr in the URL (shareable, used by hreflang alternates) overrides the stored choice.
 const urlLang = new URLSearchParams(location.search).get('lang');
@@ -17,10 +23,19 @@ let lang = ['fr', 'en'].includes(urlLang)
     ? 'en'
     : 'fr';
 const tr = (a, b) => (lang === 'fr' ? a : b);
-const modules = makeModules(tr).sort(
-  (a, b) =>
-    chapters.findIndex(c => c.id === a.chapter) - chapters.findIndex(c => c.id === b.chapter)
-);
+// Navigation, routing and counts use the light catalogue; only the group of the experiment shown
+// is loaded (its models are compiled on demand, not all 82 at start-up).
+const modules = ordered(entries);
+const groups = new Map();
+function loadModel(id) {
+  const { group } = modules.find(m => m.id === id) || modules[0];
+  if (!groups.has(group))
+    groups.set(
+      group,
+      GROUPS[group]().then(build => new Map(build(tr).map(m => [m.id, m])))
+    );
+  return groups.get(group).then(map => map.get(id) || map.values().next().value);
+}
 // Routing: every experiment has its own URL /signal/<id> (static page generated at build).
 // Legacy links /signal/#<id> are rewritten to that URL without reloading.
 const isModule = id => modules.some(m => m.id === id);
@@ -36,8 +51,7 @@ function canonicalize() {
     history.replaceState(null, '', new URL(hash + location.search, location.href));
 }
 canonicalize();
-const initial = () =>
-  modules.find(m => m.id === routeId()) || modules.find(m => m.id === 'fourier');
+const initialId = () => routeId() || 'fourier';
 let navOpen = false;
 function go(id) {
   navOpen = false;
@@ -52,57 +66,29 @@ function linkTo(a) {
     go(a.dataset.id);
   };
 }
-let active = initial(),
+let active = await loadModel(initialId()),
   state = {},
   cursor = 0.43;
 const defaults = () => Object.fromEntries(active.fields.map(f => [f.key, f.value]));
 state = defaults();
-const next = () => modules[(modules.indexOf(active) + 1) % modules.length];
+const next = () => modules[(modules.findIndex(m => m.id === active.id) + 1) % modules.length];
 const label = m => m.name[lang === 'fr' ? 0 : 1];
 const hasCatalog = () => location.hash === '#programme';
 const hasMethod = () => location.hash === '#methodologie';
 /** French typography: decimal comma in displayed numbers (2.5 → 2,5); English keeps the point. */
-const loc = v => (lang === 'fr' ? String(v).replace(/(\d)\.(\d)/g, '$1,$2') : String(v));
+const loc = v => localize(lang)(v);
+/** Context of the pure templates (views.js). */
+const view = () => ({
+  lang,
+  modules,
+  active,
+  state,
+  cursor,
+  navOpen,
+  view: hasCatalog() ? 'catalog' : hasMethod() ? 'method' : 'experiment'
+});
 function navList(query = '') {
-  const match = m =>
-    !query ||
-    label(m).toLocaleLowerCase().includes(query.toLocaleLowerCase()) ||
-    m.id.includes(query.toLocaleLowerCase());
-  $('chapter-nav').innerHTML = chapters
-    .filter(c => modules.some(m => m.chapter === c.id))
-    .map(c => {
-      const ms = modules.filter(m => m.chapter === c.id && match(m));
-      if (!ms.length) return '';
-      return (
-        '<details class="chapter-nav" ' +
-        (query || ms.some(m => m === active) ? 'open' : '') +
-        '><summary>' +
-        c.name[lang === 'fr' ? 0 : 1] +
-        ' <small>' +
-        ms.length +
-        '</small></summary>' +
-        ms
-          .map(
-            m =>
-              '<a class="nav ' +
-              (m === active && !hasCatalog() ? 'active' : '') +
-              '" href="' +
-              m.id +
-              '" data-id="' +
-              m.id +
-              '" ' +
-              (m === active && !hasCatalog() ? 'aria-current="page"' : '') +
-              '><span class="nav-icon">' +
-              m.icon +
-              '</span><span class="nav-copy"><b>' +
-              label(m) +
-              '</b></span></a>'
-          )
-          .join('') +
-        '</details>'
-      );
-    })
-    .join('');
+  $('chapter-nav').innerHTML = chapterNavHTML(view(), query);
   for (const a of $('chapter-nav').querySelectorAll('a.nav')) linkTo(a);
 }
 function catalog() {
@@ -257,13 +243,6 @@ function stopMotion() {
   playPrevious = 0;
   playing = false;
 }
-function motionButton() {
-  return ['fourier', 'epicycles', 'phasor', 'convolution'].includes(active.id)
-    ? '<button id="play-model" type="button" class="play-model" aria-pressed="false">▶ ' +
-        tr('Animer', 'Play') +
-        '</button>'
-    : '';
-}
 function toggleMotion() {
   if (playing) {
     stopMotion();
@@ -309,213 +288,36 @@ function setMeta(title, description, id) {
   const canonical = document.querySelector('link[rel="canonical"]');
   if (canonical && id) canonical.href = canonical.href.replace(/\/signal\/.*$/, '/signal/' + id);
 }
-/** Level and prerequisite links shown under the experiment description. */
-function pathway(m) {
-  const pre = (PREREQUISITES[m.id] || []).map(id => modules.find(x => x.id === id)).filter(Boolean);
-  return (
-    '<p class="pathway"><span>' +
-    tr('Niveau', 'Level') +
-    ' : ' +
-    (LEVELS[LEVEL_OF[m.id]] || LEVELS[2])[lang === 'fr' ? 0 : 1] +
-    '</span>' +
-    (pre.length
-      ? '<span>' +
-        tr('Prérequis', 'Prerequisites') +
-        ' : ' +
-        pre
-          .map(x => '<a href="' + x.id + '" data-id="' + x.id + '">' + label(x) + '</a>')
-          .join(', ') +
-        '</span>'
-      : '') +
-    '</p>'
-  );
-}
-function references(m) {
-  const refs = refsFor(m).filter(k => bibliography[k]);
-  return refs.length
-    ? '<h3>' +
-        tr('Références', 'References') +
-        '</h3><ul class="references">' +
-        refs.map(k => '<li>' + bibliography[k] + '</li>').join('') +
-        '</ul>'
-    : '';
-}
-function render() {
-  stopMotion();
-  document.documentElement.lang = lang;
+// Writes only when the value differs: an identical write still dirties style and layout,
+// which would cancel the benefit of hydrating a pre-rendered page.
+const setText = (e, t) => e.textContent !== t && (e.textContent = t);
+const setAttr = (e, k, x) => e.getAttribute(k) !== x && e.setAttribute(k, x);
+const toggleAttr = (e, k, on) => e.hasAttribute(k) !== on && e.toggleAttribute(k, on);
+function header() {
+  document.documentElement.lang !== lang && (document.documentElement.lang = lang);
   // Shared site header: labels, language state and current section.
   for (const l of ['fr', 'en']) {
     $(l).classList.toggle('active', lang === l);
-    $(l).setAttribute('aria-pressed', String(lang === l));
+    setAttr($(l), 'aria-pressed', String(lang === l));
   }
-  document.querySelectorAll('.sl-header [data-fr]').forEach(e => (e.textContent = e.dataset[lang]));
-  $('top-experiments').toggleAttribute('aria-current', hasCatalog());
-  $('top-method').toggleAttribute('aria-current', hasMethod());
-  // On narrow screens the navigation is folded behind a toggle (hidden by CSS on desktop),
-  // so the experiment is visible first.
-  $('nav').innerHTML =
-    '<button id="nav-toggle" class="nav-toggle" type="button" aria-controls="nav-panel" aria-expanded="' +
-    navOpen +
-    '"><span>' +
-    tr('Expériences et menus', 'Experiments and menus') +
-    '</span><span aria-hidden="true">' +
-    (navOpen ? '−' : '+') +
-    '</span></button><div id="nav-panel" class="nav-panel' +
-    (navOpen ? ' open' : '') +
-    '"><a class="back" href="../">← ' +
-    tr('Accueil Signal Lab', 'Signal Lab home') +
-    '</a><a class="catalog-button" href="#programme">' +
-    tr('Programme complet', 'Full curriculum') +
-    ' <span>↗</span></a><a class="catalog-button" href="#methodologie">' +
-    tr('Méthodologie', 'Methodology') +
-    '</a><a class="catalog-button" href="../workbench/">' +
-    tr('Atelier WAV / CSV', 'WAV / CSV Workbench') +
-    ' ↗</a><label class="sr-only" for="find">' +
-    tr('Rechercher une expérience', 'Find an experiment') +
-    '</label><input id="find" class="find" type="search" placeholder="' +
-    tr('Rechercher…', 'Search…') +
-    '"><div id="chapter-nav"></div><div class="nav-footer">Signal Lab<br><small>' +
-    modules.length +
-    ' ' +
-    tr('expériences disponibles', 'experiments available') +
-    ' · v' +
-    VERSION +
-    '</small><br><a class="source" href="https://github.com/madmax31000/engineering-labs">' +
-    tr('Code source', 'Source code') +
-    ' ↗</a></div></div>';
+  document.querySelectorAll('.sl-header [data-fr]').forEach(e => setText(e, e.dataset[lang]));
+  document
+    .querySelectorAll('[data-label-fr]')
+    .forEach(e => setAttr(e, 'aria-label', e.dataset[lang === 'fr' ? 'labelFr' : 'labelEn']));
+  toggleAttr($('top-experiments'), 'aria-current', hasCatalog());
+  toggleAttr($('top-method'), 'aria-current', hasMethod());
+}
+function bindNav() {
   $('nav-toggle').onclick = () => {
     navOpen = !navOpen;
     $('nav-toggle').setAttribute('aria-expanded', String(navOpen));
     $('nav-toggle').lastElementChild.textContent = navOpen ? '−' : '+';
     $('nav-panel').classList.toggle('open', navOpen);
   };
-  navList();
+  for (const a of $('chapter-nav').querySelectorAll('a.nav')) linkTo(a);
   $('find').oninput = e => navList(e.target.value);
-  if (hasCatalog()) {
-    $('app').innerHTML = catalog();
-    for (const a of $('app').querySelectorAll('a.catalog-link')) linkTo(a);
-    setMeta(tr('Programme', 'Curriculum'));
-    return;
-  }
-  if (hasMethod()) {
-    $('app').innerHTML = methodology();
-    loadEvidence();
-    setMeta(tr('Méthodologie', 'Methodology'));
-    return;
-  }
-  setMeta(label(active), active.desc[lang === 'fr' ? 0 : 1], routeId());
-  $('app').innerHTML =
-    '<div class="lab-intro"><div class="intro-text"><a class="mobile-back" href="../">← ' +
-    tr('Accueil Signal Lab', 'Signal Lab home') +
-    '</a><h1>' +
-    active.name[lang === 'fr' ? 0 : 1] +
-    '</h1><p class="intro">' +
-    active.desc[lang === 'fr' ? 0 : 1] +
-    '</p>' +
-    pathway(active) +
-    '</div><div class="lab-progress">' +
-    String(modules.indexOf(active) + 1).padStart(2, '0') +
-    ' <span>/ ' +
-    modules.length +
-    '</span></div></div><div class="workspace"><section class="experiment"><div class="instrument-top"><span><i class="live-dot"></i> ' +
-    tr('Simulation en direct', 'Live simulation') +
-    '</span><span class="code-label">DSP / ' +
-    active.id.toUpperCase() +
-    '</span></div><div id="metrics" class="metrics"></div>' +
-    (active.id === 'fourier'
-      ? '<div class="scene-wrap"><div class="chart-head"><h2>' +
-        tr('Décomposition du signal', 'Signal decomposition') +
-        '</h2><span>' +
-        tr('Plan temporel décomposé', 'Separated time-domain planes') +
-        '</span></div><canvas id="scene" role="img" aria-label="' +
-        tr('Signal composite et ses deux composantes', 'Composite signal and its two components') +
-        '"></canvas><div class="cursor-control"><label for="cursor">' +
-        tr('Curseur temporel', 'Time cursor') +
-        '</label><input id="cursor" type="range" min="0" max="1" step=".001" value="' +
-        cursor +
-        '"><output id="cursor-out">' +
-        loc((cursor * 160).toFixed(1)) +
-        ' ms</output></div></div>'
-      : '') +
-    '<div id="charts"></div></section><div class="controls"><div class="control-head"><h2>' +
-    tr('Paramètres', 'Parameters') +
-    '</h2><button class="reset" id="reset" aria-label="' +
-    tr('Réinitialiser', 'Reset parameters') +
-    '">↺</button></div><div class="fields">' +
-    active.fields
-      .map(
-        f =>
-          '<div class="field"><label for="p-' +
-          f.key +
-          '">' +
-          tr(f.fr, f.en) +
-          (f.options
-            ? ''
-            : '<output id="v-' + f.key + '">' + loc(state[f.key]) + ' ' + f.unit + '</output>') +
-          '</label>' +
-          (f.options
-            ? '<select id="p-' +
-              f.key +
-              '">' +
-              f.options
-                .map(o => {
-                  const v = Array.isArray(o) ? o[0] : o;
-                  return (
-                    '<option value="' +
-                    v +
-                    '" ' +
-                    (String(v) === String(state[f.key]) ? 'selected' : '') +
-                    '>' +
-                    (Array.isArray(o) ? tr(o[1], o[2]) : o) +
-                    '</option>'
-                  );
-                })
-                .join('') +
-              '</select>'
-            : '<input id="p-' +
-              f.key +
-              '" type="range" min="' +
-              f.min +
-              '" max="' +
-              f.max +
-              '" step="' +
-              f.step +
-              '" value="' +
-              state[f.key] +
-              '"><div class="range-ends"><span>' +
-              f.min +
-              ' ' +
-              f.unit +
-              '</span><span>' +
-              f.max +
-              ' ' +
-              f.unit +
-              '</span></div>') +
-          '</div>'
-      )
-      .join('') +
-    '</div><button id="next" class="next">' +
-    tr('Expérience suivante', 'Next experiment') +
-    ' <span>→</span></button>' +
-    motionButton() +
-    '</div><article class="math-panel"><div><h2>' +
-    tr('Modèle mathématique', 'Mathematical model') +
-    // Focusable region: long equations scroll horizontally and must be reachable by keyboard.
-    '</h2><div class="equation-sheet" tabindex="0" role="region" aria-label="' +
-    tr('Équations', 'Equations') +
-    '">' +
-    (active.math ? active.math.map(f => mathSource(f, lang)).join('') : equations(active.id)) +
-    '</div></div><div><h2>' +
-    tr('Interprétation et limites', 'Interpretation and limitations') +
-    '</h2><p class="note">' +
-    active.theory[lang === 'fr' ? 0 : 1] +
-    '</p>' +
-    references(active) +
-    '</div></article></div><footer class="footer">Signal Lab · ' +
-    tr('Simulation locale, sans collecte de données', 'Local simulation, no data collection') +
-    ' · v' +
-    VERSION +
-    '</footer>';
+}
+function bindExperiment() {
   for (const a of $('app').querySelectorAll('.pathway a')) linkTo(a);
   for (const f of active.fields) {
     $('p-' + f.key).addEventListener('input', e => {
@@ -537,6 +339,126 @@ function render() {
       $('cursor-out').value = loc((cursor * 160).toFixed(1)) + ' ms';
       drawScene();
     };
+}
+/**
+ * The build pre-renders every experiment page with exactly these templates (default state,
+ * French). If the page still holds that view, it is hydrated: handlers are attached and the
+ * canvases drawn, without rebuilding the DOM (no new style and layout work).
+ */
+function hydrate() {
+  const app = $('app');
+  if (
+    hasCatalog() ||
+    hasMethod() ||
+    app.dataset.view !== viewKey(active.id, lang) ||
+    !$('nav-toggle')
+  )
+    return false;
+  delete app.dataset.view;
+  header();
+  setMeta(label(active), active.desc[lang === 'fr' ? 0 : 1], routeId());
+  bindNav();
+  bindExperiment();
+  drawProgressively();
+  return true;
+}
+/** Yield to the browser between pieces of work, so no single task blocks input for long. */
+const yieldTask = () =>
+  globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise(r => setTimeout(r, 0));
+const nextFrame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+let generation = 0;
+/**
+ * First computation of a hydrated page in a Web Worker (the page stays responsive while a heavy
+ * model runs cold). Falls back to the main thread if workers are unavailable or fail.
+ */
+function runOffThread() {
+  const id = active.id,
+    snapshot = { ...state },
+    local = () => active.run(snapshot);
+  if (typeof Worker === 'undefined') return Promise.resolve(local());
+  return new Promise(resolve => {
+    let worker;
+    try {
+      worker = new Worker(new URL('./run-worker.js', import.meta.url), { type: 'module' });
+    } catch {
+      return resolve(local());
+    }
+    const done = r => {
+      worker.terminate();
+      resolve(r);
+    };
+    const fallback = why => {
+      console.warn('Signal Lab: worker unavailable, computing on the main thread:', why);
+      done(local());
+    };
+    worker.onmessage = ({ data }) => (data.ok ? done(data.result) : fallback(data.error));
+    worker.onerror = e => fallback(e.message || 'worker error');
+    const { group } = modules.find(m => m.id === id);
+    worker.postMessage({ group, id, state: snapshot, lang });
+  });
+}
+/**
+ * Draw the canvases of a hydrated page one per task. Text, metrics and data tables are already
+ * in the page; any later update (slider, language, route) bumps `generation` and wins.
+ */
+async function drawProgressively() {
+  const mine = ++generation,
+    stale = () => mine !== generation;
+  const r = await runOffThread();
+  if (stale()) return;
+  const canvases = r.plots.map((_, i) => $('chart-' + i)),
+    sizes = canvases.map(c => [c.clientWidth, c.clientHeight]);
+  for (const [i, p] of r.plots.entries()) {
+    const steps = plotSteps(canvases[i], p.series, {
+      ...p.opts,
+      decimal: lang === 'fr' ? ',' : '.',
+      size: sizes[i]
+    });
+    do {
+      await yieldTask();
+      if (stale()) return;
+    } while (!steps.next().done);
+    // The pre-rendered summary was computed at build time; floating-point noise (e.g. a minimum
+    // of 1e-17 instead of 0) can differ between engines, so keep the one this browser computed.
+    setAttr(canvases[i], 'aria-label', chartSummary(p, lang));
+  }
+  await yieldTask();
+  if (stale()) return;
+  drawScene();
+  // Text alternatives: sampled data tables (the summaries are pre-rendered), inserted one
+  // top-level element per task; the resulting DOM is the same as a single innerHTML.
+  for (const [i, p] of r.plots.entries()) {
+    const html = chartTable(p, lang),
+      parts = html.match(/<table>[\s\S]*?<\/table>|<p>[\s\S]*?<\/p>/g) || [],
+      box = $('chart-data-' + i);
+    for (const part of parts.join('') === html ? parts : [html]) {
+      await nextFrame(); // one part per frame: each layout pass stays small
+      if (stale()) return;
+      box.insertAdjacentHTML('beforeend', part);
+    }
+  }
+  toggleAttr($('app'), 'data-drawn', true); // hydration complete (charts, scene and data tables)
+}
+function render() {
+  stopMotion();
+  header();
+  $('nav').innerHTML = navHTML(view());
+  bindNav();
+  if (hasCatalog()) {
+    $('app').innerHTML = catalog();
+    for (const a of $('app').querySelectorAll('a.catalog-link')) linkTo(a);
+    setMeta(tr('Programme', 'Curriculum'));
+    return;
+  }
+  if (hasMethod()) {
+    $('app').innerHTML = methodology();
+    loadEvidence();
+    setMeta(tr('Méthodologie', 'Methodology'));
+    return;
+  }
+  setMeta(label(active), active.desc[lang === 'fr' ? 0 : 1], routeId());
+  $('app').innerHTML = experimentHTML(view());
+  bindExperiment();
   update();
 }
 function drawScene() {
@@ -553,28 +475,12 @@ function scheduleUpdate() {
 }
 function update() {
   if (hasCatalog() || hasMethod() || !$('charts')) return;
+  generation++; // cancels a progressive drawing still in flight
   const r = active.run(state);
-  $('metrics').innerHTML = r.metrics
-    .map(
-      ([k, v]) => '<div class="metric"><span>' + k + '</span><strong>' + loc(v) + '</strong></div>'
-    )
-    .join('');
-  if ($('charts').children.length !== r.plots.length || !$('charts').querySelector('canvas')) {
-    $('charts').innerHTML = r.plots
-      .map(
-        (p, i) =>
-          '<article class="chart-card"><div class="chart-head"><h2>' +
-          p.title +
-          '</h2><span>' +
-          p.legend +
-          '</span></div><canvas id="chart-' +
-          i +
-          '" role="img"></canvas><div class="sr-only" id="chart-data-' +
-          i +
-          '"></div></article>'
-      )
-      .join('');
-  }
+  const v = view();
+  $('metrics').innerHTML = metricsHTML(v, r.metrics);
+  if ($('charts').children.length !== r.plots.length || !$('charts').querySelector('canvas'))
+    $('charts').innerHTML = chartsHTML(v, r.plots);
   // Read every canvas size in one layout pass, then draw, then write the DOM: interleaving
   // reads and writes forced one synchronous layout per chart.
   const canvases = r.plots.map((_, i) => $('chart-' + i)),
@@ -582,15 +488,20 @@ function update() {
   r.plots.forEach((p, i) =>
     plot(canvases[i], p.series, { ...p.opts, decimal: lang === 'fr' ? ',' : '.', size: sizes[i] })
   );
+  drawScene();
   r.plots.forEach((p, i) => {
     // Text alternative: summary on the canvas, sampled values in a hidden table.
     canvases[i].setAttribute('aria-label', chartSummary(p, lang));
     $('chart-data-' + i).innerHTML = chartTable(p, lang);
   });
-  drawScene();
+  toggleAttr($('app'), 'data-drawn', true); // charts, scene and data tables are up to date
 }
-function route() {
-  active = initial();
+let routing = 0;
+async function route() {
+  const mine = ++routing,
+    model = await loadModel(initialId());
+  if (mine !== routing) return; // a later navigation won
+  active = model;
   state = defaults();
   cursor = 0.43;
   render();
@@ -608,4 +519,4 @@ for (const l of ['fr', 'en'])
     localStorage.setItem('signal-language', l);
     render();
   };
-render();
+if (!hydrate()) render();

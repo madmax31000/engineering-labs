@@ -3,7 +3,7 @@
 // Every displayed value is computed from the inputs; random draws use fixed seeds
 // so that results are reproducible and can be checked by scripts/science/comms.py.
 import * as d from '../../core/dsp.js';
-import { chart } from '../reference.js';
+import { chart } from '../chart.js';
 
 const C = '#77f1cf',
   B = '#a7b9ff',

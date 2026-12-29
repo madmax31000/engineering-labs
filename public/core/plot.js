@@ -1,4 +1,13 @@
-export function plot(
+/**
+ * Drawing as a sequence of steps: plot() runs them all at once; plotSteps() lets a caller pause
+ * between steps (each series, every 1024 heatmap cells) to keep the page responsive. The canvas calls and their
+ * order are the same in both cases, so the pixels are identical.
+ */
+export function plot(canvas, series, opts) {
+  const steps = plotSteps(canvas, series, opts);
+  while (!steps.next().done);
+}
+export function* plotSteps(
   canvas,
   series,
   {
@@ -9,6 +18,7 @@ export function plot(
     scatter = false,
     equal = false,
     decimal = '.',
+    cells = false, // reference colour path (hsl strings), used by tests to prove identical pixels
     size // optional [width, height] already measured by the caller (avoids a forced layout)
   } = {}
 ) {
@@ -79,18 +89,23 @@ export function plot(
   ctx.rect(l, t, w, h);
   ctx.clip();
   for (const s of series) {
+    yield; // axes and labels, then one step per series (each stays a short task)
     ctx.strokeStyle = s.color || '#60e5d0';
     ctx.fillStyle = s.color || '#60e5d0';
     ctx.lineWidth = s.width || 1.7;
     ctx.globalAlpha = s.alpha ?? 1;
     ctx.beginPath();
     if (s.mode === 'heatmap') {
+      let n = 0;
       for (const p of s.data) {
+        if (++n % 1024 === 0) yield;
         const a = Math.max(
           0,
           Math.min(1, (p.z - (s.zmin ?? -60)) / ((s.zmax ?? 0) - (s.zmin ?? -60)))
         );
-        ctx.fillStyle = 'hsl(' + Math.round(230 - 65 * a) + ' 90% ' + Math.round(9 + 52 * a) + '%)';
+        ctx.fillStyle = cells
+          ? 'hsl(' + Math.round(230 - 65 * a) + ' 90% ' + Math.round(9 + 52 * a) + '%)'
+          : heatColor(Math.round(230 - 65 * a), Math.round(9 + 52 * a));
         const x = X(p.x - s.dx / 2),
           y = Y(p.y + s.dy / 2),
           rw = Math.max(1, X(p.x + s.dx / 2) - x),
@@ -149,4 +164,23 @@ export function tickLabel(v, step) {
   if (v === 0) return '0';
   if (step < 1e-3 || step >= 1e6) return Number(v.toPrecision(3)).toExponential();
   return v.toFixed(Math.max(0, Math.ceil(-Math.log10(step) - 1e-9)));
+}
+
+// Heatmap colours as #rrggbb: same sRGB bytes as the CSS hsl(h 90% l%) they replace (CSS Color 4
+// conversion), but parsed by the browser's fast hexadecimal path instead of the hsl() parser.
+const heatCache = new Map();
+function heatColor(h, l) {
+  const key = h * 1000 + l;
+  let c = heatCache.get(key);
+  if (!c) {
+    const light = l / 100,
+      a = 0.9 * Math.min(light, 1 - light),
+      f = n => {
+        const k = (n + h / 30) % 12;
+        return Math.round(255 * (light - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+      };
+    c = '#' + [f(0), f(8), f(4)].map(v => v.toString(16).padStart(2, '0')).join('');
+    heatCache.set(key, c);
+  }
+  return c;
 }

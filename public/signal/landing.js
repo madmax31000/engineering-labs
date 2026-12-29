@@ -14,6 +14,9 @@ const canvas = $('landing-wave');
 function translate() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-fr]').forEach(e => (e.textContent = e.dataset[lang]));
+  document
+    .querySelectorAll('[data-label-fr]')
+    .forEach(e => e.setAttribute('aria-label', e.dataset[lang === 'fr' ? 'labelFr' : 'labelEn']));
   for (const l of ['fr', 'en']) $(l).setAttribute('aria-pressed', String(l === lang));
   $('subjects').innerHTML = chapters
     .filter(c => modules.some(m => m.chapter === c.id))

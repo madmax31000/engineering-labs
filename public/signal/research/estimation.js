@@ -5,7 +5,7 @@
 // them independently with NumPy/SciPy.
 import * as d from '../../core/dsp.js';
 import { xy } from '../../core/plot.js';
-import { chart } from '../reference.js';
+import { chart } from '../chart.js';
 
 const C = '#77f1cf',
   B = '#a7b9ff',

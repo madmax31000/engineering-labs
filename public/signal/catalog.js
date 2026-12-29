@@ -3,411 +3,575 @@ export const catalog = [
   {
     id: 'fourier',
     chapter: 'frequency',
+    group: 'base',
+    icon: '∿',
     name: ['Analyse de Fourier', 'Fourier analysis']
   },
   {
     id: 'sampling',
     chapter: 'digital',
+    group: 'base',
+    icon: '⋮',
     name: ['Échantillonnage', 'Sampling & aliasing']
   },
   {
     id: 'filters',
     chapter: 'filters',
+    group: 'base',
+    icon: '≋',
     name: ['Filtres numériques', 'Digital filters']
   },
   {
     id: 'convolution',
     chapter: 'systems',
+    group: 'base',
+    icon: '⊛',
     name: ['Convolution', 'Convolution']
   },
   {
     id: 'modulation',
     chapter: 'analog-mod',
+    group: 'base',
+    icon: '≈',
     name: ['Modulation AM / FM', 'AM / FM modulation']
   },
   {
     id: 'qam',
     chapter: 'digital-mod',
+    group: 'base',
+    icon: '⠿',
     name: ['Constellation QAM', 'QAM constellation']
   },
   {
     id: 'sine',
     chapter: 'basics',
+    group: 'extra',
+    icon: '∿',
     name: ['Sinusoïde', 'Sinusoidal signal']
   },
   {
     id: 'phasor',
     chapter: 'basics',
+    group: 'extra',
+    icon: '⟳',
     name: ['Phaseur complexe', 'Complex phasor']
   },
   {
     id: 'energy',
     chapter: 'basics',
+    group: 'extra',
+    icon: '⌁',
     name: ['Énergie et puissance', 'Energy & power']
   },
   {
     id: 'series',
     chapter: 'frequency',
+    group: 'extra',
+    icon: '≋',
     name: ['Série de Fourier', 'Fourier series']
   },
   {
     id: 'window',
     chapter: 'frequency',
+    group: 'extra',
+    icon: '⌗',
     name: ['Fenêtrage spectral', 'Spectral windowing']
   },
   {
     id: 'quantization',
     chapter: 'digital',
+    group: 'extra',
+    icon: '▦',
     name: ['Quantification', 'Quantization']
   },
   {
     id: 'fir',
     chapter: 'filters',
+    group: 'extra',
+    icon: '≋',
     name: ['Filtre FIR', 'FIR filter']
   },
   {
     id: 'correlation',
     chapter: 'noise',
+    group: 'extra',
+    icon: '⊛',
     name: ['Intercorrélation', 'Cross-correlation']
   },
   {
     id: 'polezero',
     chapter: 'transforms',
+    group: 'extra',
+    icon: '⊙',
     name: ['Pôles et zéros', 'Poles & zeros']
   },
   {
     id: 'noise',
     chapter: 'noise',
+    group: 'extra',
+    icon: '⋮',
     name: ['Bruit gaussien et SNR', 'Gaussian noise & SNR']
   },
   {
     id: 'ofdm',
     chapter: 'digital-mod',
+    group: 'extra',
+    icon: '⋈',
     name: ['Orthogonalité OFDM', 'OFDM orthogonality']
   },
   {
     id: 'doppler',
     chapter: 'radio',
+    group: 'extra',
+    icon: '↔',
     name: ['Effet Doppler radar', 'Radar Doppler effect']
   },
   {
     id: 'standard',
     chapter: 'basics',
+    group: 'reference',
+    icon: '∿',
     name: ['Signaux usuels', 'Standard waveforms']
   },
   {
     id: 'step',
     chapter: 'basics',
+    group: 'reference',
+    icon: '⌜',
     name: ['Échelon et impulsion', 'Step and impulse']
   },
   {
     id: 'symmetry',
     chapter: 'basics',
+    group: 'reference',
+    icon: '↔',
     name: ['Parité et symétrie', 'Parity and symmetry']
   },
   {
     id: 'exponential',
     chapter: 'basics',
+    group: 'reference',
+    icon: '↗',
     name: ['Exponentielle amortie', 'Damped exponential']
   },
   {
     id: 'complexmix',
     chapter: 'basics',
+    group: 'reference',
+    icon: '⊕',
     name: ['Interférences et battements', 'Interference & beats']
   },
   {
     id: 'ctft',
     chapter: 'frequency',
+    group: 'reference',
+    icon: '∫',
     name: ['Transformée de Fourier continue', 'Continuous Fourier transform']
   },
   {
     id: 'stft',
     chapter: 'frequency',
+    group: 'reference',
+    icon: '▧',
     name: ['Spectrogramme STFT', 'STFT spectrogram']
   },
   {
     id: 'epicycles',
     chapter: 'frequency',
+    group: 'reference',
+    icon: '⟳',
     name: ['Épicycles de Fourier', 'Fourier epicycles']
   },
   {
     id: 'dft',
     chapter: 'frequency',
+    group: 'reference',
+    icon: '∑',
     name: ['DFT et bins', 'DFT & frequency bins']
   },
   {
     id: 'zeropad',
     chapter: 'frequency',
+    group: 'reference',
+    icon: '⊞',
     name: ['Zero padding et résolution', 'Zero padding & resolution']
   },
   {
     id: 'pcm',
     chapter: 'digital',
+    group: 'reference',
+    icon: '▦',
     name: ['Codage PCM', 'PCM encoding']
   },
   {
     id: 'reconstruct',
     chapter: 'digital',
+    group: 'reference',
+    icon: '⋯',
     name: ['Reconstruction sinc', 'Sinc reconstruction']
   },
   {
     id: 'upsample',
     chapter: 'digital',
+    group: 'reference',
+    icon: '↑',
     name: ['Suréchantillonnage', 'Upsampling']
   },
   {
     id: 'decimation',
     chapter: 'digital',
+    group: 'reference',
+    icon: '↓',
     name: ['Décimation', 'Decimation']
   },
   {
     id: 'bandpass',
     chapter: 'filters',
+    group: 'reference',
+    icon: '≋',
     name: ['Passe-bande', 'Band-pass']
   },
   {
     id: 'notch',
     chapter: 'filters',
+    group: 'reference',
+    icon: '≋',
     name: ['Coupe-bande', 'Notch']
   },
   {
     id: 'butterworth',
     chapter: 'filters',
+    group: 'reference',
+    icon: '≋',
     name: ['Butterworth', 'Butterworth']
   },
   {
     id: 'chebyshev',
     chapter: 'filters',
+    group: 'reference',
+    icon: '≋',
     name: ['Chebyshev I', 'Chebyshev I']
   },
   {
     id: 'adaptive',
     chapter: 'filters',
+    group: 'reference',
+    icon: '↺',
     name: ['Filtre adaptatif LMS', 'LMS adaptive filter']
   },
   {
     id: 'movingavg',
     chapter: 'filters',
+    group: 'reference',
+    icon: '≋',
     name: ['Moyenne glissante', 'Moving average']
   },
   {
     id: 'stepresponse',
     chapter: 'systems',
+    group: 'reference',
+    icon: '↗',
     name: ['Réponse indicielle', 'Step response']
   },
   {
     id: 'stability',
     chapter: 'systems',
+    group: 'reference',
+    icon: '⌁',
     name: ['Causalité et stabilité', 'Causality & stability']
   },
   {
     id: 'invariance',
     chapter: 'systems',
+    group: 'reference',
+    icon: '⇄',
     name: ['Invariance temporelle', 'Time invariance']
   },
   {
     id: 'superposition',
     chapter: 'systems',
+    group: 'reference',
+    icon: '⊕',
     name: ['Linéarité et superposition', 'Linearity & superposition']
   },
   {
     id: 'laplace',
     chapter: 'transforms',
+    group: 'reference',
+    icon: '∫',
     name: ['Transformée de Laplace', 'Laplace transform']
   },
   {
     id: 'ztransform',
     chapter: 'transforms',
+    group: 'reference',
+    icon: '⊙',
     name: ['Transformée en Z', 'Z transform']
   },
   {
     id: 'haar',
     chapter: 'transforms',
+    group: 'reference',
+    icon: '⋈',
     name: ['Ondelette de Haar', 'Haar wavelet']
   },
   {
     id: 'hilbert',
     chapter: 'transforms',
+    group: 'reference',
+    icon: '∿',
     name: ['Transformée de Hilbert', 'Hilbert transform']
   },
   {
     id: 'pm',
     chapter: 'analog-mod',
+    group: 'reference',
+    icon: '≈',
     name: ['Modulation de phase', 'Phase modulation']
   },
   {
     id: 'dsb',
     chapter: 'analog-mod',
+    group: 'reference',
+    icon: '≈',
     name: ['Double bande sans porteuse', 'DSB-SC']
   },
   {
     id: 'ssb',
     chapter: 'analog-mod',
+    group: 'reference',
+    icon: '≈',
     name: ['Bande latérale unique', 'Single-sideband modulation']
   },
   {
     id: 'envelope',
     chapter: 'analog-mod',
+    group: 'reference',
+    icon: '≈',
     name: ['Détection d’enveloppe AM', 'AM envelope detection']
   },
   {
     id: 'ask',
     chapter: 'digital-mod',
+    group: 'reference',
+    icon: '⋈',
     name: ['ASK', 'ASK']
   },
   {
     id: 'fsk',
     chapter: 'digital-mod',
+    group: 'reference',
+    icon: '⋈',
     name: ['FSK', 'FSK']
   },
   {
     id: 'bpsk',
     chapter: 'digital-mod',
+    group: 'reference',
+    icon: '⋈',
     name: ['BPSK', 'BPSK']
   },
   {
     id: 'qam256',
     chapter: 'digital-mod',
+    group: 'reference',
+    icon: '⠿',
     name: ['256-QAM', '256-QAM']
   },
   {
     id: 'eye',
     chapter: 'digital-mod',
+    group: 'reference',
+    icon: '◇',
     name: ['Diagramme de l’œil', 'Eye diagram']
   },
   {
     id: 'hamming',
     chapter: 'digital-mod',
+    group: 'reference',
+    icon: '⊞',
     name: ['Code de Hamming (7,4)', 'Hamming (7,4) code']
   },
   {
     id: 'autocorrelation',
     chapter: 'noise',
+    group: 'reference',
+    icon: '⊛',
     name: ['Autocorrélation', 'Autocorrelation']
   },
   {
     id: 'wiener',
     chapter: 'noise',
+    group: 'reference',
+    icon: '≋',
     name: ['Filtre de Wiener scalaire', 'Scalar Wiener filter']
   },
   {
     id: 'kalman',
     chapter: 'noise',
+    group: 'reference',
+    icon: '⌁',
     name: ['Filtre de Kalman', 'Kalman filter']
   },
   {
     id: 'psd',
     chapter: 'noise',
+    group: 'reference',
+    icon: '▧',
     name: ['Densité spectrale de puissance', 'Power spectral density']
   },
   {
     id: 'montecarlo',
     chapter: 'noise',
+    group: 'reference',
+    icon: '⋮',
     name: ['Distribution du bruit', 'Noise distribution']
   },
   {
     id: 'equalizer',
     chapter: 'audio',
+    group: 'reference',
+    icon: '≋',
     name: ['Égaliseur 3 bandes', 'Three-band equalizer']
   },
   {
     id: 'denoise',
     chapter: 'audio',
+    group: 'reference',
+    icon: '⋯',
     name: ['Réduction du bruit spectral', 'Spectral noise reduction']
   },
   {
     id: 'pitch',
     chapter: 'audio',
+    group: 'reference',
+    icon: '∿',
     name: ['Estimation de hauteur', 'Pitch estimation']
   },
   {
     id: 'compressor',
     chapter: 'audio',
+    group: 'reference',
+    icon: '⌁',
     name: ['Compression dynamique', 'Dynamic range compression']
   },
   {
     id: 'audiofft',
     chapter: 'audio',
+    group: 'reference',
+    icon: '≋',
     name: ['Analyse audio multiton', 'Multitone audio analysis']
   },
   {
     id: 'chirp',
     chapter: 'radio',
+    group: 'reference',
+    icon: '↗',
     name: ['Chirp linéaire', 'Linear chirp']
   },
   {
     id: 'fmcw',
     chapter: 'radio',
+    group: 'reference',
+    icon: '⌁',
     name: ['Radar FMCW', 'FMCW radar']
   },
   {
     id: 'beamforming',
     chapter: 'radio',
+    group: 'reference',
+    icon: '⌇',
     name: ['Beamforming', 'Array beamforming']
   },
   {
     id: 'matched',
     chapter: 'radio',
+    group: 'reference',
+    icon: '⊛',
     name: ['Filtrage adapté', 'Matched filtering']
   },
   {
     id: 'ber',
     chapter: 'channel',
+    group: 'comms',
+    icon: '⋰',
     name: ['TEB en fonction de Eb/N₀', 'BER versus Eb/N₀']
   },
   {
     id: 'raisedcosine',
     chapter: 'channel',
+    group: 'comms',
+    icon: '⌒',
     name: ['Cosinus surélevé', 'Raised cosine']
   },
   {
     id: 'equalization',
     chapter: 'channel',
+    group: 'comms',
+    icon: '⫶',
     name: ['Égalisation de canal', 'Channel equalization']
   },
   {
     id: 'pll',
     chapter: 'channel',
+    group: 'comms',
+    icon: '⟲',
     name: ['Boucle à verrouillage de phase', 'Phase-locked loop']
   },
   {
     id: 'rangedoppler',
     chapter: 'radio',
+    group: 'comms',
+    icon: '▦',
     name: ['Carte distance-Doppler', 'Range-Doppler map']
   },
   {
     id: 'cfar',
     chapter: 'detection',
+    group: 'comms',
+    icon: '⊼',
     name: ['Détection CA-CFAR', 'CA-CFAR detection']
   },
   {
     id: 'rls',
     chapter: 'filters',
+    group: 'estimation',
+    icon: '⟲',
     name: ['RLS et LMS', 'RLS vs LMS']
   },
   {
     id: 'bilinear',
     chapter: 'filters',
+    group: 'estimation',
+    icon: '⌒',
     name: ['Transformation bilinéaire', 'Bilinear transform']
   },
   {
     id: 'polyphase',
     chapter: 'digital',
+    group: 'estimation',
+    icon: '⫶',
     name: ['Rééchantillonnage polyphasé', 'Polyphase resampling']
   },
   {
     id: 'lpc',
     chapter: 'detection',
+    group: 'estimation',
+    icon: '⌇',
     name: ['Prédiction linéaire (LPC)', 'Linear prediction (LPC)']
   },
   {
     id: 'goertzel',
     chapter: 'audio',
+    group: 'estimation',
+    icon: '☎',
     name: ['Détection DTMF (Goertzel)', 'DTMF detection (Goertzel)']
   },
   {
     id: 'roc',
     chapter: 'detection',
+    group: 'estimation',
+    icon: '◜',
     name: ['Détection et courbe ROC', 'Detection and ROC curve']
   }
 ];

@@ -26,7 +26,8 @@ const complex = (r, i = 0) => ({ r, i }),
     return complex((a.r * b.r + a.i * b.i) / z, (a.i * b.r - a.r * b.i) / z);
   };
 const cabs = z => Math.hypot(z.r, z.i);
-export const chart = (title, legend, series, opts = {}) => ({ title, legend, series, opts });
+import { chart } from './chart.js';
+export { chart };
 function result(metrics, ...plots) {
   return { metrics, plots };
 }

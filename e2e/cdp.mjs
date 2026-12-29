@@ -43,7 +43,9 @@ export async function launch() {
   await new Promise(r => (ws.onopen = r));
   let id = 0;
   const pending = {},
-    problems = [];
+    problems = [],
+    warnings = [],
+    workers = [];
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
     if (m.id && pending[m.id]) {
@@ -59,6 +61,10 @@ export async function launch() {
       );
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error')
       problems.push('console.error: ' + m.params.args.map(a => a.value ?? a.description).join(' '));
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'warning')
+      warnings.push(m.params.args.map(a => a.value ?? a.description).join(' '));
+    if (m.method === 'Target.targetCreated' && m.params.targetInfo.type === 'worker')
+      workers.push(m.params.targetInfo.url);
     if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error')
       problems.push('log: ' + m.params.entry.text);
   };
@@ -79,6 +85,7 @@ export async function launch() {
     return r.result?.result?.value;
   };
   for (const d of ['Runtime', 'Page', 'DOM', 'Log']) await send(d + '.enable');
+  await send('Target.setDiscoverTargets', { discover: true });
   await send('Page.addScriptToEvaluateOnNewDocument', {
     source:
       "window.__csp=[];document.addEventListener('securitypolicyviolation',e=>__csp.push(e.violatedDirective+' '+e.blockedURI))"
@@ -107,5 +114,5 @@ export async function launch() {
     ws.close();
     child.kill();
   };
-  return { send, evaluate, open, setFile, until, close, problems, sleep };
+  return { send, evaluate, open, setFile, until, close, problems, warnings, workers, sleep };
 }

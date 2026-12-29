@@ -23,22 +23,93 @@ const clean = name => {
 };
 const tmp = mkdtempSync(join(tmpdir(), 'signal-lab-e2e-'));
 
-// 1. Every experiment page loads, renders metrics and charts, without errors.
+// 1. Every experiment page loads (pre-rendered, then hydrated): after hydration every chart is
+// drawn (opaque pixels), every data table is filled, and the metrics are the model's.
+const frLoc = v => String(v).replace(/(\d)\.(\d)/g, '$1,$2');
+// Pixels and text alternatives of the charts (the animated scene is left out).
+const snapshot = `[...document.querySelectorAll('#charts canvas')].map(c => {
+  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  let h = 2166136261;
+  for (let k = 0; k < d.length; k++) h = Math.imul(h ^ d[k], 16777619);
+  return c.width + 'x' + c.height + ':' + (h >>> 0) + ':' + c.getAttribute('aria-label');
+}).join('|') + '#' + [...document.querySelectorAll('#charts .sr-only')].map(e => e.innerHTML).join('')`;
+const hydration = { worker: 0, identical: 0, kept: 0, pages: 0 };
 for (const m of makeModules(a => a)) {
+  const workersBefore = b.workers.length;
   await b.open(`${BASE}/signal/${m.id}`, 100);
-  await b.until(
-    "!document.querySelector('.prerender') && document.querySelectorAll('#charts canvas').length"
+  await b.evaluate("window.__h1 = document.querySelector('#app h1')");
+  const hydrated = await b.until(
+    "document.getElementById('app').hasAttribute('data-drawn')",
+    15000
   );
   const r = await b.evaluate(
-    "({h1:document.querySelector('#app h1')?.textContent, metrics:document.querySelectorAll('.metric').length, charts:document.querySelectorAll('#charts canvas').length, math:document.querySelectorAll('#app math').length, prerender:!!document.querySelector('.prerender')})"
+    "({h1:document.querySelector('#app h1')?.textContent, metrics:[...document.querySelectorAll('.metric strong')].map(e=>e.textContent), charts:document.querySelectorAll('#charts canvas').length, drawn:[...document.querySelectorAll('#charts canvas')].filter(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let k=3;k<d.length;k+=4*97)if(d[k])return true;return false}).length, math:document.querySelectorAll('#app math').length})"
   );
+  const state = Object.fromEntries(m.fields.map(f => [f.key, f.value])),
+    expected = m.run(state).metrics.map(([, v]) => frLoc(v));
   check(
     `experiment ${m.id}`,
-    r.h1 === m.name[0] && r.charts > 0 && r.math > 0 && !r.prerender,
-    JSON.stringify(r)
+    hydrated &&
+      r.h1 === m.name[0] &&
+      r.charts > 0 &&
+      r.drawn === r.charts &&
+      r.math > 0 &&
+      JSON.stringify(r.metrics) === JSON.stringify(expected),
+    JSON.stringify({ ...r, expected })
   );
+  // Hydration contract: the first drawing came from the Web Worker, the pre-rendered DOM was
+  // kept (same h1 node), and it equals a full main-thread redraw of the same state.
+  const hydratedView = await b.evaluate(snapshot),
+    kept = await b.evaluate("window.__h1 === document.querySelector('#app h1')");
+  await b.evaluate(
+    "document.querySelector('.controls [id^=\"p-\"]').dispatchEvent(new Event('input'))"
+  );
+  await b.sleep(150);
+  const redrawn = await b.evaluate(snapshot);
+  hydration.pages++;
+  hydration.worker += b.workers.length > workersBefore;
+  hydration.kept += kept;
+  hydration.identical += hydratedView === redrawn;
+  if (hydratedView !== redrawn) console.log('  hydration differs on', m.id);
 }
+check(
+  'every page: first drawing in a Web Worker, DOM kept, identical to a main-thread redraw',
+  hydration.worker === hydration.pages &&
+    hydration.kept === hydration.pages &&
+    hydration.identical === hydration.pages,
+  JSON.stringify(hydration)
+);
+check('no worker fallback warning', b.warnings.length === 0, b.warnings.slice(0, 3).join(' | '));
 clean('experiments');
+
+// 1b. Heatmap colours (fast #rrggbb path) are pixel-identical to the reference hsl() path.
+await b.open(`${BASE}/signal/rangedoppler`, 300);
+const heat = await b.evaluate(`(async () => {
+  const { makeModules } = await import('/signal/experiments.js');
+  const { plot } = await import('/core/plot.js');
+  const out = [];
+  for (const m of makeModules(a => a))
+    m.run(Object.fromEntries(m.fields.map(f => [f.key, f.value]))).plots.forEach(p => {
+      if (!p.series.some(s => s.mode === 'heatmap')) return;
+      const [A, B] = [0, 1].map(() => Object.assign(document.createElement('canvas'), { width: 600, height: 230 }));
+      for (const c of [A, B]) { c.className = 'probe'; document.body.append(c); }
+      plot(A, p.series, { ...p.opts, size: [600, 230], cells: true });
+      plot(B, p.series, { ...p.opts, size: [600, 230] });
+      const a = A.getContext('2d').getImageData(0, 0, A.width, A.height).data,
+        bb = B.getContext('2d').getImageData(0, 0, B.width, B.height).data;
+      let diff = 0;
+      for (let k = 0; k < a.length; k++) if (a[k] !== bb[k]) diff++;
+      out.push([m.id, diff]);
+      A.remove(); B.remove();
+    });
+  return out;
+})()`);
+check(
+  'heatmap fast colour path is pixel-identical',
+  heat.length > 0 && heat.every(([, d]) => d === 0),
+  JSON.stringify(heat)
+);
+clean('heatmap');
 
 // 2. Routing: legacy hash, history, language parameter, 404.
 await b.open(`${BASE}/signal/#hilbert`);

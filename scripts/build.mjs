@@ -3,11 +3,7 @@
 // with its own title, description, canonical URL and pre-rendered content.
 import { cp, rm, readFile, writeFile } from 'node:fs/promises';
 import { makeModules } from '../public/signal/experiments.js';
-import { chapters } from '../public/signal/curriculum.js';
-import { mathSource } from '../public/signal/math-source.js';
-import { bibliography } from '../public/signal/bibliography.js';
-import { equations } from '../public/signal/equations.js';
-import { LEVELS, LEVEL_OF, refsFor } from '../public/signal/metadata.js';
+import { navHTML, experimentHTML, viewKey, ordered } from '../public/signal/views.js';
 
 export const SITE = 'https://engineering-labs-bay.vercel.app';
 const esc = s =>
@@ -21,9 +17,7 @@ const setAttr = (html, pattern, value) => {
 
 export function experimentPage(template, m, modules) {
   const url = `${SITE}/signal/${m.id}`,
-    title = `${m.name[0]} — Signal Lab`,
-    chapter = chapters.find(c => c.id === m.chapter),
-    index = modules.indexOf(m);
+    title = `${m.name[0]} — Signal Lab`;
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
   html = setAttr(html, /(<meta\s+name="description"\s+content=")[^"]*"/, m.desc[0]);
   html = setAttr(html, /(<link rel="canonical" href=")[^"]*"/, url);
@@ -34,31 +28,38 @@ export function experimentPage(template, m, modules) {
     '<link rel="canonical"',
     `<link rel="alternate" hreflang="fr" href="${url}" />\n    <link rel="alternate" hreflang="en" href="${url}?lang=en" />\n    <link rel="alternate" hreflang="x-default" href="${url}" />\n    <link rel="canonical"`
   );
-  const refs = refsFor(m).filter(k => bibliography[k]);
-  const body =
-    `<article class="prerender"><p>${esc(chapter?.name[0] ?? '')} · ${index + 1} / ${modules.length}</p>` +
-    `<h1>${esc(m.name[0])}</h1><p>${esc(m.desc[0])}</p><p>Niveau : ${esc((LEVELS[LEVEL_OF[m.id]] || LEVELS[2])[0])}</p>` +
-    `<h2>Équations</h2>${m.math ? m.math.map(f => mathSource(f, 'fr')).join('') : equations(m.id)}` +
-    `<h2>Hypothèses et limites</h2><p>${esc(m.theory[0])}</p>` +
-    (refs.length
-      ? `<h2>Références</h2><ul>${refs.map(k => `<li>${esc(bibliography[k])}</li>`).join('')}</ul>`
-      : '') +
-    `<p><a href="./">Toutes les expériences</a></p></article>`;
-  return html.replace('<main id="app"></main>', `<main id="app">${body}</main>`);
+  return prerender(html, m, modules);
 }
 
+/**
+ * Full pre-render with the app's own templates (default state, French): the page is complete
+ * without JavaScript, and the app hydrates it instead of rebuilding it (see app.js hydrate()).
+ */
+function prerender(html, m, modules) {
+  const state = Object.fromEntries(m.fields.map(f => [f.key, f.value])),
+    v = { lang: 'fr', modules, active: m, state, cursor: 0.43, navOpen: false, view: 'experiment' },
+    nav = html.match(/<aside\s+id="nav"([^>]*)><\/aside>/),
+    app = '<main id="app"></main>';
+  if (!nav || !html.includes(app)) throw Error('build: page template changed');
+  return html
+    .replace(nav[0], `<aside id="nav" ${nav[1].trim().replace(/\s+/g, ' ')}>${navHTML(v)}</aside>`)
+    .replace(
+      app,
+      `<main id="app" data-view="${viewKey(m.id, 'fr')}">${experimentHTML(v, m.run(state))}</main>`
+    );
+}
+
+/**
+ * /signal/ keeps its own title, description and canonical URL, and pre-renders what the app shows
+ * there: the default experiment, hydrated like the other pages. Its navigation links every
+ * experiment (crawlable without JavaScript).
+ */
+export const DEFAULT_EXPERIMENT = 'fourier';
 export function indexPrerender(template, modules) {
-  const list = chapters
-    .map(c => {
-      const ms = modules.filter(m => m.chapter === c.id);
-      return ms.length
-        ? `<h2>${esc(c.name[0])}</h2><ul>${ms.map(m => `<li><a href="${m.id}">${esc(m.name[0])}</a> — ${esc(m.desc[0])}</li>`).join('')}</ul>`
-        : '';
-    })
-    .join('');
-  return template.replace(
-    '<main id="app"></main>',
-    `<main id="app"><article class="prerender"><h1>Signal Lab — ${modules.length} expériences</h1>${list}</article></main>`
+  return prerender(
+    template,
+    modules.find(m => m.id === DEFAULT_EXPERIMENT),
+    modules
   );
 }
 
@@ -80,10 +81,7 @@ export function sitemap(modules) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   await rm('dist', { recursive: true, force: true });
   await cp('public', 'dist', { recursive: true });
-  const modules = makeModules((a, b) => a).sort(
-    (a, b) =>
-      chapters.findIndex(c => c.id === a.chapter) - chapters.findIndex(c => c.id === b.chapter)
-  );
+  const modules = ordered(makeModules((a, b) => a));
   const template = await readFile('public/signal/index.html', 'utf8');
   const ids = new Set();
   for (const m of modules) {
