@@ -14,7 +14,7 @@ This is numerical verification of the displayed observables, not experimental va
 | 2 | [Complex phasor](#phasor) (`phasor`) | Discovery | 1 | 1/0/1/0 | L1 | 0.0e+0 | — |
 | 3 | [Energy & power](#energy) (`energy`) | Discovery | 1 | 0/1/1/0 | L2 | 4.4e-16 | — |
 | 4 | [Standard waveforms](#standard) (`standard`) | Fundamentals | 3 | 6/3/0/0 | L1 | 2.2e-15 | — |
-| 5 | [Step and impulse](#step) (`step`) | Discovery | 1 | 0/0/2/0 | L3 | 0.0e+0 | — |
+| 5 | [Step and impulse](#step) (`step`) | Discovery | 1 | 2/1/2/0 | L1 | 0.0e+0 | — |
 | 6 | [Parity and symmetry](#symmetry) (`symmetry`) | Discovery | 1 | 0/2/0/0 | L2 | 1.1e-16 | — |
 | 7 | [Damped exponential](#exponential) (`exponential`) | Discovery | 1 | 0/2/2/0 | L2 | 8.2e-12 | — |
 | 8 | [Interference & beats](#complexmix) (`complexmix`) | Fundamentals | 1 | 0/1/0/0 | L2 | 5.5e-14 | — |
@@ -23,13 +23,13 @@ This is numerical verification of the displayed observables, not experimental va
 | 11 | [Spectral windowing](#window) (`window`) | Intermediate | 3 | 6/0/0/0 | L1 | 7.4e-10 | — |
 | 12 | [Continuous Fourier transform](#ctft) (`ctft`) | Intermediate | 1 | 0/1/0/0 | L2 | 1.2e-16 | — |
 | 13 | [STFT spectrogram](#stft) (`stft`) | Engineer | 3 | 3/3/0/0 | L1 | 7.2e-12 | models.test.js |
-| 14 | [Fourier epicycles](#epicycles) (`epicycles`) | Discovery | 1 | 0/0/1/0 | L3 | 0.0e+0 | — |
+| 14 | [Fourier epicycles](#epicycles) (`epicycles`) | Discovery | 1 | 2/0/1/0 | L1 | 2.1e-15 | — |
 | 15 | [DFT & frequency bins](#dft) (`dft`) | Fundamentals | 1 | 2/0/0/0 | L1 | 3.3e-14 | — |
 | 16 | [Zero padding & resolution](#zeropad) (`zeropad`) | Intermediate | 4 | 4/0/0/0 | L1 | 2.5e-16 | academy.test.js |
 | 17 | [Sampling & aliasing](#sampling) (`sampling`) | Discovery | 3 | 0/9/0/0 | L2 | 1.7e-13 | academy.test.js |
-| 18 | [Quantization](#quantization) (`quantization`) | Fundamentals | 1 | 0/0/1/1 | L3 | 0.0e+0 | academy.test.js |
+| 18 | [Quantization](#quantization) (`quantization`) | Fundamentals | 1 | 0/4/1/1 | L2 | 1.2e-5 | academy.test.js |
 | 19 | [PCM encoding](#pcm) (`pcm`) | Intermediate | 3 | 3/0/3/0 | L1 | 3.9e-5 | — |
-| 20 | [Sinc reconstruction](#reconstruct) (`reconstruct`) | Fundamentals | 1 | 0/0/1/0 | L3 | 6.7e-16 | — |
+| 20 | [Sinc reconstruction](#reconstruct) (`reconstruct`) | Fundamentals | 1 | 0/3/1/0 | L2 | 4.5e-4 | — |
 | 21 | [Upsampling](#upsample) (`upsample`) | Intermediate | 3 | 3/0/3/0 | L1 | 1.1e-16 | — |
 | 22 | [Decimation](#decimation) (`decimation`) | Intermediate | 5 | 10/0/0/0 | L1 | 1.1e-15 | — |
 | 23 | [Polyphase resampling](#polyphase) (`polyphase`) | Intermediate | 7 | 28/21/7/7 | L1 | 3.3e-2 | — |
@@ -76,7 +76,7 @@ This is numerical verification of the displayed observables, not experimental va
 | 64 | [Three-band equalizer](#equalizer) (`equalizer`) | Intermediate | 3 | 0/9/9/0 | L2 | 4.6e-3 | models.test.js |
 | 65 | [Spectral noise reduction](#denoise) (`denoise`) | Engineer | 2 | 2/0/0/0 | L1 | 8.4e-14 | — |
 | 66 | [Pitch estimation](#pitch) (`pitch`) | Intermediate | 2 | 4/0/0/0 | L1 | 2.2e-16 | — |
-| 67 | [Dynamic range compression](#compressor) (`compressor`) | Intermediate | 1 | 0/0/1/1 | L3 | 0.0e+0 | — |
+| 67 | [Dynamic range compression](#compressor) (`compressor`) | Intermediate | 1 | 0/2/1/1 | L2 | 7.1e-11 | — |
 | 68 | [Multitone audio analysis](#audiofft) (`audiofft`) | Intermediate | 1 | 1/0/0/0 | L1 | 2.2e-16 | — |
 | 69 | [DTMF detection (Goertzel)](#goertzel) (`goertzel`) | Intermediate | 15 | 75/45/0/0 | L1 | 5.0e-3 | academy.test.js, research-estimation.test.js |
 | 70 | [Radar Doppler effect](#doppler) (`doppler`) | Fundamentals | 1 | 0/1/2/0 | L2 | 1.1e-5 | academy.test.js |
@@ -95,7 +95,7 @@ This is numerical verification of the displayed observables, not experimental va
 
 ## Totals
 
-82/82 models, 226/226 cases, 175,662 numerical observations. Strongest evidence per model: L1 52, L2 25, L3 5, L4 0.
+82/82 models, 226/226 cases, 177,581 numerical observations. Strongest evidence per model: L1 54, L2 28, L3 0, L4 0.
 
 ## Per-experiment detail
 
@@ -170,6 +170,9 @@ This is numerical verification of the displayed observables, not experimental va
 - Checks:
   - L3 · step · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 48 points)
   - L3 · impulse · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 48 points)
+  - L1 · scipy unit_impulse · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 48 points)
+  - L1 · step = accumulator (scipy lfilter) of the impulse · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 48 points)
+  - L2 · Σδ = sum of the impulse · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 1 points)
 
 ### symmetry
 
@@ -298,6 +301,8 @@ This is numerical verification of the displayed observables, not experimental va
 - Options validated: continuous parameters only
 - Checks:
   - L3 · vector tip · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 2 points)
+  - L1 · numpy ifft of the two-line spectrum (trajectory) · max error 2.12e-15 (atol 1e-12, rtol 0, 361 points)
+  - L1 · arms from the ifft trajectory · max error 2.29e-16 (atol 1e-12, rtol 0, 3 points)
 
 ### dft
 
@@ -358,6 +363,10 @@ This is numerical verification of the displayed observables, not experimental va
 - Options validated: continuous parameters only
 - Checks:
   - L3 · quantized levels · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 256 points)
+  - L2 · exhaustive nearest-level search · max error 0.00e+0 (atol 1e-12, rtol 0, 256 points)
+  - L2 · input regenerated in Python · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 256 points)
+  - L2 · quantization error = level − input · max error 1.11e-16 (atol 1e-12, rtol 0, 256 points)
+  - L2 · measured SNR · max error 1.16e-5 (atol 0.0051, rtol 0, 1 points)
   - L4 · \|e\| <= Δ/2 · max error 0.00e+0 (atol 0, rtol 0, 1 points)
 
 ### pcm
@@ -388,6 +397,9 @@ This is numerical verification of the displayed observables, not experimental va
 - Options validated: continuous parameters only
 - Checks:
   - L3 · truncated sinc sum · max error 6.66e-16 (atol 1e-8, rtol 1e-8, 500 points)
+  - L2 · inverse DTFT over the band by quadrature · max error 3.44e-15 (atol 1e-9, rtol 0, 500 points)
+  - L2 · samples regenerated in Python · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 26 points)
+  - L2 · RMSE vs the true sinusoid · max error 4.53e-4 (atol 0.00051, rtol 0, 1 points)
 
 ### upsample
 
@@ -1225,22 +1237,22 @@ This is numerical verification of the displayed observables, not experimental va
 - References: J. G. Proakis, M. Salehi, Digital Communications, 5th ed., McGraw-Hill, 2008.
 - Options validated: continuous parameters only
 - Checks:
-  - L2 · square grid closed form · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 256 points)
+  - L2 · square grid closed form · max error 1.57e-16 (atol 1e-8, rtol 1e-8, 256 points)
   - L4 · unit mean energy · max error 2.22e-16 (atol 1e-8, rtol 1e-8, 1 points)
   - L2 · noise variance per dimension (chi-square 5σ band) · max error 7.47e-7 (atol 0, rtol 0.11048543456039805, 1 points)
   - L1 · theoretical SER from scipy.special.erfc · max error 1.10e-6 (atol 1e-12, rtol 0.002, 1 points)
   - L2 · measured SER within 5σ binomial band of theory · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L2 · square grid closed form · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 256 points)
+  - L2 · square grid closed form · max error 1.57e-16 (atol 1e-8, rtol 1e-8, 256 points)
   - L4 · unit mean energy · max error 2.22e-16 (atol 1e-8, rtol 1e-8, 1 points)
   - L2 · noise variance per dimension (chi-square 5σ band) · max error 7.47e-5 (atol 0, rtol 0.11048543456039805, 1 points)
   - L1 · theoretical SER from scipy.special.erfc · max error 9.74e-6 (atol 1e-12, rtol 0.002, 1 points)
   - L2 · measured SER within 5σ binomial band of theory · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L2 · square grid closed form · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 256 points)
+  - L2 · square grid closed form · max error 1.57e-16 (atol 1e-8, rtol 1e-8, 256 points)
   - L4 · unit mean energy · max error 2.22e-16 (atol 1e-8, rtol 1e-8, 1 points)
   - L2 · noise variance per dimension (chi-square 5σ band) · max error 2.36e-7 (atol 0, rtol 0.11048543456039805, 1 points)
   - L1 · theoretical SER from scipy.special.erfc · max error 4.87e-7 (atol 1e-12, rtol 0.002, 1 points)
   - L2 · measured SER within 5σ binomial band of theory · max error 0.00e+0 (atol 0, rtol 0, 1 points)
-  - L2 · square grid closed form · max error 1.11e-16 (atol 1e-8, rtol 1e-8, 256 points)
+  - L2 · square grid closed form · max error 1.57e-16 (atol 1e-8, rtol 1e-8, 256 points)
   - L4 · unit mean energy · max error 2.22e-16 (atol 1e-8, rtol 1e-8, 1 points)
   - L2 · noise variance per dimension (chi-square 5σ band) · max error 2.36e-8 (atol 0, rtol 0.11048543456039805, 1 points)
   - L1 · theoretical SER from scipy.special.erfc · max error 0.00e+0 (atol 1e-12, rtol 0.002, 1 points)
@@ -1457,6 +1469,8 @@ This is numerical verification of the displayed observables, not experimental va
 - Options validated: continuous parameters only
 - Checks:
   - L3 · static curve · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 81 points)
+  - L2 · integral of the slope definition · max error 7.09e-11 (atol 1e-9, rtol 0, 81 points)
+  - L2 · reference line: unity gain · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 81 points)
   - L4 · slope 1/R above threshold · max error 0.00e+0 (atol 1e-8, rtol 1e-8, 10 points)
 
 ### audiofft

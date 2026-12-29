@@ -103,6 +103,48 @@ export const MUTATIONS = [
     'workbench',
     /^ValueError: zip\(\) argument 2 is shorter than argument 1/m
   ],
+  // Models formerly at L3: each fault must be caught (their independent checks were verified to
+  // catch it alone, with the re-implementation checks removed, on 29 Dec 2026).
+  [
+    'compressor: ratio scaled by 1.01',
+    'public/signal/reference.js',
+    'y: v <= s.threshold ? v : s.threshold + (v - s.threshold) / s.ratio',
+    'y: v <= s.threshold ? v : s.threshold + (v - s.threshold) / (s.ratio * 1.01)',
+    'science',
+    /^FAIL compressor/m
+  ],
+  [
+    'epicycles: second harmonic −3.01 instead of −3',
+    'public/signal/reference.js',
+    'x: Math.cos(t) + s.a * Math.cos(-3 * t),',
+    'x: Math.cos(t) + s.a * Math.cos(-3.01 * t),',
+    'science',
+    /^FAIL epicycles/m
+  ],
+  [
+    'quantization: step 2/L instead of 2/(L − 1)',
+    'public/signal/models.js',
+    'step = 2 / (levels - 1);',
+    'step = 2 / levels;',
+    'science',
+    /^FAIL quantization/m
+  ],
+  [
+    'reconstruct: sinc kernel scaled by 0.999',
+    'public/signal/reference.js',
+    'm.sinc(s.fs * t - k), 0)',
+    'm.sinc(s.fs * t - k) * 0.999, 0)',
+    'science',
+    /^FAIL reconstruct/m
+  ],
+  [
+    'step: impulse one sample late',
+    'public/signal/reference.js',
+    'y = Array.from({ length: 48 }, (_, i) => (i === s.delay ? s.amp : 0));',
+    'y = Array.from({ length: 48 }, (_, i) => (i === s.delay + 1 ? s.amp : 0));',
+    'science',
+    /^FAIL step/m
+  ],
   // Same defect families found by the follow-up search (vacuous passes).
   [
     'vacuous pass: a case that executes no check (sine skipped)',

@@ -177,6 +177,15 @@ def check(case, s, r):
         x = s['a'] * sin(5, t(256, 256))
         expected = -1 + q * np.floor((x + 1) / q + .5)
         eq(p(0, 1), expected, L3, 'quantized levels')
+        # Independent path: exhaustive nearest-level search over the 2^b levels −1 + kΔ; exact ties
+        # (e.g. x = 0 with an even number of levels) go to the higher level (round half up).
+        lv = -1 + q * np.arange(2 ** s['bits'])
+        dist = np.abs(x[:, None] - lv[None, :])
+        nearest = lv[np.max(np.where(dist <= dist.min(axis=1, keepdims=True) + 1e-12, np.arange(lv.size), -1), axis=1)]
+        eq(p(0, 1), nearest, L2, 'exhaustive nearest-level search', 1e-12, 0)
+        eq(p(0, 0), x, L2, 'input regenerated in Python')
+        eq(p(1), nearest - x, L2, 'quantization error = level − input', 1e-12, 0)
+        eq(met(r, 2), 10 * np.log10(np.sum(x * x) / np.sum((nearest - x) ** 2)), L2, 'measured SNR', .0051, 0)
         true(np.all(np.abs(p(1)) <= q / 2 + 1e-12), L4, '|e| <= Δ/2', over=p(1))
     elif id == 'fir':
         h = signal.firwin(s['n'], s['fc'], fs=512, window='hamming')
@@ -240,6 +249,10 @@ def check(case, s, r):
         n = p(0, 0, 'x')
         eq(p(), s['amp'] * (n >= s['delay']), L3, 'step')
         eq(p(1), s['amp'] * (n == s['delay']), L3, 'impulse')
+        imp = s['amp'] * signal.unit_impulse(len(n), int(s['delay']))
+        eq(p(1), imp, L1, 'scipy unit_impulse')
+        eq(p(), signal.lfilter([1], [1, -1], imp), L1, 'step = accumulator (scipy lfilter) of the impulse')
+        eq(met(r, 1), np.sum(imp), L2, 'Σδ = sum of the impulse')
     elif id == 'symmetry':
         x = p()
         eq(p(0, 1), (x + x[::-1]) / 2, L2, 'even part from definition')
@@ -276,6 +289,16 @@ def check(case, s, r):
         q = np.deg2rad(s['phase'])
         z = np.exp(1j * q) + s['a'] * np.exp(-3j * q)
         eq([p(0, 2, 'x')[0], p(0, 2)[0]], [z.real, z.imag], L3, 'vector tip')
+        # Independent path: the whole trajectory is the inverse DFT (N = 360, one sample per degree)
+        # of a spectrum with lines at harmonics +1 (amplitude 1) and −3 (amplitude a).
+        N = 360
+        Z = np.zeros(N, complex)
+        Z[1], Z[N - 3] = 1, s['a']
+        path = np.append(N * np.fft.ifft(Z), N * np.fft.ifft(Z)[0])
+        eq(p(0, 0, 'x') + 1j * p(0, 0), path, L1, 'numpy ifft of the two-line spectrum (trajectory)', 1e-12, 0)
+        m = int(round(s['phase'])) % N
+        tip = path[m]
+        eq(p(0, 1, 'x') + 1j * p(0, 1), [0, np.exp(1j * q), tip], L1, 'arms from the ifft trajectory', 1e-12, 0)
     elif id == 'dft':
         x = cos(s['f'], t(64, 64))
         z = np.fft.fft(x)[s['bin']]
@@ -293,6 +316,14 @@ def check(case, s, r):
     elif id == 'reconstruct':
         k = np.arange(len(p(0, 2)))
         eq(p(0, 1), np.sinc(s['fs'] * p(0, 1, 'x')[:, None] - k) @ sin(s['f'], k / s['fs']), L3, 'truncated sinc sum')
+        # Independent path: band-limited inverse DTFT by quadrature,
+        # x̂(t) = (2/fs) ∫₀^{fs/2} Σₖ x[k] cos(2πf (t − k/fs)) df   (since sinc(fs t − k) is that integral).
+        tt, xk = p(0, 1, 'x'), sin(s['f'], k / s['fs'])
+        integral = integrate.quad_vec(lambda f: np.cos(2 * np.pi * f * (tt[:, None] - k / s['fs'])) @ xk,
+                                      0, s['fs'] / 2, epsabs=1e-12, epsrel=1e-12)[0]
+        eq(p(0, 1), 2 / s['fs'] * integral, L2, 'inverse DTFT over the band by quadrature', 1e-9, 0)
+        eq(p(0, 2), xk, L2, 'samples regenerated in Python')
+        eq(met(r, 1), np.sqrt(np.mean((sin(s['f'], tt) - 2 / s['fs'] * integral) ** 2)), L2, 'RMSE vs the true sinusoid', .00051, 0)
     elif id == 'upsample':
         L = s['L']
         x = sin(s['f'], t(128, 128))
@@ -554,6 +585,14 @@ def check(case, s, r):
         x = p(0, 1, 'x')
         y = x - np.maximum(x - s['threshold'], 0) * (1 - 1 / s['ratio'])
         eq(p(0, 1), y, L3, 'static curve')
+        # Independent path: integrate the slope definition (unity gain below T, 1/R above), anchored
+        # at the lowest level (below every threshold). Midpoint slopes on a grid whose nodes include
+        # T: exact for a piecewise-constant slope.
+        u = np.linspace(-80, 0, 80001)
+        mid = (u[:-1] + u[1:]) / 2
+        yu = -80 + np.concatenate([[0], np.cumsum(np.where(mid < s['threshold'], 1, 1 / s['ratio']) * np.diff(u))])
+        eq(p(0, 1), np.interp(x, u, yu), L2, 'integral of the slope definition', 1e-9, 0)
+        eq(p(0, 0), x, L2, 'reference line: unity gain')
         above = x > s['threshold'] + 1
         if np.any(above):
             slope = np.diff(p(0, 1)[above]) / np.diff(x[above])
