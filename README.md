@@ -96,7 +96,7 @@ Static ES modules, no runtime dependency. `public/core/` (DSP, plotting, chart t
 
 [User guide](docs/USER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) ·
 [Validation methodology](docs/VALIDATION.md) · [Traceability matrix](docs/TRACEABILITY.md) ·
-[References](docs/REFERENCES.md) · [Limitations](docs/LIMITATIONS.md) · [Quality measurements](docs/QUALITY.md) · [Expert review](docs/EXPERT-REVIEW.md) ·
+[References](docs/REFERENCES.md) · [Limitations](docs/LIMITATIONS.md) · [Quality measurements](docs/QUALITY.md) · [Release report rc.1](docs/RELEASE-REPORT-1.0.0-rc.1.md) · [Expert review](docs/EXPERT-REVIEW.md) ·
 [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Development note
